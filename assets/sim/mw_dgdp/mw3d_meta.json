@@ -1,0 +1,30 @@
+{
+ "source": "dgdp deprojection of NASA/JPL-Caltech/R. Hurt (eso1339e) red light, i = 20 deg, M* = 5e10",
+ "grid": [
+  192,
+  192,
+  48
+ ],
+ "half_width_kpc": 19.242352941176474,
+ "zmax_kpc": 3.0,
+ "bar_angle_image_deg": 132.1,
+ "hz_sech2_kpc": {
+  "1.0": 0.438,
+  "2.0": 0.419,
+  "4.0": 0.34,
+  "6.0": 0.402,
+  "8.178": 0.462,
+  "10.0": 0.52,
+  "12.0": 0.585
+ },
+ "rms_center_kpc": 0.328,
+ "rms_sun_kpc": 0.648,
+ "h_young_kpc": 0.05,
+ "thickness_factor_disc": 0.261,
+ "hz_target_R0_kpc": 0.462,
+ "h_dust_kpc": 0.134,
+ "ood": {
+  "d2": 71.3148135499738,
+  "percentile": 88.46846846846846
+ }
+}

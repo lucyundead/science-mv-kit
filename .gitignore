@@ -1,0 +1,36 @@
+# installed packages and builds
+node_modules/
+dist*/
+__pycache__/
+
+# renders, caches, working files
+out/
+cache/
+song/out/
+song/stems/
+song/test/
+
+# audio and AI clips: not shared (own licences / terms)
+audio/
+suno/*
+!suno/suno_input.txt
+app/public/ai/
+ai/
+data/synth/
+*.wav
+*.mp3
+*.mp4
+
+# third-party images and data: each user downloads them (tools/fetch_assets.py)
+assets/real/*
+!assets/real/MANIFEST.md
+assets/local/
+assets/*.jpg
+assets/*.png
+assets/*.csv
+assets/hr.json
+assets/manhattan.json
+
+# secrets
+.env*
+*api_key*

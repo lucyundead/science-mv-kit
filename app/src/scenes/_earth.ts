@@ -1,0 +1,74 @@
+// The Earth as a textured planet (NASA Blue Marble Next Generation, Dec 2004, 4096 px; clouds via the three.js examples): lit by one star,
+// with a thin blue atmosphere at the limb and a dark night side. Drawn as a mesh in the shared 3D world.
+import * as THREE from 'three';
+import { GLSL_COMMON } from '../engine/glsl/common';
+import type { View, P3 } from './_world';
+
+const VERT = /* glsl */ `
+in vec3 position; in vec3 normal; in vec2 uv;
+uniform mat4 modelMatrix, viewMatrix, projectionMatrix; uniform vec3 cameraPosition;
+out vec3 vN; out vec3 vV; out vec2 vUv;
+void main() {
+  vec4 w = modelMatrix * vec4(position, 1.0);
+  vN = normalize(mat3(modelMatrix) * normal);
+  vV = normalize(cameraPosition - w.xyz);
+  vUv = uv;
+  gl_Position = projectionMatrix * viewMatrix * w;
+}`;
+const FRAG = /* glsl */ `
+in vec3 vN; in vec3 vV; in vec2 vUv;
+uniform sampler2D uDay, uClouds; uniform vec3 uSun; uniform float uI, uSpin;
+void main() {
+  vec3 n = normalize(vN), v = normalize(vV), l = normalize(uSun);
+  vec2 uv = vec2(fract(vUv.x + uSpin), vUv.y);
+  vec3 day = toLinear(texture(uDay, uv).rgb);
+  float cl = texture(uClouds, vec2(fract(vUv.x + uSpin * 1.15), vUv.y)).a;   // density is in alpha (rgb is a 0/255 mask)
+  float ndl = dot(n, l);
+  float lit = smoothstep(-0.12, 0.25, ndl);
+  vec3 col = mix(day * 1.25, vec3(0.95), cl * 0.85) * (0.04 + 0.96 * max(ndl, 0.0));
+  // specular glint on the oceans
+  float ocean = smoothstep(0.08, 0.02, day.r + day.g * 0.3) * (1.0 - cl);
+  vec3 h = normalize(l + v);
+  col += vec3(1.0, 0.95, 0.85) * pow(max(dot(n, h), 0.0), 60.0) * ocean * 0.6 * lit;
+  // the atmosphere at the limb
+  float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0);
+  col += C_ICE * rim * (0.15 + 1.2 * lit) * 0.8;
+  fragColor = vec4(col * uI, 1.0);
+}`;
+
+export class Earth {
+  scene = new THREE.Scene();
+  mesh: THREE.Mesh;
+  mat: THREE.RawShaderMaterial;
+  ready: Promise<void>;
+  constructor() {
+    this.mat = new THREE.RawShaderMaterial({
+      glslVersion: THREE.GLSL3,
+      vertexShader: `precision highp float;\n${VERT}`,
+      fragmentShader: `precision highp float;\nprecision highp int;\nout vec4 fragColor;\n${GLSL_COMMON}\n${FRAG}`,
+      uniforms: { uDay: { value: null }, uClouds: { value: null }, uSun: { value: new THREE.Vector3(1, 0.2, 0.5) }, uI: { value: 1 }, uSpin: { value: 0 } },
+      depthTest: true, depthWrite: true,
+    });
+    this.mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 64), this.mat);
+    this.mesh.frustumCulled = false;
+    this.scene.add(this.mesh);
+    const ld = new THREE.TextureLoader();
+    this.ready = Promise.all([ld.loadAsync('/assets/real/tta/nasa_blue_marble/earth_day_4096.jpg'), ld.loadAsync('/assets/earth_clouds_1024.png')]).then(([d, c]) => {
+      for (const tx of [d, c]) { tx.wrapS = THREE.RepeatWrapping; tx.anisotropy = 8; tx.needsUpdate = true; }
+      this.mat.uniforms.uDay!.value = d; this.mat.uniforms.uClouds!.value = c;
+    });
+  }
+  /** Draw at c with radius R, lit from the direction `sun` (world). */
+  draw(renderer: THREE.WebGLRenderer, out: THREE.WebGLRenderTarget, view: View, t: number, c: P3, R: number, sun: P3, o: { I?: number; tilt?: number } = {}) {
+    if (R <= 0) return;
+    this.mesh.position.set(c.x, c.y, c.z);
+    this.mesh.scale.set(R, R, R);
+    this.mesh.rotation.set(0, 0, o.tilt ?? 0.41);
+    (this.mat.uniforms.uSun!.value as THREE.Vector3).set(sun.x, sun.y, sun.z);
+    this.mat.uniforms.uI!.value = o.I ?? 1;
+    this.mat.uniforms.uSpin!.value = t * 0.03;
+    renderer.setRenderTarget(out);
+    renderer.clearDepth();
+    renderer.render(this.scene, view.cam);
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mv",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["app/node_modules/vite/bin/vite.js", "app", "--port", "5195", "--strictPort"],
+      "env": { "PDOOM_NO_HMR": "1" },
+      "port": 5195
+    }
+  ]
+}

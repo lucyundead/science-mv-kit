@@ -1,0 +1,138 @@
+SUNO INPUT -- Cover mode, so Suno sings the melody of the code-made demo.
+
+=== How ===
+1. Create > upload audio > Cover. Upload upload/guide_clean.mp3: the sung lead, a soft sine on the melody, chords,
+   bass and a plain beat. The melody, tempo and form are easy to follow.
+2. Paste the title, style and lyrics below. Keep the lyrics exactly as given: they match the guide line for line.
+3. Sliders:
+   Audio Influence high, about 80-90%  -> keeps the melody, tempo and form of the upload
+   Style Influence medium, about 50-60% -> takes the new sound from the style text
+   Weirdness low, about 20-30%
+
+The guide is 104 BPM, G major, the final chorus a whole step up (A major), about 5:28, with a 4-bar intro (9 s).
+Sections (bars): intro 4, verse 16, verse 16, chorus 8, verse 20, verse 16, chorus 8, verse 16, verse 16 (soft),
+pre-chorus 8, final chorus 12, outro 2. Chords, one per bar:
+  intro, verses   G D Em C (repeated)
+  choruses        C G D Em C G D D
+  pre-chorus      Em C G D C D E E
+  final chorus    D A E F#m D A E E D A E A   (A major)
+  outro           A A
+Sung as: "O, B, A, F, G, K, M" = the letters "oh, bee, ay, eff, gee, kay, em"; "Webb" = the telescope.
+
+=== Title ===
+Read the Light
+
+=== Style of Music ===
+uplifting cinematic pop, 104 BPM, G major, bright and full of wonder, warm piano and shimmering synth arpeggios,
+steady driving drums from verse 2, big open choruses, clear warm female lead with precise diction, soft and
+intimate verse 6, building pre-chorus, final chorus a whole step up with layered harmonies
+
+=== Style of Music, option B: K-pop (try both and compare) ===
+K-pop girl group anthem, 104 BPM, G major, bright and confident, solo female idol lead with crisp English diction,
+every line sung on the melody, group chant on the spelled letters, call-and-response chorus, punchy dance-pop drums,
+finger snaps, synth brass stabs, punchy synth bass, drum-roll build into each chorus, soft piano breakdown in verse 6,
+final chorus a whole step up with belted high notes and stacked harmonies, joyful, empowering
+Option B sliders: if the take still sounds like option A, raise Style Influence to about 65-70%.
+Listen for rapped verses: K-pop often has a rap part, and these verses are dense.
+
+=== Style of Music, option C (backup): anime opening ===
+anime opening theme, J-rock, 104 BPM, G major, driving electric guitars and tight drums, piano runs and string stabs,
+soaring clear female lead with crisp English diction, every line sung on the melody, gang vocals on the chorus,
+dramatic build before each chorus, soft piano in verse 6, final chorus a whole step up, heroic, hopeful, adventure
+
+=== Exclude styles ===
+all options: rap, spoken word, screaming, heavy autotune, EDM drop
+add for option B: orchestral, synthwave
+
+=== Lyrics ===
+[Intro]
+
+[Verse 1]
+The oldest science started when you watched me come and go;
+eight minutes from the Sun to you; from stars, years long ago.
+From radio to gamma rays, your eyes see just a slice;
+a cool star glows like embers, red; a hot one, blue as ice.
+Dark lines across my rainbow name the atoms that I passed;
+red shifts away, blue shifts to you; the size tells you how fast.
+Big mirrors gather more of me from stars both dim and far;
+as Earth goes round, the parallax will tell how far they are.
+
+[Verse 2]
+When gravity beats pressure back, a cold cloud starts to fall,
+and breaks in clumps, so most stars start as siblings, big and small.
+Each newborn star grows in a disc, shoots jets; dust blocks the view,
+but in the infrared I pass, so Webb can see right through.
+Then weight pulls in and pressure pushes out: the two hold tight;
+four hydrogens make helium; lost mass becomes my light.
+Out of the Sun I zigzag for an age, then boil up through;
+O, B, A, F, G, K, M; main sequence: the heavy shine blue.
+
+[Chorus]
+How do you know? You read my light:
+each colour, line and shift I carry through the night.
+You measure, and you show how sure you are;
+that's how a point of light becomes a star.
+
+[Verse 3]
+Our Sun will swell up red, and then fuse helium as well,
+and leave a white dwarf, Earth-sized, glowing in a cast-off shell.
+A heavy star builds up to iron, then its core falls in;
+it blows apart; a neutron star, a city wide, may spin.
+The iron in your blood was forged in blasts where stars were torn,
+some gold from neutron stars that crashed: most of you was star-born.
+Our Milky Way: a barred, flat disc, a bulge, a halo wide;
+young stars shine blue along the arms; the oldest roam outside.
+The Sun goes round the centre once a quarter-billion years;
+you map it from inside; through dust, my radio light appears.
+
+[Verse 4]
+Beyond, I show smooth ellipticals, neat spirals, ragged forms;
+the discs spin round in order; in big smooth ones, stars swarm.
+My colour tells: blue ones make stars; red ones are low on gas;
+most big ones hide, at heart, a black hole that tracks the bulge's mass.
+Just crush a star down small until escape speed beats my own:
+the Sun, at three kilometres: a black hole, dark, alone.
+Stars race around our Galaxy's heart: four million suns of dark;
+a telescope as wide as Earth then caught its shadow's mark.
+
+[Chorus]
+How do you know? You read my light:
+each colour, line and shift I carry through the night.
+Where I can't leave, you weigh what swings outside,
+and hear the ripples when black holes collide.
+
+[Verse 5]
+Far stars and cluster galaxies move too fast for atoms' weight;
+I bend round five times more, unseen: dark matter's hidden freight.
+Exploding white dwarfs, nearly twins, look fainter than they should:
+expansion's speeding up: dark energy, not understood.
+The farther out, the faster off: it's space that's stretching me;
+thirteen point eight billion years back: a hot, bright, foggy sea.
+The first few minutes made a quarter helium, as foretold;
+long after, the fog cleared, I flew free: I'm microwaves now, cold.
+
+[Verse 6, soft]
+A planet's transit dims my glow; a wobble shows its pull:
+hot Jupiters, super-Earths: six thousand worlds; the sky is full.
+I pass through their thin air, and gases leave their marks on me;
+one faint gas line won't prove there's life: rule out what else could be.
+Back home, hot Venus ran away: its greenhouse could melt lead;
+small Mars went cold; its magnet died, air thinned, its rivers dead.
+Earth's drifting plates recycle carbon, and its oceans stay:
+right distance isn't all; the rocks and air must have their say.
+
+[Pre-Chorus, building]
+Now telescopes send floods of me, too many for your eyes;
+machines can sort the galaxies and flag the odd surprise.
+They copy all your data's bias; wrong can sound so sure,
+so check the source, rerun the code, and keep the science pure.
+
+[Final Chorus, key change up]
+How do you know? You read my light:
+each colour, line and shift I carry through the night.
+Of all there is, ninety-five percent's unknown;
+the biggest questions now are yours to own.
+Look up, and read the light:
+the oldest science starts again tonight.
+
+[Outro]

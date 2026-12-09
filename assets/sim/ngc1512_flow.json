@@ -1,0 +1,17 @@
+{
+ "source": "user's AREPO model of NGC 1512 (k4 ntoutdt30_rep, snapshots 140-160), tools/make_ngc1512.py",
+ "omega_p_kms_kpc": -21.9576,
+ "t_ref_Myr": 464.45,
+ "dt_Myr": 1.5,
+ "steps": 200,
+ "log_rho_range": [
+  3.9200565576553346,
+  11.697950143814078
+ ],
+ "log_u_range": [
+  -0.5571872878074645,
+  4.756585290908813
+ ],
+ "inflow_tracers": 444,
+ "units": "kpc, Msun/kpc^3, (km/s)^2"
+}

@@ -1,0 +1,6657 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "lang": "en",
+   "text": "The oldest science started when you watched me come and go;",
+   "start": 10.17,
+   "end": 14.2814,
+   "section": "verse1",
+   "part": "lead",
+   "words": [
+    {
+     "w": "The",
+     "start": 10.17,
+     "end": 10.4142,
+     "conf": 0.034
+    },
+    {
+     "w": "oldest",
+     "start": 10.51,
+     "end": 11.0159,
+     "conf": 0.154,
+     "syl": [
+      [
+       10.51,
+       10.7539
+      ],
+      [
+       10.772,
+       11.0159
+      ]
+     ]
+    },
+    {
+     "w": "science",
+     "start": 10.96,
+     "end": 11.466,
+     "conf": 0.53,
+     "syl": [
+      [
+       10.96,
+       11.2039
+      ],
+      [
+       11.2221,
+       11.466
+      ]
+     ]
+    },
+    {
+     "w": "started",
+     "start": 11.3716,
+     "end": 11.9867,
+     "conf": 0.958,
+     "syl": [
+      [
+       11.3716,
+       11.7246
+      ],
+      [
+       11.7427,
+       11.9867
+      ]
+     ]
+    },
+    {
+     "w": "when",
+     "start": 12.01,
+     "end": 12.2539,
+     "conf": 0.884
+    },
+    {
+     "w": "you",
+     "start": 12.28,
+     "end": 12.5239,
+     "conf": 0.989
+    },
+    {
+     "w": "watched",
+     "start": 12.54,
+     "end": 12.7839,
+     "conf": 0.655
+    },
+    {
+     "w": "me",
+     "start": 12.7863,
+     "end": 13.0348,
+     "conf": 0.991
+    },
+    {
+     "w": "come",
+     "start": 13.06,
+     "end": 13.3039,
+     "conf": 0.944
+    },
+    {
+     "w": "and",
+     "start": 13.32,
+     "end": 13.5639,
+     "conf": 0.981
+    },
+    {
+     "w": "go;",
+     "start": 13.55,
+     "end": 14.2814,
+     "conf": 0.992
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "lang": "en",
+   "text": "eight minutes from the Sun to you; from stars, years long ago.",
+   "start": 14.37,
+   "end": 18.4974,
+   "section": "verse1",
+   "part": "lead",
+   "words": [
+    {
+     "w": "eight",
+     "start": 14.37,
+     "end": 14.6136,
+     "conf": 0.143
+    },
+    {
+     "w": "minutes",
+     "start": 14.64,
+     "end": 15.1459,
+     "conf": 0.985,
+     "syl": [
+      [
+       14.64,
+       14.8839
+      ],
+      [
+       14.902,
+       15.1459
+      ]
+     ]
+    },
+    {
+     "w": "from",
+     "start": 15.15,
+     "end": 15.4573,
+     "conf": 0.99
+    },
+    {
+     "w": "the",
+     "start": 15.4106,
+     "end": 15.6543,
+     "conf": 0.991
+    },
+    {
+     "w": "Sun",
+     "start": 15.6724,
+     "end": 15.9161,
+     "conf": 0.844
+    },
+    {
+     "w": "to",
+     "start": 15.9342,
+     "end": 16.1779,
+     "conf": 0.956
+    },
+    {
+     "w": "you;",
+     "start": 16.1959,
+     "end": 16.4396,
+     "conf": 0.992
+    },
+    {
+     "w": "from",
+     "start": 16.47,
+     "end": 16.7273,
+     "conf": 0.848
+    },
+    {
+     "w": "stars,",
+     "start": 16.73,
+     "end": 16.9736,
+     "conf": 0.968
+    },
+    {
+     "w": "years",
+     "start": 17.0,
+     "end": 17.2436,
+     "conf": 0.977
+    },
+    {
+     "w": "long",
+     "start": 17.24,
+     "end": 17.4837,
+     "conf": 0.986
+    },
+    {
+     "w": "ago.",
+     "start": 17.5047,
+     "end": 18.4974,
+     "conf": 0.995,
+     "syl": [
+      [
+       17.5047,
+       17.7484
+      ],
+      [
+       17.7665,
+       18.4974
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "lang": "en",
+   "text": "From radio to gamma rays, your eyes see just a slice;",
+   "start": 18.5519,
+   "end": 22.6901,
+   "section": "verse1",
+   "part": "lead",
+   "words": [
+    {
+     "w": "From",
+     "start": 18.5519,
+     "end": 18.7955,
+     "conf": 0.799
+    },
+    {
+     "w": "radio",
+     "start": 18.88,
+     "end": 19.6466,
+     "conf": 0.993,
+     "syl": [
+      [
+       18.88,
+       19.1233
+      ],
+      [
+       19.1415,
+       19.3848
+      ],
+      [
+       19.4029,
+       19.6466
+      ]
+     ]
+    },
+    {
+     "w": "to",
+     "start": 19.61,
+     "end": 19.8537,
+     "conf": 0.981
+    },
+    {
+     "w": "gamma",
+     "start": 19.86,
+     "end": 20.3654,
+     "conf": 0.99,
+     "syl": [
+      [
+       19.86,
+       20.1037
+      ],
+      [
+       20.1218,
+       20.3654
+      ]
+     ]
+    },
+    {
+     "w": "rays,",
+     "start": 20.39,
+     "end": 20.6334,
+     "conf": 0.979
+    },
+    {
+     "w": "your",
+     "start": 20.66,
+     "end": 20.9442,
+     "conf": 0.947
+    },
+    {
+     "w": "eyes",
+     "start": 20.94,
+     "end": 21.1833,
+     "conf": 0.558
+    },
+    {
+     "w": "see",
+     "start": 21.18,
+     "end": 21.4233,
+     "conf": 0.716
+    },
+    {
+     "w": "just",
+     "start": 21.43,
+     "end": 21.6737,
+     "conf": 0.988
+    },
+    {
+     "w": "a",
+     "start": 21.72,
+     "end": 21.9637,
+     "conf": 0.99
+    },
+    {
+     "w": "slice;",
+     "start": 21.96,
+     "end": 22.6901,
+     "conf": 0.998
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "lang": "en",
+   "text": "a cool star glows like embers, red; a hot one, blue as ice.",
+   "start": 22.7374,
+   "end": 26.8898,
+   "section": "verse1",
+   "part": "lead",
+   "words": [
+    {
+     "w": "a",
+     "start": 22.7374,
+     "end": 22.9808,
+     "conf": 0.911
+    },
+    {
+     "w": "cool",
+     "start": 22.97,
+     "end": 23.2137,
+     "conf": 0.983
+    },
+    {
+     "w": "star",
+     "start": 23.27,
+     "end": 23.5137,
+     "conf": 0.985
+    },
+    {
+     "w": "glows",
+     "start": 23.52,
+     "end": 23.7633,
+     "conf": 0.997
+    },
+    {
+     "w": "like",
+     "start": 23.8,
+     "end": 24.0433,
+     "conf": 0.977
+    },
+    {
+     "w": "embers,",
+     "start": 24.05,
+     "end": 24.5775,
+     "conf": 0.946,
+     "syl": [
+      [
+       24.05,
+       24.316
+      ],
+      [
+       24.3341,
+       24.5775
+      ]
+     ]
+    },
+    {
+     "w": "red;",
+     "start": 24.58,
+     "end": 24.8234,
+     "conf": 0.983
+    },
+    {
+     "w": "a",
+     "start": 24.89,
+     "end": 25.1334,
+     "conf": 0.724
+    },
+    {
+     "w": "hot",
+     "start": 25.09,
+     "end": 25.3334,
+     "conf": 0.995
+    },
+    {
+     "w": "one,",
+     "start": 25.36,
+     "end": 25.6079,
+     "conf": 0.998
+    },
+    {
+     "w": "blue",
+     "start": 25.66,
+     "end": 25.9033,
+     "conf": 0.964
+    },
+    {
+     "w": "as",
+     "start": 25.87,
+     "end": 26.1133,
+     "conf": 0.993
+    },
+    {
+     "w": "ice.",
+     "start": 26.16,
+     "end": 26.8898,
+     "conf": 0.995
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "lang": "en",
+   "text": "Dark lines across my rainbow name the atoms that I passed;",
+   "start": 26.9212,
+   "end": 31.0492,
+   "section": "verse1",
+   "part": "lead",
+   "words": [
+    {
+     "w": "Dark",
+     "start": 26.9212,
+     "end": 27.1643,
+     "conf": 0.882
+    },
+    {
+     "w": "lines",
+     "start": 27.18,
+     "end": 27.4234,
+     "conf": 0.987
+    },
+    {
+     "w": "across",
+     "start": 27.45,
+     "end": 27.9548,
+     "conf": 0.988,
+     "syl": [
+      [
+       27.45,
+       27.6934
+      ],
+      [
+       27.7114,
+       27.9548
+      ]
+     ]
+    },
+    {
+     "w": "my",
+     "start": 28.0,
+     "end": 28.2751,
+     "conf": 0.994
+    },
+    {
+     "w": "rainbow",
+     "start": 28.2283,
+     "end": 28.7325,
+     "conf": 0.999,
+     "syl": [
+      [
+       28.2283,
+       28.4714
+      ],
+      [
+       28.4894,
+       28.7325
+      ]
+     ]
+    },
+    {
+     "w": "name",
+     "start": 28.76,
+     "end": 29.0031,
+     "conf": 0.271
+    },
+    {
+     "w": "the",
+     "start": 29.02,
+     "end": 29.2631,
+     "conf": 0.854
+    },
+    {
+     "w": "atoms",
+     "start": 29.28,
+     "end": 29.7894,
+     "conf": 0.944,
+     "syl": [
+      [
+       29.28,
+       29.5279
+      ],
+      [
+       29.546,
+       29.7894
+      ]
+     ]
+    },
+    {
+     "w": "that",
+     "start": 29.79,
+     "end": 30.0334,
+     "conf": 0.958
+    },
+    {
+     "w": "I",
+     "start": 30.07,
+     "end": 30.3134,
+     "conf": 0.971
+    },
+    {
+     "w": "passed;",
+     "start": 30.32,
+     "end": 31.0492,
+     "conf": 0.343
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "lang": "en",
+   "text": "red shifts away, blue shifts to you; the size tells you how fast.",
+   "start": 31.1,
+   "end": 35.2592,
+   "section": "verse1",
+   "part": "lead",
+   "words": [
+    {
+     "w": "red",
+     "start": 31.1,
+     "end": 31.3431,
+     "conf": 0.619
+    },
+    {
+     "w": "shifts",
+     "start": 31.4,
+     "end": 31.6434,
+     "conf": 0.962
+    },
+    {
+     "w": "away,",
+     "start": 31.64,
+     "end": 32.1445,
+     "conf": 0.981,
+     "syl": [
+      [
+       31.64,
+       31.8834
+      ],
+      [
+       31.9014,
+       32.1445
+      ]
+     ]
+    },
+    {
+     "w": "blue",
+     "start": 32.15,
+     "end": 32.3931,
+     "conf": 0.991
+    },
+    {
+     "w": "shifts",
+     "start": 32.42,
+     "end": 32.6631,
+     "conf": 0.972
+    },
+    {
+     "w": "to",
+     "start": 32.5795,
+     "end": 32.9131,
+     "conf": 0.995
+    },
+    {
+     "w": "you;",
+     "start": 32.9312,
+     "end": 33.1743,
+     "conf": 0.997
+    },
+    {
+     "w": "the",
+     "start": 33.2,
+     "end": 33.4657,
+     "conf": 0.9
+    },
+    {
+     "w": "size",
+     "start": 33.45,
+     "end": 33.6931,
+     "conf": 0.618
+    },
+    {
+     "w": "tells",
+     "start": 33.73,
+     "end": 33.9731,
+     "conf": 0.995
+    },
+    {
+     "w": "you",
+     "start": 34.01,
+     "end": 34.2531,
+     "conf": 0.995
+    },
+    {
+     "w": "how",
+     "start": 34.2372,
+     "end": 34.4803,
+     "conf": 0.984
+    },
+    {
+     "w": "fast.",
+     "start": 34.53,
+     "end": 35.2592,
+     "conf": 0.999
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "lang": "en",
+   "text": "Big mirrors gather more of me from stars both dim and far;",
+   "start": 35.2818,
+   "end": 39.4092,
+   "section": "verse1",
+   "part": "lead",
+   "words": [
+    {
+     "w": "Big",
+     "start": 35.2818,
+     "end": 35.5249,
+     "conf": 0.038
+    },
+    {
+     "w": "mirrors",
+     "start": 35.62,
+     "end": 36.1242,
+     "conf": 0.449,
+     "syl": [
+      [
+       35.62,
+       35.8631
+      ],
+      [
+       35.8811,
+       36.1242
+      ]
+     ]
+    },
+    {
+     "w": "gather",
+     "start": 36.07,
+     "end": 36.6145,
+     "conf": 0.902,
+     "syl": [
+      [
+       36.07,
+       36.3536
+      ],
+      [
+       36.3717,
+       36.6145
+      ]
+     ]
+    },
+    {
+     "w": "more",
+     "start": 36.59,
+     "end": 36.8331,
+     "conf": 0.954
+    },
+    {
+     "w": "of",
+     "start": 36.77,
+     "end": 37.0131,
+     "conf": 0.477
+    },
+    {
+     "w": "me",
+     "start": 37.11,
+     "end": 37.3531,
+     "conf": 0.988
+    },
+    {
+     "w": "from",
+     "start": 37.3706,
+     "end": 37.6137,
+     "conf": 0.736
+    },
+    {
+     "w": "stars",
+     "start": 37.63,
+     "end": 37.8731,
+     "conf": 0.985
+    },
+    {
+     "w": "both",
+     "start": 37.9,
+     "end": 38.1431,
+     "conf": 0.244
+    },
+    {
+     "w": "dim",
+     "start": 38.15,
+     "end": 38.4653,
+     "conf": 0.839
+    },
+    {
+     "w": "and",
+     "start": 38.42,
+     "end": 38.6628,
+     "conf": 0.989
+    },
+    {
+     "w": "far;",
+     "start": 38.68,
+     "end": 39.4092,
+     "conf": 0.993
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "lang": "en",
+   "text": "as Earth goes round, the parallax will tell how far they are.",
+   "start": 39.46,
+   "end": 43.582,
+   "section": "verse1",
+   "part": "lead",
+   "words": [
+    {
+     "w": "as",
+     "start": 39.46,
+     "end": 39.7031,
+     "conf": 0.539
+    },
+    {
+     "w": "Earth",
+     "start": 39.72,
+     "end": 39.9631,
+     "conf": 0.588
+    },
+    {
+     "w": "goes",
+     "start": 39.97,
+     "end": 40.2176,
+     "conf": 0.997
+    },
+    {
+     "w": "round,",
+     "start": 40.24,
+     "end": 40.4828,
+     "conf": 0.791
+    },
+    {
+     "w": "the",
+     "start": 40.38,
+     "end": 40.6952,
+     "conf": 0.704
+    },
+    {
+     "w": "parallax",
+     "start": 40.76,
+     "end": 41.5251,
+     "conf": 0.866,
+     "syl": [
+      [
+       40.76,
+       41.0031
+      ],
+      [
+       41.0212,
+       41.2643
+      ],
+      [
+       41.2824,
+       41.5251
+      ]
+     ]
+    },
+    {
+     "w": "will",
+     "start": 41.54,
+     "end": 41.819,
+     "conf": 0.369
+    },
+    {
+     "w": "tell",
+     "start": 41.8,
+     "end": 42.0431,
+     "conf": 0.992
+    },
+    {
+     "w": "how",
+     "start": 42.08,
+     "end": 42.3231,
+     "conf": 0.966
+    },
+    {
+     "w": "far",
+     "start": 42.33,
+     "end": 42.5731,
+     "conf": 0.985
+    },
+    {
+     "w": "they",
+     "start": 42.5924,
+     "end": 42.8355,
+     "conf": 0.972
+    },
+    {
+     "w": "are.",
+     "start": 42.8536,
+     "end": 43.582,
+     "conf": 0.994
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "lang": "en",
+   "text": "When gravity beats pressure back, a cold cloud starts to fall,",
+   "start": 43.6363,
+   "end": 47.769,
+   "section": "verse2",
+   "part": "lead",
+   "words": [
+    {
+     "w": "When",
+     "start": 43.6363,
+     "end": 43.8791,
+     "conf": 0.851
+    },
+    {
+     "w": "gravity",
+     "start": 43.8971,
+     "end": 44.6617,
+     "conf": 0.996,
+     "syl": [
+      [
+       43.8971,
+       44.1399
+      ],
+      [
+       44.158,
+       44.4008
+      ],
+      [
+       44.4189,
+       44.6617
+      ]
+     ]
+    },
+    {
+     "w": "beats",
+     "start": 44.7,
+     "end": 44.9428,
+     "conf": 0.994
+    },
+    {
+     "w": "pressure",
+     "start": 44.9406,
+     "end": 45.445,
+     "conf": 0.603,
+     "syl": [
+      [
+       44.9406,
+       45.1837
+      ],
+      [
+       45.2019,
+       45.445
+      ]
+     ]
+    },
+    {
+     "w": "back,",
+     "start": 45.47,
+     "end": 45.7128,
+     "conf": 0.824
+    },
+    {
+     "w": "a",
+     "start": 45.73,
+     "end": 45.9728,
+     "conf": 0.896
+    },
+    {
+     "w": "cold",
+     "start": 45.94,
+     "end": 46.1828,
+     "conf": 0.458
+    },
+    {
+     "w": "cloud",
+     "start": 46.2456,
+     "end": 46.4884,
+     "conf": 0.625
+    },
+    {
+     "w": "starts",
+     "start": 46.5065,
+     "end": 46.7494,
+     "conf": 0.984
+    },
+    {
+     "w": "to",
+     "start": 46.6995,
+     "end": 47.0102,
+     "conf": 0.992
+    },
+    {
+     "w": "fall,",
+     "start": 47.04,
+     "end": 47.769,
+     "conf": 0.997
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "lang": "en",
+   "text": "and breaks in clumps, so most stars start as siblings, big and small.",
+   "start": 47.85,
+   "end": 51.9584,
+   "section": "verse2",
+   "part": "lead",
+   "words": [
+    {
+     "w": "and",
+     "start": 47.85,
+     "end": 48.0928,
+     "conf": 0.911
+    },
+    {
+     "w": "breaks",
+     "start": 48.08,
+     "end": 48.3228,
+     "conf": 0.969
+    },
+    {
+     "w": "in",
+     "start": 48.35,
+     "end": 48.5928,
+     "conf": 0.0
+    },
+    {
+     "w": "clumps,",
+     "start": 48.6,
+     "end": 48.8428,
+     "conf": 0.985
+    },
+    {
+     "w": "so",
+     "start": 48.8188,
+     "end": 49.0978,
+     "conf": 0.0
+    },
+    {
+     "w": "most",
+     "start": 49.12,
+     "end": 49.3631,
+     "conf": 0.203
+    },
+    {
+     "w": "stars",
+     "start": 49.39,
+     "end": 49.6331,
+     "conf": 0.207
+    },
+    {
+     "w": "start",
+     "start": 49.64,
+     "end": 49.8826,
+     "conf": 0.35
+    },
+    {
+     "w": "as",
+     "start": 49.91,
+     "end": 50.1526,
+     "conf": 0.0
+    },
+    {
+     "w": "siblings,",
+     "start": 50.19,
+     "end": 50.6943,
+     "conf": 0.553,
+     "syl": [
+      [
+       50.19,
+       50.4331
+      ],
+      [
+       50.4512,
+       50.6943
+      ]
+     ]
+    },
+    {
+     "w": "big",
+     "start": 50.7,
+     "end": 50.97,
+     "conf": 0.869
+    },
+    {
+     "w": "and",
+     "start": 50.9427,
+     "end": 51.1855,
+     "conf": 0.994
+    },
+    {
+     "w": "small.",
+     "start": 51.23,
+     "end": 51.9584,
+     "conf": 0.997
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "lang": "en",
+   "text": "Each newborn star grows in a disc, shoots jets; dust blocks the view,",
+   "start": 51.99,
+   "end": 56.1067,
+   "section": "verse2",
+   "part": "lead",
+   "words": [
+    {
+     "w": "Each",
+     "start": 51.99,
+     "end": 52.2328,
+     "conf": 0.962
+    },
+    {
+     "w": "newborn",
+     "start": 52.2471,
+     "end": 52.7509,
+     "conf": 0.966,
+     "syl": [
+      [
+       52.2471,
+       52.4899
+      ],
+      [
+       52.508,
+       52.7509
+      ]
+     ]
+    },
+    {
+     "w": "star",
+     "start": 52.77,
+     "end": 53.0128,
+     "conf": 0.99
+    },
+    {
+     "w": "grows",
+     "start": 53.04,
+     "end": 53.2828,
+     "conf": 0.995
+    },
+    {
+     "w": "in",
+     "start": 53.31,
+     "end": 53.5531,
+     "conf": 0.985
+    },
+    {
+     "w": "a",
+     "start": 53.5518,
+     "end": 53.7949,
+     "conf": 0.988
+    },
+    {
+     "w": "disc,",
+     "start": 53.813,
+     "end": 54.0558,
+     "conf": 0.256
+    },
+    {
+     "w": "shoots",
+     "start": 54.08,
+     "end": 54.3228,
+     "conf": 0.978
+    },
+    {
+     "w": "jets;",
+     "start": 54.34,
+     "end": 54.5964,
+     "conf": 0.591
+    },
+    {
+     "w": "dust",
+     "start": 54.6,
+     "end": 54.8428,
+     "conf": 0.876
+    },
+    {
+     "w": "blocks",
+     "start": 54.7751,
+     "end": 55.0993,
+     "conf": 0.233
+    },
+    {
+     "w": "the",
+     "start": 55.11,
+     "end": 55.3528,
+     "conf": 0.87
+    },
+    {
+     "w": "view,",
+     "start": 55.3783,
+     "end": 56.1067,
+     "conf": 0.993
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "lang": "en",
+   "text": "but in the infrared I pass, so Webb can see right through.",
+   "start": 56.1202,
+   "end": 60.3558,
+   "section": "verse2",
+   "part": "lead",
+   "words": [
+    {
+     "w": "but",
+     "start": 56.1202,
+     "end": 56.4037,
+     "conf": 0.958
+    },
+    {
+     "w": "in",
+     "start": 56.44,
+     "end": 56.6828,
+     "conf": 0.992
+    },
+    {
+     "w": "the",
+     "start": 56.7,
+     "end": 56.9428,
+     "conf": 0.981
+    },
+    {
+     "w": "infrared",
+     "start": 56.94,
+     "end": 57.7046,
+     "conf": 0.993,
+     "syl": [
+      [
+       56.94,
+       57.1828
+      ],
+      [
+       57.2009,
+       57.4438
+      ],
+      [
+       57.4618,
+       57.7046
+      ]
+     ]
+    },
+    {
+     "w": "I",
+     "start": 57.7262,
+     "end": 57.969,
+     "conf": 0.899
+    },
+    {
+     "w": "pass,",
+     "start": 58.03,
+     "end": 58.2726,
+     "conf": 0.983
+    },
+    {
+     "w": "so",
+     "start": 58.26,
+     "end": 58.5026,
+     "conf": 0.0
+    },
+    {
+     "w": "Webb",
+     "start": 58.51,
+     "end": 58.7528,
+     "conf": 0.479
+    },
+    {
+     "w": "can",
+     "start": 58.79,
+     "end": 59.0328,
+     "conf": 0.864
+    },
+    {
+     "w": "see",
+     "start": 59.04,
+     "end": 59.2828,
+     "conf": 0.977
+    },
+    {
+     "w": "right",
+     "start": 59.291,
+     "end": 59.5338,
+     "conf": 0.854
+    },
+    {
+     "w": "through.",
+     "start": 59.55,
+     "end": 60.3558,
+     "conf": 0.982
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "lang": "en",
+   "text": "Then weight pulls in and pressure pushes out: the two hold tight;",
+   "start": 60.335,
+   "end": 64.5284,
+   "section": "verse2",
+   "part": "lead",
+   "words": [
+    {
+     "w": "Then",
+     "start": 60.335,
+     "end": 60.5778,
+     "conf": 0.931
+    },
+    {
+     "w": "weight",
+     "start": 60.5959,
+     "end": 60.8388,
+     "conf": 0.324
+    },
+    {
+     "w": "pulls",
+     "start": 60.87,
+     "end": 61.1128,
+     "conf": 0.989
+    },
+    {
+     "w": "in",
+     "start": 61.12,
+     "end": 61.3628,
+     "conf": 0.996
+    },
+    {
+     "w": "and",
+     "start": 61.39,
+     "end": 61.6328,
+     "conf": 0.922
+    },
+    {
+     "w": "pressure",
+     "start": 61.66,
+     "end": 62.1642,
+     "conf": 0.995,
+     "syl": [
+      [
+       61.66,
+       61.9031
+      ],
+      [
+       61.9212,
+       62.1642
+      ]
+     ]
+    },
+    {
+     "w": "pushes",
+     "start": 62.16,
+     "end": 62.6637,
+     "conf": 0.987,
+     "syl": [
+      [
+       62.16,
+       62.4028
+      ],
+      [
+       62.4208,
+       62.6637
+      ]
+     ]
+    },
+    {
+     "w": "out:",
+     "start": 62.68,
+     "end": 62.9228,
+     "conf": 0.994
+    },
+    {
+     "w": "the",
+     "start": 62.9444,
+     "end": 63.1872,
+     "conf": 0.0
+    },
+    {
+     "w": "two",
+     "start": 63.2,
+     "end": 63.4428,
+     "conf": 0.335
+    },
+    {
+     "w": "hold",
+     "start": 63.4663,
+     "end": 63.7091,
+     "conf": 0.991
+    },
+    {
+     "w": "tight;",
+     "start": 63.8,
+     "end": 64.5284,
+     "conf": 0.999
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "lang": "en",
+   "text": "four hydrogens make helium; lost mass becomes my light.",
+   "start": 64.5097,
+   "end": 68.6282,
+   "section": "verse2",
+   "part": "lead",
+   "words": [
+    {
+     "w": "four",
+     "start": 64.5097,
+     "end": 64.7525,
+     "conf": 0.166
+    },
+    {
+     "w": "hydrogens",
+     "start": 64.7706,
+     "end": 65.5344,
+     "conf": 0.751,
+     "syl": [
+      [
+       64.7706,
+       65.0132
+      ],
+      [
+       65.0312,
+       65.2737
+      ],
+      [
+       65.2918,
+       65.5344
+      ]
+     ]
+    },
+    {
+     "w": "make",
+     "start": 65.55,
+     "end": 65.7926,
+     "conf": 0.914
+    },
+    {
+     "w": "helium;",
+     "start": 65.71,
+     "end": 66.5739,
+     "conf": 0.981,
+     "syl": [
+      [
+       65.71,
+       66.0522
+      ],
+      [
+       66.0703,
+       66.3131
+      ],
+      [
+       66.2904,
+       66.5739
+      ]
+     ]
+    },
+    {
+     "w": "lost",
+     "start": 66.6,
+     "end": 66.8428,
+     "conf": 0.661
+    },
+    {
+     "w": "mass",
+     "start": 66.8565,
+     "end": 67.0994,
+     "conf": 0.734
+    },
+    {
+     "w": "becomes",
+     "start": 67.08,
+     "end": 67.6154,
+     "conf": 0.948,
+     "syl": [
+      [
+       67.08,
+       67.3545
+      ],
+      [
+       67.3726,
+       67.6154
+      ]
+     ]
+    },
+    {
+     "w": "my",
+     "start": 67.64,
+     "end": 67.8828,
+     "conf": 0.948
+    },
+    {
+     "w": "light.",
+     "start": 67.9,
+     "end": 68.6282,
+     "conf": 0.346
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "lang": "en",
+   "text": "Out of the Sun I zigzag for an age, then boil up through;",
+   "start": 68.68,
+   "end": 72.7384,
+   "section": "verse2",
+   "part": "lead",
+   "words": [
+    {
+     "w": "Out",
+     "start": 68.68,
+     "end": 68.9361,
+     "conf": 0.758
+    },
+    {
+     "w": "of",
+     "start": 68.943,
+     "end": 69.1858,
+     "conf": 0.997
+    },
+    {
+     "w": "the",
+     "start": 69.21,
+     "end": 69.4528,
+     "conf": 0.998
+    },
+    {
+     "w": "Sun",
+     "start": 69.47,
+     "end": 69.7131,
+     "conf": 0.471
+    },
+    {
+     "w": "I",
+     "start": 69.73,
+     "end": 69.9731,
+     "conf": 0.0
+    },
+    {
+     "w": "zigzag",
+     "start": 70.0,
+     "end": 70.5038,
+     "conf": 0.0,
+     "syl": [
+      [
+       70.0,
+       70.2428
+      ],
+      [
+       70.2609,
+       70.5038
+      ]
+     ]
+    },
+    {
+     "w": "for",
+     "start": 70.51,
+     "end": 70.7526,
+     "conf": 0.575
+    },
+    {
+     "w": "an",
+     "start": 70.83,
+     "end": 71.0726,
+     "conf": 0.989
+    },
+    {
+     "w": "age,",
+     "start": 71.03,
+     "end": 71.2728,
+     "conf": 0.972
+    },
+    {
+     "w": "then",
+     "start": 71.29,
+     "end": 71.5464,
+     "conf": 0.858
+    },
+    {
+     "w": "boil",
+     "start": 71.55,
+     "end": 71.7928,
+     "conf": 0.979
+    },
+    {
+     "w": "up",
+     "start": 71.8126,
+     "end": 72.0555,
+     "conf": 0.955
+    },
+    {
+     "w": "through;",
+     "start": 72.01,
+     "end": 72.7384,
+     "conf": 0.968
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "lang": "en",
+   "text": "O, B, A, F, G, K, M; main sequence: the heavy shine blue.",
+   "start": 73.12,
+   "end": 76.9794,
+   "section": "verse2",
+   "part": "lead",
+   "words": [
+    {
+     "w": "O,",
+     "start": 73.12,
+     "end": 73.408,
+     "conf": 0.0
+    },
+    {
+     "w": "B,",
+     "start": 73.37,
+     "end": 73.6128,
+     "conf": 0.123
+    },
+    {
+     "w": "A,",
+     "start": 73.63,
+     "end": 73.8728,
+     "conf": 0.0
+    },
+    {
+     "w": "F,",
+     "start": 73.92,
+     "end": 74.1628,
+     "conf": 0.0
+    },
+    {
+     "w": "G,",
+     "start": 74.17,
+     "end": 74.4131,
+     "conf": 0.119
+    },
+    {
+     "w": "K,",
+     "start": 74.42,
+     "end": 74.6812,
+     "conf": 0.0
+    },
+    {
+     "w": "M;",
+     "start": 74.67,
+     "end": 75.1731,
+     "conf": 0.0
+    },
+    {
+     "w": "main",
+     "start": 75.2042,
+     "end": 75.447,
+     "conf": 0.265
+    },
+    {
+     "w": "sequence:",
+     "start": 75.465,
+     "end": 75.9688,
+     "conf": 0.829,
+     "syl": [
+      [
+       75.465,
+       75.7078
+      ],
+      [
+       75.7259,
+       75.9688
+      ]
+     ]
+    },
+    {
+     "w": "the",
+     "start": 75.99,
+     "end": 76.2645,
+     "conf": 0.562
+    },
+    {
+     "w": "heavy",
+     "start": 76.1392,
+     "end": 76.4904,
+     "conf": 0.277,
+     "syl": [
+      [
+       76.1392,
+       76.36
+      ],
+      [
+       76.3781,
+       76.4904
+      ]
+     ]
+    },
+    {
+     "w": "shine",
+     "start": 76.51,
+     "end": 76.7528,
+     "conf": 0.784
+    },
+    {
+     "w": "blue.",
+     "start": 76.75,
+     "end": 76.9794,
+     "conf": 0.0
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "lang": "en",
+   "text": "How do you know? You read my light:",
+   "start": 77.32,
+   "end": 81.1487,
+   "section": "chorus1",
+   "part": "chorus",
+   "words": [
+    {
+     "w": "How",
+     "start": 77.32,
+     "end": 77.5628,
+     "conf": 0.0
+    },
+    {
+     "w": "do",
+     "start": 77.5515,
+     "end": 77.7944,
+     "conf": 0.0
+    },
+    {
+     "w": "you",
+     "start": 77.85,
+     "end": 78.353,
+     "conf": 0.0
+    },
+    {
+     "w": "know?",
+     "start": 78.3335,
+     "end": 79.0976,
+     "conf": 0.0
+    },
+    {
+     "w": "You",
+     "start": 79.13,
+     "end": 79.3728,
+     "conf": 0.064
+    },
+    {
+     "w": "read",
+     "start": 79.41,
+     "end": 79.6528,
+     "conf": 0.316
+    },
+    {
+     "w": "my",
+     "start": 79.64,
+     "end": 79.8828,
+     "conf": 0.829
+    },
+    {
+     "w": "light:",
+     "start": 79.9,
+     "end": 81.1487,
+     "conf": 0.0
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "lang": "en",
+   "text": "each colour, line and shift I carry through the night.",
+   "start": 81.2,
+   "end": 85.3601,
+   "section": "chorus1",
+   "part": "chorus",
+   "words": [
+    {
+     "w": "each",
+     "start": 81.2,
+     "end": 81.4877,
+     "conf": 0.78
+    },
+    {
+     "w": "colour,",
+     "start": 81.43,
+     "end": 81.9338,
+     "conf": 0.478,
+     "syl": [
+      [
+       81.43,
+       81.6728
+      ],
+      [
+       81.6909,
+       81.9338
+      ]
+     ]
+    },
+    {
+     "w": "line",
+     "start": 82.0,
+     "end": 82.2428,
+     "conf": 0.879
+    },
+    {
+     "w": "and",
+     "start": 82.25,
+     "end": 82.5606,
+     "conf": 0.59
+    },
+    {
+     "w": "shift",
+     "start": 82.53,
+     "end": 82.7728,
+     "conf": 0.923
+    },
+    {
+     "w": "I",
+     "start": 82.76,
+     "end": 83.0028,
+     "conf": 0.778
+    },
+    {
+     "w": "carry",
+     "start": 83.03,
+     "end": 83.5331,
+     "conf": 0.721,
+     "syl": [
+      [
+       83.03,
+       83.2726
+      ],
+      [
+       83.2002,
+       83.5331
+      ]
+     ]
+    },
+    {
+     "w": "through",
+     "start": 83.56,
+     "end": 83.8028,
+     "conf": 0.99
+    },
+    {
+     "w": "the",
+     "start": 83.81,
+     "end": 84.0528,
+     "conf": 0.98
+    },
+    {
+     "w": "night.",
+     "start": 84.11,
+     "end": 85.3601,
+     "conf": 0.958
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "lang": "en",
+   "text": "You measure, and you show how sure you are;",
+   "start": 85.38,
+   "end": 89.5325,
+   "section": "chorus1",
+   "part": "chorus",
+   "words": [
+    {
+     "w": "You",
+     "start": 85.38,
+     "end": 85.6228,
+     "conf": 0.869
+    },
+    {
+     "w": "measure,",
+     "start": 85.71,
+     "end": 86.2138,
+     "conf": 0.994,
+     "syl": [
+      [
+       85.71,
+       85.9528
+      ],
+      [
+       85.9709,
+       86.2138
+      ]
+     ]
+    },
+    {
+     "w": "and",
+     "start": 86.12,
+     "end": 86.4078,
+     "conf": 0.992
+    },
+    {
+     "w": "you",
+     "start": 86.42,
+     "end": 86.6626,
+     "conf": 0.992
+    },
+    {
+     "w": "show",
+     "start": 86.6782,
+     "end": 86.9213,
+     "conf": 0.97
+    },
+    {
+     "w": "how",
+     "start": 86.94,
+     "end": 87.1831,
+     "conf": 0.983
+    },
+    {
+     "w": "sure",
+     "start": 87.2,
+     "end": 87.4426,
+     "conf": 0.987
+    },
+    {
+     "w": "you",
+     "start": 87.4611,
+     "end": 87.7037,
+     "conf": 0.99
+    },
+    {
+     "w": "are;",
+     "start": 87.76,
+     "end": 89.5325,
+     "conf": 0.965
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "lang": "en",
+   "text": "that's how a point of light becomes a star.",
+   "start": 89.55,
+   "end": 93.667,
+   "section": "chorus1",
+   "part": "chorus",
+   "words": [
+    {
+     "w": "that's",
+     "start": 89.55,
+     "end": 89.7928,
+     "conf": 0.997
+    },
+    {
+     "w": "how",
+     "start": 89.79,
+     "end": 90.0645,
+     "conf": 0.994
+    },
+    {
+     "w": "a",
+     "start": 90.0703,
+     "end": 90.3131,
+     "conf": 0.986
+    },
+    {
+     "w": "point",
+     "start": 90.36,
+     "end": 90.6028,
+     "conf": 0.994
+    },
+    {
+     "w": "of",
+     "start": 90.5921,
+     "end": 90.835,
+     "conf": 0.959
+    },
+    {
+     "w": "light",
+     "start": 90.85,
+     "end": 91.0926,
+     "conf": 0.0
+    },
+    {
+     "w": "becomes",
+     "start": 91.11,
+     "end": 91.6766,
+     "conf": 0.877,
+     "syl": [
+      [
+       91.11,
+       91.4158
+      ],
+      [
+       91.4338,
+       91.6766
+      ]
+     ]
+    },
+    {
+     "w": "a",
+     "start": 91.635,
+     "end": 91.8778,
+     "conf": 0.98
+    },
+    {
+     "w": "star.",
+     "start": 91.8959,
+     "end": 93.667,
+     "conf": 0.976
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "lang": "en",
+   "text": "Our Sun will swell up red, and then fuse helium as well,",
+   "start": 97.89,
+   "end": 102.0078,
+   "section": "verse3",
+   "part": "lead",
+   "words": [
+    {
+     "w": "Our",
+     "start": 97.89,
+     "end": 98.1322,
+     "conf": 0.435
+    },
+    {
+     "w": "Sun",
+     "start": 98.17,
+     "end": 98.4126,
+     "conf": 0.798
+    },
+    {
+     "w": "will",
+     "start": 98.42,
+     "end": 98.6626,
+     "conf": 0.991
+    },
+    {
+     "w": "swell",
+     "start": 98.67,
+     "end": 98.9128,
+     "conf": 0.981
+    },
+    {
+     "w": "up",
+     "start": 98.86,
+     "end": 99.1028,
+     "conf": 0.988
+    },
+    {
+     "w": "red,",
+     "start": 99.1947,
+     "end": 99.4373,
+     "conf": 0.96
+    },
+    {
+     "w": "and",
+     "start": 99.42,
+     "end": 99.6987,
+     "conf": 0.342
+    },
+    {
+     "w": "then",
+     "start": 99.7159,
+     "end": 99.9587,
+     "conf": 0.937
+    },
+    {
+     "w": "fuse",
+     "start": 99.95,
+     "end": 100.1928,
+     "conf": 0.99
+    },
+    {
+     "w": "helium",
+     "start": 100.2,
+     "end": 100.9637,
+     "conf": 0.937,
+     "syl": [
+      [
+       100.2,
+       100.4426
+      ],
+      [
+       100.4605,
+       100.7031
+      ],
+      [
+       100.7212,
+       100.9637
+      ]
+     ]
+    },
+    {
+     "w": "as",
+     "start": 101.0194,
+     "end": 101.262,
+     "conf": 0.969
+    },
+    {
+     "w": "well,",
+     "start": 101.28,
+     "end": 102.0078,
+     "conf": 0.995
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "lang": "en",
+   "text": "and leave a white dwarf, Earth-sized, glowing in a cast-off shell.",
+   "start": 102.07,
+   "end": 106.2546,
+   "section": "verse3",
+   "part": "lead",
+   "words": [
+    {
+     "w": "and",
+     "start": 102.07,
+     "end": 102.3128,
+     "conf": 0.681
+    },
+    {
+     "w": "leave",
+     "start": 102.32,
+     "end": 102.5628,
+     "conf": 0.993
+    },
+    {
+     "w": "a",
+     "start": 102.56,
+     "end": 102.8028,
+     "conf": 0.994
+    },
+    {
+     "w": "white",
+     "start": 102.85,
+     "end": 103.0928,
+     "conf": 0.988
+    },
+    {
+     "w": "dwarf,",
+     "start": 103.0332,
+     "end": 103.3484,
+     "conf": 0.998
+    },
+    {
+     "w": "Earth-sized,",
+     "start": 103.31,
+     "end": 103.8138,
+     "conf": 0.16,
+     "syl": [
+      [
+       103.31,
+       103.5528
+      ],
+      [
+       103.5483,
+       103.8138
+      ]
+     ]
+    },
+    {
+     "w": "glowing",
+     "start": 103.8837,
+     "end": 104.3915,
+     "conf": 0.984,
+     "syl": [
+      [
+       103.8837,
+       104.1308
+      ],
+      [
+       104.1489,
+       104.3915
+      ]
+     ]
+    },
+    {
+     "w": "in",
+     "start": 104.41,
+     "end": 104.6525,
+     "conf": 0.905
+    },
+    {
+     "w": "a",
+     "start": 104.67,
+     "end": 104.9125,
+     "conf": 0.988
+    },
+    {
+     "w": "cast-off",
+     "start": 104.94,
+     "end": 105.4431,
+     "conf": 0.988,
+     "syl": [
+      [
+       104.94,
+       105.1826
+      ],
+      [
+       105.2005,
+       105.4431
+      ]
+     ]
+    },
+    {
+     "w": "shell.",
+     "start": 105.45,
+     "end": 106.2546,
+     "conf": 0.982
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "lang": "en",
+   "text": "A heavy star builds up to iron, then its core falls in;",
+   "start": 106.2339,
+   "end": 110.3976,
+   "section": "verse3",
+   "part": "lead",
+   "words": [
+    {
+     "w": "A",
+     "start": 106.2339,
+     "end": 106.4767,
+     "conf": 0.95
+    },
+    {
+     "w": "heavy",
+     "start": 106.47,
+     "end": 106.9737,
+     "conf": 0.992,
+     "syl": [
+      [
+       106.47,
+       106.7128
+      ],
+      [
+       106.7309,
+       106.9737
+      ]
+     ]
+    },
+    {
+     "w": "star",
+     "start": 106.97,
+     "end": 107.2128,
+     "conf": 0.994
+    },
+    {
+     "w": "builds",
+     "start": 107.29,
+     "end": 107.5328,
+     "conf": 0.997
+    },
+    {
+     "w": "up",
+     "start": 107.56,
+     "end": 107.8026,
+     "conf": 0.972
+    },
+    {
+     "w": "to",
+     "start": 107.8,
+     "end": 108.0968,
+     "conf": 0.978
+    },
+    {
+     "w": "iron,",
+     "start": 108.06,
+     "end": 108.5632,
+     "conf": 0.972,
+     "syl": [
+      [
+       108.06,
+       108.3026
+      ],
+      [
+       108.3206,
+       108.5632
+      ]
+     ]
+    },
+    {
+     "w": "then",
+     "start": 108.57,
+     "end": 108.8126,
+     "conf": 0.608
+    },
+    {
+     "w": "its",
+     "start": 108.8413,
+     "end": 109.0838,
+     "conf": 0.739
+    },
+    {
+     "w": "core",
+     "start": 109.0476,
+     "end": 109.3443,
+     "conf": 0.998
+    },
+    {
+     "w": "falls",
+     "start": 109.38,
+     "end": 109.6225,
+     "conf": 0.996
+    },
+    {
+     "w": "in;",
+     "start": 109.67,
+     "end": 110.3976,
+     "conf": 0.983
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "lang": "en",
+   "text": "it blows apart; a neutron star, a city wide, may spin.",
+   "start": 110.4,
+   "end": 114.52,
+   "section": "verse3",
+   "part": "lead",
+   "words": [
+    {
+     "w": "it",
+     "start": 110.4,
+     "end": 110.6426,
+     "conf": 0.874
+    },
+    {
+     "w": "blows",
+     "start": 110.64,
+     "end": 110.8826,
+     "conf": 0.973
+    },
+    {
+     "w": "apart;",
+     "start": 110.93,
+     "end": 111.4331,
+     "conf": 0.958,
+     "syl": [
+      [
+       110.93,
+       111.1726
+      ],
+      [
+       111.1905,
+       111.4331
+      ]
+     ]
+    },
+    {
+     "w": "a",
+     "start": 111.46,
+     "end": 111.7432,
+     "conf": 0.99
+    },
+    {
+     "w": "neutron",
+     "start": 111.7077,
+     "end": 112.2108,
+     "conf": 0.988,
+     "syl": [
+      [
+       111.7077,
+       111.9502
+      ],
+      [
+       111.9682,
+       112.2108
+      ]
+     ]
+    },
+    {
+     "w": "star,",
+     "start": 112.23,
+     "end": 112.4726,
+     "conf": 0.995
+    },
+    {
+     "w": "a",
+     "start": 112.53,
+     "end": 112.7726,
+     "conf": 0.984
+    },
+    {
+     "w": "city",
+     "start": 112.78,
+     "end": 113.2832,
+     "conf": 0.997,
+     "syl": [
+      [
+       112.78,
+       113.0226
+      ],
+      [
+       113.0406,
+       113.2832
+      ]
+     ]
+    },
+    {
+     "w": "wide,",
+     "start": 113.27,
+     "end": 113.5125,
+     "conf": 0.778
+    },
+    {
+     "w": "may",
+     "start": 113.54,
+     "end": 113.7825,
+     "conf": 0.92
+    },
+    {
+     "w": "spin.",
+     "start": 113.7924,
+     "end": 114.52,
+     "conf": 0.996
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "lang": "en",
+   "text": "The iron in your blood was forged in blasts where stars were torn,",
+   "start": 114.5741,
+   "end": 118.6975,
+   "section": "verse3",
+   "part": "lead",
+   "words": [
+    {
+     "w": "The",
+     "start": 114.5741,
+     "end": 114.8167,
+     "conf": 0.945
+    },
+    {
+     "w": "iron",
+     "start": 114.84,
+     "end": 115.3426,
+     "conf": 0.992,
+     "syl": [
+      [
+       114.84,
+       115.0823
+      ],
+      [
+       115.1003,
+       115.3426
+      ]
+     ]
+    },
+    {
+     "w": "in",
+     "start": 115.35,
+     "end": 115.5923,
+     "conf": 0.998
+    },
+    {
+     "w": "your",
+     "start": 115.61,
+     "end": 115.8523,
+     "conf": 0.995
+    },
+    {
+     "w": "blood",
+     "start": 115.8759,
+     "end": 116.1184,
+     "conf": 0.998
+    },
+    {
+     "w": "was",
+     "start": 116.1365,
+     "end": 116.379,
+     "conf": 0.995
+    },
+    {
+     "w": "forged",
+     "start": 116.4,
+     "end": 116.6832,
+     "conf": 0.993
+    },
+    {
+     "w": "in",
+     "start": 116.66,
+     "end": 116.9523,
+     "conf": 0.988
+    },
+    {
+     "w": "blasts",
+     "start": 116.9,
+     "end": 117.1426,
+     "conf": 0.401
+    },
+    {
+     "w": "where",
+     "start": 117.18,
+     "end": 117.4768,
+     "conf": 0.666
+    },
+    {
+     "w": "stars",
+     "start": 117.44,
+     "end": 117.6826,
+     "conf": 0.987
+    },
+    {
+     "w": "were",
+     "start": 117.71,
+     "end": 117.9526,
+     "conf": 0.936
+    },
+    {
+     "w": "torn,",
+     "start": 117.97,
+     "end": 118.6975,
+     "conf": 0.997
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "lang": "en",
+   "text": "some gold from neutron stars that crashed: most of you was star-born.",
+   "start": 118.75,
+   "end": 122.8581,
+   "section": "verse3",
+   "part": "lead",
+   "words": [
+    {
+     "w": "some",
+     "start": 118.75,
+     "end": 119.0332,
+     "conf": 0.889
+    },
+    {
+     "w": "gold",
+     "start": 118.99,
+     "end": 119.2326,
+     "conf": 0.726
+    },
+    {
+     "w": "from",
+     "start": 119.27,
+     "end": 119.5126,
+     "conf": 0.988
+    },
+    {
+     "w": "neutron",
+     "start": 119.53,
+     "end": 120.0326,
+     "conf": 0.987,
+     "syl": [
+      [
+       119.53,
+       119.7723
+      ],
+      [
+       119.7903,
+       120.0326
+      ]
+     ]
+    },
+    {
+     "w": "stars",
+     "start": 120.05,
+     "end": 120.2922,
+     "conf": 0.996
+    },
+    {
+     "w": "that",
+     "start": 120.31,
+     "end": 120.5522,
+     "conf": 0.986
+    },
+    {
+     "w": "crashed:",
+     "start": 120.57,
+     "end": 120.8126,
+     "conf": 0.989
+    },
+    {
+     "w": "most",
+     "start": 120.8123,
+     "end": 121.0684,
+     "conf": 0.134
+    },
+    {
+     "w": "of",
+     "start": 121.09,
+     "end": 121.3326,
+     "conf": 0.906
+    },
+    {
+     "w": "you",
+     "start": 121.35,
+     "end": 121.5926,
+     "conf": 0.975
+    },
+    {
+     "w": "was",
+     "start": 121.61,
+     "end": 121.8526,
+     "conf": 0.184
+    },
+    {
+     "w": "star-born.",
+     "start": 121.87,
+     "end": 122.8581,
+     "conf": 0.965,
+     "syl": [
+      [
+       121.87,
+       122.1126
+      ],
+      [
+       122.1305,
+       122.8581
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "lang": "en",
+   "text": "Our Milky Way: a barred, flat disc, a bulge, a halo wide;",
+   "start": 122.9106,
+   "end": 127.0253,
+   "section": "verse3",
+   "part": "lead",
+   "words": [
+    {
+     "w": "Our",
+     "start": 122.9106,
+     "end": 123.1531,
+     "conf": 0.247
+    },
+    {
+     "w": "Milky",
+     "start": 123.19,
+     "end": 123.6931,
+     "conf": 0.743,
+     "syl": [
+      [
+       123.19,
+       123.4326
+      ],
+      [
+       123.4505,
+       123.6931
+      ]
+     ]
+    },
+    {
+     "w": "Way:",
+     "start": 123.77,
+     "end": 124.0126,
+     "conf": 0.97
+    },
+    {
+     "w": "a",
+     "start": 123.9,
+     "end": 124.1426,
+     "conf": 0.938
+    },
+    {
+     "w": "barred,",
+     "start": 124.22,
+     "end": 124.4626,
+     "conf": 0.296
+    },
+    {
+     "w": "flat",
+     "start": 124.48,
+     "end": 124.7226,
+     "conf": 0.282
+    },
+    {
+     "w": "disc,",
+     "start": 124.74,
+     "end": 124.9822,
+     "conf": 0.726
+    },
+    {
+     "w": "a",
+     "start": 124.98,
+     "end": 125.2583,
+     "conf": 0.0
+    },
+    {
+     "w": "bulge,",
+     "start": 125.26,
+     "end": 125.5026,
+     "conf": 0.854
+    },
+    {
+     "w": "a",
+     "start": 125.52,
+     "end": 125.7626,
+     "conf": 0.0
+    },
+    {
+     "w": "halo",
+     "start": 125.78,
+     "end": 126.2831,
+     "conf": 0.463,
+     "syl": [
+      [
+       125.78,
+       126.0226
+      ],
+      [
+       126.0405,
+       126.2831
+      ]
+     ]
+    },
+    {
+     "w": "wide;",
+     "start": 126.2977,
+     "end": 127.0253,
+     "conf": 0.184
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "lang": "en",
+   "text": "young stars shine blue along the arms; the oldest roam outside.",
+   "start": 127.09,
+   "end": 131.1974,
+   "section": "verse3",
+   "part": "lead",
+   "words": [
+    {
+     "w": "young",
+     "start": 127.09,
+     "end": 127.3325,
+     "conf": 0.435
+    },
+    {
+     "w": "stars",
+     "start": 127.34,
+     "end": 127.5826,
+     "conf": 0.65
+    },
+    {
+     "w": "shine",
+     "start": 127.61,
+     "end": 127.8526,
+     "conf": 0.991
+    },
+    {
+     "w": "blue",
+     "start": 127.86,
+     "end": 128.1026,
+     "conf": 0.992
+    },
+    {
+     "w": "along",
+     "start": 128.17,
+     "end": 128.6732,
+     "conf": 0.864,
+     "syl": [
+      [
+       128.17,
+       128.4126
+      ],
+      [
+       128.4306,
+       128.6732
+      ]
+     ]
+    },
+    {
+     "w": "the",
+     "start": 128.68,
+     "end": 128.9226,
+     "conf": 0.993
+    },
+    {
+     "w": "arms;",
+     "start": 128.95,
+     "end": 129.1926,
+     "conf": 0.988
+    },
+    {
+     "w": "the",
+     "start": 129.19,
+     "end": 129.4506,
+     "conf": 0.984
+    },
+    {
+     "w": "oldest",
+     "start": 129.42,
+     "end": 129.9225,
+     "conf": 0.994,
+     "syl": [
+      [
+       129.42,
+       129.6622
+      ],
+      [
+       129.6803,
+       129.9225
+      ]
+     ]
+    },
+    {
+     "w": "roam",
+     "start": 129.99,
+     "end": 130.2323,
+     "conf": 0.593
+    },
+    {
+     "w": "outside.",
+     "start": 130.21,
+     "end": 131.1974,
+     "conf": 0.993,
+     "syl": [
+      [
+       130.21,
+       130.4523
+      ],
+      [
+       130.3621,
+       131.1974
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "lang": "en",
+   "text": "The Sun goes round the centre once a quarter-billion years;",
+   "start": 131.202,
+   "end": 135.3633,
+   "section": "verse3",
+   "part": "lead",
+   "words": [
+    {
+     "w": "The",
+     "start": 131.202,
+     "end": 131.4897,
+     "conf": 0.99
+    },
+    {
+     "w": "Sun",
+     "start": 131.46,
+     "end": 131.8019,
+     "conf": 0.963
+    },
+    {
+     "w": "goes",
+     "start": 131.77,
+     "end": 132.0125,
+     "conf": 0.999
+    },
+    {
+     "w": "round",
+     "start": 132.03,
+     "end": 132.2726,
+     "conf": 0.69
+    },
+    {
+     "w": "the",
+     "start": 132.3,
+     "end": 132.5426,
+     "conf": 0.986
+    },
+    {
+     "w": "centre",
+     "start": 132.55,
+     "end": 133.0537,
+     "conf": 0.481,
+     "syl": [
+      [
+       132.55,
+       132.7928
+      ],
+      [
+       132.8108,
+       133.0537
+      ]
+     ]
+    },
+    {
+     "w": "once",
+     "start": 132.9633,
+     "end": 133.3141,
+     "conf": 0.795
+    },
+    {
+     "w": "a",
+     "start": 133.37,
+     "end": 133.6123,
+     "conf": 0.891
+    },
+    {
+     "w": "quarter-billion",
+     "start": 133.6,
+     "end": 134.6249,
+     "conf": 0.998,
+     "syl": [
+      [
+       133.6,
+       133.8425
+      ],
+      [
+       133.8606,
+       134.1031
+      ],
+      [
+       134.1212,
+       134.364
+      ],
+      [
+       134.382,
+       134.6249
+      ]
+     ]
+    },
+    {
+     "w": "years;",
+     "start": 134.6353,
+     "end": 135.3633,
+     "conf": 0.999
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "lang": "en",
+   "text": "you map it from inside; through dust, my radio light appears.",
+   "start": 135.41,
+   "end": 139.528,
+   "section": "verse3",
+   "part": "lead",
+   "words": [
+    {
+     "w": "you",
+     "start": 135.41,
+     "end": 135.6523,
+     "conf": 0.994
+    },
+    {
+     "w": "map",
+     "start": 135.75,
+     "end": 135.9923,
+     "conf": 0.996
+    },
+    {
+     "w": "it",
+     "start": 135.95,
+     "end": 136.1923,
+     "conf": 0.994
+    },
+    {
+     "w": "from",
+     "start": 136.2,
+     "end": 136.4422,
+     "conf": 0.998
+    },
+    {
+     "w": "inside;",
+     "start": 136.46,
+     "end": 136.9626,
+     "conf": 0.996,
+     "syl": [
+      [
+       136.46,
+       136.7022
+      ],
+      [
+       136.7203,
+       136.9626
+      ]
+     ]
+    },
+    {
+     "w": "through",
+     "start": 136.89,
+     "end": 137.2135,
+     "conf": 0.67
+    },
+    {
+     "w": "dust,",
+     "start": 137.26,
+     "end": 137.5023,
+     "conf": 0.988
+    },
+    {
+     "w": "my",
+     "start": 137.51,
+     "end": 137.7523,
+     "conf": 0.988
+    },
+    {
+     "w": "radio",
+     "start": 137.77,
+     "end": 138.2725,
+     "conf": 0.758,
+     "syl": [
+      [
+       137.77,
+       138.0123
+      ],
+      [
+       138.0303,
+       138.1424
+      ],
+      [
+       138.1605,
+       138.2725
+      ]
+     ]
+    },
+    {
+     "w": "light",
+     "start": 138.28,
+     "end": 138.5222,
+     "conf": 0.983
+    },
+    {
+     "w": "appears.",
+     "start": 138.5409,
+     "end": 139.528,
+     "conf": 0.969,
+     "syl": [
+      [
+       138.5409,
+       138.7832
+      ],
+      [
+       138.7065,
+       139.528
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "lang": "en",
+   "text": "Beyond, I show smooth ellipticals, neat spirals, ragged forms;",
+   "start": 139.93,
+   "end": 143.78,
+   "section": "verse4",
+   "part": "lead",
+   "words": [
+    {
+     "w": "Beyond,",
+     "start": 139.93,
+     "end": 140.02,
+     "conf": 0.975,
+     "syl": [
+      [
+       139.93,
+       139.955
+      ],
+      [
+       139.975,
+       140.02
+      ]
+     ]
+    },
+    {
+     "w": "I",
+     "start": 140.1,
+     "end": 140.21,
+     "conf": 0.526
+    },
+    {
+     "w": "show",
+     "start": 140.22,
+     "end": 140.36,
+     "conf": 0.945
+    },
+    {
+     "w": "smooth",
+     "start": 140.37,
+     "end": 140.76,
+     "conf": 0.979
+    },
+    {
+     "w": "ellipticals,",
+     "start": 140.77,
+     "end": 141.44,
+     "conf": 0.978,
+     "syl": [
+      [
+       140.77,
+       140.86
+      ],
+      [
+       140.88,
+       141.12
+      ],
+      [
+       141.14,
+       141.25
+      ],
+      [
+       141.27,
+       141.44
+      ]
+     ]
+    },
+    {
+     "w": "neat",
+     "start": 141.66,
+     "end": 141.65,
+     "conf": 0.988
+    },
+    {
+     "w": "spirals,",
+     "start": 141.66,
+     "end": 142.42,
+     "conf": 0.998,
+     "syl": [
+      [
+       141.66,
+       142.03
+      ],
+      [
+       142.05,
+       142.42
+      ]
+     ]
+    },
+    {
+     "w": "ragged",
+     "start": 142.85,
+     "end": 143.1,
+     "conf": 0.97,
+     "syl": [
+      [
+       142.85,
+       142.955
+      ],
+      [
+       142.975,
+       143.1
+      ]
+     ]
+    },
+    {
+     "w": "forms;",
+     "start": 143.12,
+     "end": 143.78,
+     "conf": 0.993
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "lang": "en",
+   "text": "the discs spin round in order; in big smooth ones, stars swarm.",
+   "start": 143.7444,
+   "end": 147.8986,
+   "section": "verse4",
+   "part": "lead",
+   "words": [
+    {
+     "w": "the",
+     "start": 143.7444,
+     "end": 143.9862,
+     "conf": 0.418
+    },
+    {
+     "w": "discs",
+     "start": 144.01,
+     "end": 144.2523,
+     "conf": 0.0
+    },
+    {
+     "w": "spin",
+     "start": 144.1743,
+     "end": 144.5068,
+     "conf": 0.996
+    },
+    {
+     "w": "round",
+     "start": 144.55,
+     "end": 144.7923,
+     "conf": 0.812
+    },
+    {
+     "w": "in",
+     "start": 144.8,
+     "end": 145.0423,
+     "conf": 0.894
+    },
+    {
+     "w": "order;",
+     "start": 145.0453,
+     "end": 145.8081,
+     "conf": 0.999,
+     "syl": [
+      [
+       145.0453,
+       145.2876
+      ],
+      [
+       145.3056,
+       145.8081
+      ]
+     ]
+    },
+    {
+     "w": "in",
+     "start": 145.83,
+     "end": 146.1174,
+     "conf": 0.0
+    },
+    {
+     "w": "big",
+     "start": 146.0865,
+     "end": 146.3288,
+     "conf": 0.811
+    },
+    {
+     "w": "smooth",
+     "start": 146.35,
+     "end": 146.5968,
+     "conf": 0.797
+    },
+    {
+     "w": "ones,",
+     "start": 146.6071,
+     "end": 147.1096,
+     "conf": 0.983
+    },
+    {
+     "w": "stars",
+     "start": 147.0,
+     "end": 147.3235,
+     "conf": 0.84
+    },
+    {
+     "w": "swarm.",
+     "start": 147.36,
+     "end": 147.8986,
+     "conf": 0.851
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "lang": "en",
+   "text": "My colour tells: blue ones make stars; red ones are low on gas;",
+   "start": 147.92,
+   "end": 152.0159,
+   "section": "verse4",
+   "part": "lead",
+   "words": [
+    {
+     "w": "My",
+     "start": 147.92,
+     "end": 148.2074,
+     "conf": 0.985
+    },
+    {
+     "w": "colour",
+     "start": 148.15,
+     "end": 148.6525,
+     "conf": 0.482,
+     "syl": [
+      [
+       148.15,
+       148.3923
+      ],
+      [
+       148.4102,
+       148.6525
+      ]
+     ]
+    },
+    {
+     "w": "tells:",
+     "start": 148.71,
+     "end": 148.9523,
+     "conf": 0.984
+    },
+    {
+     "w": "blue",
+     "start": 148.77,
+     "end": 149.1206,
+     "conf": 0.397
+    },
+    {
+     "w": "ones",
+     "start": 149.26,
+     "end": 149.502,
+     "conf": 0.992
+    },
+    {
+     "w": "make",
+     "start": 149.47,
+     "end": 149.712,
+     "conf": 0.975
+    },
+    {
+     "w": "stars;",
+     "start": 149.73,
+     "end": 149.972,
+     "conf": 0.948
+    },
+    {
+     "w": "red",
+     "start": 149.8819,
+     "end": 150.232,
+     "conf": 0.382
+    },
+    {
+     "w": "ones",
+     "start": 150.26,
+     "end": 150.502,
+     "conf": 0.986
+    },
+    {
+     "w": "are",
+     "start": 150.52,
+     "end": 150.762,
+     "conf": 0.99
+    },
+    {
+     "w": "low",
+     "start": 150.77,
+     "end": 151.012,
+     "conf": 0.971
+    },
+    {
+     "w": "on",
+     "start": 151.03,
+     "end": 151.272,
+     "conf": 0.994
+    },
+    {
+     "w": "gas;",
+     "start": 151.29,
+     "end": 152.0159,
+     "conf": 0.994
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "lang": "en",
+   "text": "most big ones hide, at heart, a black hole that tracks the bulge's mass.",
+   "start": 152.07,
+   "end": 156.2062,
+   "section": "verse4",
+   "part": "lead",
+   "words": [
+    {
+     "w": "most",
+     "start": 152.07,
+     "end": 152.312,
+     "conf": 0.556
+    },
+    {
+     "w": "big",
+     "start": 152.34,
+     "end": 152.5865,
+     "conf": 0.983
+    },
+    {
+     "w": "ones",
+     "start": 152.59,
+     "end": 152.832,
+     "conf": 0.992
+    },
+    {
+     "w": "hide,",
+     "start": 152.85,
+     "end": 153.092,
+     "conf": 0.97
+    },
+    {
+     "w": "at",
+     "start": 153.12,
+     "end": 153.362,
+     "conf": 0.325
+    },
+    {
+     "w": "heart,",
+     "start": 153.37,
+     "end": 153.6121,
+     "conf": 0.479
+    },
+    {
+     "w": "a",
+     "start": 153.63,
+     "end": 153.89,
+     "conf": 0.784
+    },
+    {
+     "w": "black",
+     "start": 153.89,
+     "end": 154.132,
+     "conf": 0.995
+    },
+    {
+     "w": "hole",
+     "start": 154.16,
+     "end": 154.2945,
+     "conf": 0.993
+    },
+    {
+     "w": "that",
+     "start": 154.28,
+     "end": 154.3919,
+     "conf": 0.98
+    },
+    {
+     "w": "tracks",
+     "start": 154.39,
+     "end": 154.7041,
+     "conf": 0.993
+    },
+    {
+     "w": "the",
+     "start": 154.56,
+     "end": 154.8471,
+     "conf": 0.992
+    },
+    {
+     "w": "bulge's",
+     "start": 154.93,
+     "end": 155.432,
+     "conf": 0.43,
+     "syl": [
+      [
+       154.93,
+       155.172
+      ],
+      [
+       155.19,
+       155.432
+      ]
+     ]
+    },
+    {
+     "w": "mass.",
+     "start": 155.48,
+     "end": 156.2062,
+     "conf": 0.143
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "lang": "en",
+   "text": "Just crush a star down small until escape speed beats my own:",
+   "start": 156.24,
+   "end": 160.3409,
+   "section": "verse4",
+   "part": "lead",
+   "words": [
+    {
+     "w": "Just",
+     "start": 156.24,
+     "end": 156.4823,
+     "conf": 0.955
+    },
+    {
+     "w": "crush",
+     "start": 156.46,
+     "end": 156.7022,
+     "conf": 0.909
+    },
+    {
+     "w": "a",
+     "start": 156.7509,
+     "end": 156.9932,
+     "conf": 0.802
+    },
+    {
+     "w": "star",
+     "start": 156.98,
+     "end": 157.2223,
+     "conf": 0.999
+    },
+    {
+     "w": "down",
+     "start": 157.27,
+     "end": 157.5123,
+     "conf": 0.984
+    },
+    {
+     "w": "small",
+     "start": 157.56,
+     "end": 157.8023,
+     "conf": 0.956
+    },
+    {
+     "w": "until",
+     "start": 157.8,
+     "end": 158.3567,
+     "conf": 0.683,
+     "syl": [
+      [
+       157.8,
+       158.0964
+      ],
+      [
+       158.1144,
+       158.3567
+      ]
+     ]
+    },
+    {
+     "w": "escape",
+     "start": 158.3127,
+     "end": 158.8152,
+     "conf": 0.741,
+     "syl": [
+      [
+       158.3127,
+       158.555
+      ],
+      [
+       158.5549,
+       158.8152
+      ]
+     ]
+    },
+    {
+     "w": "speed",
+     "start": 158.7656,
+     "end": 159.0755,
+     "conf": 0.983
+    },
+    {
+     "w": "beats",
+     "start": 159.07,
+     "end": 159.3123,
+     "conf": 0.838
+    },
+    {
+     "w": "my",
+     "start": 159.36,
+     "end": 159.6023,
+     "conf": 0.986
+    },
+    {
+     "w": "own:",
+     "start": 159.6142,
+     "end": 160.3409,
+     "conf": 0.986
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "lang": "en",
+   "text": "the Sun, at three kilometres: a black hole, dark, alone.",
+   "start": 160.35,
+   "end": 164.5082,
+   "section": "verse4",
+   "part": "lead",
+   "words": [
+    {
+     "w": "the",
+     "start": 160.35,
+     "end": 160.6374,
+     "conf": 0.755
+    },
+    {
+     "w": "Sun,",
+     "start": 160.67,
+     "end": 160.9122,
+     "conf": 0.875
+    },
+    {
+     "w": "at",
+     "start": 160.9156,
+     "end": 161.1579,
+     "conf": 0.98
+    },
+    {
+     "w": "three",
+     "start": 161.18,
+     "end": 161.4539,
+     "conf": 0.6
+    },
+    {
+     "w": "kilometres:",
+     "start": 161.4,
+     "end": 162.4241,
+     "conf": 0.409,
+     "syl": [
+      [
+       161.4,
+       161.6423
+      ],
+      [
+       161.6603,
+       161.9029
+      ],
+      [
+       161.9209,
+       162.1634
+      ],
+      [
+       162.1815,
+       162.4241
+      ]
+     ]
+    },
+    {
+     "w": "a",
+     "start": 162.5,
+     "end": 162.7742,
+     "conf": 0.236
+    },
+    {
+     "w": "black",
+     "start": 162.71,
+     "end": 162.9526,
+     "conf": 0.998
+    },
+    {
+     "w": "hole,",
+     "start": 163.0,
+     "end": 163.2426,
+     "conf": 0.998
+    },
+    {
+     "w": "dark,",
+     "start": 163.29,
+     "end": 163.5325,
+     "conf": 0.491
+    },
+    {
+     "w": "alone.",
+     "start": 163.52,
+     "end": 164.5082,
+     "conf": 0.861,
+     "syl": [
+      [
+       163.52,
+       163.7625
+      ],
+      [
+       163.7806,
+       164.5082
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "lang": "en",
+   "text": "Stars race around our Galaxy's heart: four million suns of dark;",
+   "start": 164.56,
+   "end": 168.676,
+   "section": "verse4",
+   "part": "lead",
+   "words": [
+    {
+     "w": "Stars",
+     "start": 164.56,
+     "end": 164.8432,
+     "conf": 0.96
+    },
+    {
+     "w": "race",
+     "start": 164.83,
+     "end": 165.072,
+     "conf": 0.984
+    },
+    {
+     "w": "around",
+     "start": 165.1,
+     "end": 165.6022,
+     "conf": 0.998,
+     "syl": [
+      [
+       165.1,
+       165.342
+      ],
+      [
+       165.36,
+       165.6022
+      ]
+     ]
+    },
+    {
+     "w": "our",
+     "start": 165.62,
+     "end": 165.8622,
+     "conf": 0.948
+    },
+    {
+     "w": "Galaxy's",
+     "start": 165.86,
+     "end": 166.3625,
+     "conf": 0.96,
+     "syl": [
+      [
+       165.86,
+       166.1023
+      ],
+      [
+       166.1202,
+       166.2323
+      ],
+      [
+       166.2505,
+       166.3625
+      ]
+     ]
+    },
+    {
+     "w": "heart:",
+     "start": 166.38,
+     "end": 166.6223,
+     "conf": 0.933
+    },
+    {
+     "w": "four",
+     "start": 166.57,
+     "end": 166.8574,
+     "conf": 0.912
+    },
+    {
+     "w": "million",
+     "start": 166.91,
+     "end": 167.4121,
+     "conf": 0.973,
+     "syl": [
+      [
+       166.91,
+       167.152
+      ],
+      [
+       167.17,
+       167.4121
+      ]
+     ]
+    },
+    {
+     "w": "suns",
+     "start": 167.45,
+     "end": 167.692,
+     "conf": 0.97
+    },
+    {
+     "w": "of",
+     "start": 167.72,
+     "end": 167.962,
+     "conf": 0.88
+    },
+    {
+     "w": "dark;",
+     "start": 167.95,
+     "end": 168.676,
+     "conf": 0.948
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "lang": "en",
+   "text": "a telescope as wide as Earth then caught its shadow's mark.",
+   "start": 168.7253,
+   "end": 172.8318,
+   "section": "verse4",
+   "part": "lead",
+   "words": [
+    {
+     "w": "a",
+     "start": 168.7253,
+     "end": 168.9673,
+     "conf": 0.915
+    },
+    {
+     "w": "telescope",
+     "start": 168.99,
+     "end": 169.7529,
+     "conf": 0.996,
+     "syl": [
+      [
+       168.99,
+       169.2323
+      ],
+      [
+       169.2503,
+       169.4926
+      ],
+      [
+       169.5106,
+       169.7529
+      ]
+     ]
+    },
+    {
+     "w": "as",
+     "start": 169.77,
+     "end": 170.0123,
+     "conf": 0.87
+    },
+    {
+     "w": "wide",
+     "start": 170.02,
+     "end": 170.2622,
+     "conf": 0.31
+    },
+    {
+     "w": "as",
+     "start": 170.29,
+     "end": 170.5322,
+     "conf": 0.988
+    },
+    {
+     "w": "Earth",
+     "start": 170.5471,
+     "end": 170.7888,
+     "conf": 0.524
+    },
+    {
+     "w": "then",
+     "start": 170.8,
+     "end": 171.0417,
+     "conf": 0.0
+    },
+    {
+     "w": "caught",
+     "start": 171.08,
+     "end": 171.3217,
+     "conf": 0.431
+    },
+    {
+     "w": "its",
+     "start": 171.32,
+     "end": 171.5617,
+     "conf": 0.944
+    },
+    {
+     "w": "shadow's",
+     "start": 171.5859,
+     "end": 172.088,
+     "conf": 0.477,
+     "syl": [
+      [
+       171.5859,
+       171.8279
+      ],
+      [
+       171.846,
+       172.088
+      ]
+     ]
+    },
+    {
+     "w": "mark.",
+     "start": 172.1059,
+     "end": 172.8318,
+     "conf": 0.179
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "lang": "en",
+   "text": "How do you know? You read my light:",
+   "start": 173.18,
+   "end": 176.9871,
+   "section": "chorus2",
+   "part": "chorus",
+   "words": [
+    {
+     "w": "How",
+     "start": 173.18,
+     "end": 173.422,
+     "conf": 0.961
+    },
+    {
+     "w": "do",
+     "start": 173.4059,
+     "end": 173.6479,
+     "conf": 0.984
+    },
+    {
+     "w": "you",
+     "start": 173.66,
+     "end": 174.1625,
+     "conf": 0.972
+    },
+    {
+     "w": "know?",
+     "start": 174.1865,
+     "end": 174.9481,
+     "conf": 0.995
+    },
+    {
+     "w": "You",
+     "start": 174.96,
+     "end": 175.2017,
+     "conf": 0.973
+    },
+    {
+     "w": "read",
+     "start": 175.24,
+     "end": 175.482,
+     "conf": 0.993
+    },
+    {
+     "w": "my",
+     "start": 175.49,
+     "end": 175.732,
+     "conf": 0.978
+    },
+    {
+     "w": "light:",
+     "start": 175.74,
+     "end": 176.9871,
+     "conf": 0.0
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "lang": "en",
+   "text": "each colour, line and shift I carry through the night.",
+   "start": 177.04,
+   "end": 181.1548,
+   "section": "chorus2",
+   "part": "chorus",
+   "words": [
+    {
+     "w": "each",
+     "start": 177.04,
+     "end": 177.327,
+     "conf": 0.959
+    },
+    {
+     "w": "colour,",
+     "start": 177.26,
+     "end": 177.816,
+     "conf": 0.404,
+     "syl": [
+      [
+       177.26,
+       177.5561
+      ],
+      [
+       177.574,
+       177.816
+      ]
+     ]
+    },
+    {
+     "w": "line",
+     "start": 177.84,
+     "end": 178.082,
+     "conf": 0.942
+    },
+    {
+     "w": "and",
+     "start": 178.09,
+     "end": 178.332,
+     "conf": 0.531
+    },
+    {
+     "w": "shift",
+     "start": 178.35,
+     "end": 178.592,
+     "conf": 0.594
+    },
+    {
+     "w": "I",
+     "start": 178.6,
+     "end": 178.842,
+     "conf": 0.135
+    },
+    {
+     "w": "carry",
+     "start": 178.81,
+     "end": 179.4021,
+     "conf": 0.666,
+     "syl": [
+      [
+       178.81,
+       179.1421
+      ],
+      [
+       179.1601,
+       179.4021
+      ]
+     ]
+    },
+    {
+     "w": "through",
+     "start": 179.39,
+     "end": 179.6323,
+     "conf": 0.95
+    },
+    {
+     "w": "the",
+     "start": 179.64,
+     "end": 179.8823,
+     "conf": 0.978
+    },
+    {
+     "w": "night.",
+     "start": 179.8,
+     "end": 181.1548,
+     "conf": 0.065
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "lang": "en",
+   "text": "Where I can't leave, you weigh what swings outside,",
+   "start": 181.21,
+   "end": 185.3139,
+   "section": "chorus2",
+   "part": "chorus",
+   "words": [
+    {
+     "w": "Where",
+     "start": 181.21,
+     "end": 181.452,
+     "conf": 0.47
+    },
+    {
+     "w": "I",
+     "start": 181.4683,
+     "end": 181.7103,
+     "conf": 0.983
+    },
+    {
+     "w": "can't",
+     "start": 181.74,
+     "end": 181.982,
+     "conf": 0.973
+    },
+    {
+     "w": "leave,",
+     "start": 181.99,
+     "end": 182.2317,
+     "conf": 0.85
+    },
+    {
+     "w": "you",
+     "start": 182.2479,
+     "end": 182.4897,
+     "conf": 0.465
+    },
+    {
+     "w": "weigh",
+     "start": 182.5,
+     "end": 182.742,
+     "conf": 0.0
+    },
+    {
+     "w": "what",
+     "start": 182.8,
+     "end": 183.042,
+     "conf": 0.256
+    },
+    {
+     "w": "swings",
+     "start": 183.03,
+     "end": 183.272,
+     "conf": 0.91
+    },
+    {
+     "w": "outside,",
+     "start": 183.2877,
+     "end": 185.3139,
+     "conf": 0.964,
+     "syl": [
+      [
+       183.2877,
+       183.5297
+      ],
+      [
+       183.4395,
+       185.3139
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "lang": "en",
+   "text": "and hear the ripples when black holes collide.",
+   "start": 185.37,
+   "end": 189.4644,
+   "section": "chorus2",
+   "part": "chorus",
+   "words": [
+    {
+     "w": "and",
+     "start": 185.37,
+     "end": 185.6117,
+     "conf": 0.793
+    },
+    {
+     "w": "hear",
+     "start": 185.63,
+     "end": 185.872,
+     "conf": 0.651
+    },
+    {
+     "w": "the",
+     "start": 185.89,
+     "end": 186.132,
+     "conf": 0.98
+    },
+    {
+     "w": "ripples",
+     "start": 186.15,
+     "end": 186.6525,
+     "conf": 0.857,
+     "syl": [
+      [
+       186.15,
+       186.3923
+      ],
+      [
+       186.4102,
+       186.6525
+      ]
+     ]
+    },
+    {
+     "w": "when",
+     "start": 186.6683,
+     "end": 186.91,
+     "conf": 0.336
+    },
+    {
+     "w": "black",
+     "start": 186.9279,
+     "end": 187.1697,
+     "conf": 0.738
+    },
+    {
+     "w": "holes",
+     "start": 187.1607,
+     "end": 187.4297,
+     "conf": 0.995
+    },
+    {
+     "w": "collide.",
+     "start": 187.44,
+     "end": 189.4644,
+     "conf": 0.985,
+     "syl": [
+      [
+       187.44,
+       187.682
+      ],
+      [
+       187.7,
+       189.4644
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "lang": "en",
+   "text": "Far stars and cluster galaxies move too fast for atoms' weight;",
+   "start": 193.68,
+   "end": 197.7948,
+   "section": "verse5",
+   "part": "lead",
+   "words": [
+    {
+     "w": "Far",
+     "start": 193.68,
+     "end": 193.9217,
+     "conf": 0.491
+    },
+    {
+     "w": "stars",
+     "start": 193.95,
+     "end": 194.192,
+     "conf": 0.952
+    },
+    {
+     "w": "and",
+     "start": 194.23,
+     "end": 194.472,
+     "conf": 0.567
+    },
+    {
+     "w": "cluster",
+     "start": 194.46,
+     "end": 194.9625,
+     "conf": 0.873,
+     "syl": [
+      [
+       194.46,
+       194.7022
+      ],
+      [
+       194.7203,
+       194.9625
+      ]
+     ]
+    },
+    {
+     "w": "galaxies",
+     "start": 194.98,
+     "end": 195.4814,
+     "conf": 0.986,
+     "syl": [
+      [
+       194.98,
+       195.2217
+      ],
+      [
+       195.2397,
+       195.3515
+      ],
+      [
+       195.3471,
+       195.4814
+      ]
+     ]
+    },
+    {
+     "w": "move",
+     "start": 195.49,
+     "end": 195.768,
+     "conf": 0.894
+    },
+    {
+     "w": "too",
+     "start": 195.7653,
+     "end": 196.0074,
+     "conf": 0.118
+    },
+    {
+     "w": "fast",
+     "start": 196.02,
+     "end": 196.2615,
+     "conf": 0.995
+    },
+    {
+     "w": "for",
+     "start": 196.29,
+     "end": 196.5944,
+     "conf": 0.08
+    },
+    {
+     "w": "atoms'",
+     "start": 196.54,
+     "end": 197.042,
+     "conf": 0.4,
+     "syl": [
+      [
+       196.54,
+       196.782
+      ],
+      [
+       196.8,
+       197.042
+      ]
+     ]
+    },
+    {
+     "w": "weight;",
+     "start": 197.07,
+     "end": 197.7948,
+     "conf": 0.349
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "lang": "en",
+   "text": "I bend round five times more, unseen: dark matter's hidden freight.",
+   "start": 197.83,
+   "end": 201.9419,
+   "section": "verse5",
+   "part": "lead",
+   "words": [
+    {
+     "w": "I",
+     "start": 197.83,
+     "end": 198.072,
+     "conf": 0.823
+    },
+    {
+     "w": "bend",
+     "start": 198.1,
+     "end": 198.3417,
+     "conf": 0.755
+    },
+    {
+     "w": "round",
+     "start": 198.37,
+     "end": 198.6117,
+     "conf": 0.882
+    },
+    {
+     "w": "five",
+     "start": 198.62,
+     "end": 198.862,
+     "conf": 0.961
+    },
+    {
+     "w": "times",
+     "start": 198.9,
+     "end": 199.142,
+     "conf": 0.998
+    },
+    {
+     "w": "more,",
+     "start": 199.15,
+     "end": 199.3917,
+     "conf": 0.988
+    },
+    {
+     "w": "unseen:",
+     "start": 199.4,
+     "end": 199.9499,
+     "conf": 0.919,
+     "syl": [
+      [
+       199.4,
+       199.6913
+      ],
+      [
+       199.7093,
+       199.9499
+      ]
+     ]
+    },
+    {
+     "w": "dark",
+     "start": 199.92,
+     "end": 200.1606,
+     "conf": 0.954
+    },
+    {
+     "w": "matter's",
+     "start": 200.18,
+     "end": 200.6809,
+     "conf": 0.476,
+     "syl": [
+      [
+       200.18,
+       200.4215
+      ],
+      [
+       200.4395,
+       200.6809
+      ]
+     ]
+    },
+    {
+     "w": "hidden",
+     "start": 200.7,
+     "end": 201.2021,
+     "conf": 0.628,
+     "syl": [
+      [
+       200.7,
+       200.942
+      ],
+      [
+       200.96,
+       201.2021
+      ]
+     ]
+    },
+    {
+     "w": "freight.",
+     "start": 201.2177,
+     "end": 201.9419,
+     "conf": 0.0
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "lang": "en",
+   "text": "Exploding white dwarfs, nearly twins, look fainter than they should:",
+   "start": 202.06,
+   "end": 206.0945,
+   "section": "verse5",
+   "part": "lead",
+   "words": [
+    {
+     "w": "Exploding",
+     "start": 202.06,
+     "end": 202.8204,
+     "conf": 0.398,
+     "syl": [
+      [
+       202.06,
+       202.3015
+      ],
+      [
+       202.2565,
+       202.5609
+      ],
+      [
+       202.5789,
+       202.8204
+      ]
+     ]
+    },
+    {
+     "w": "white",
+     "start": 202.77,
+     "end": 203.0117,
+     "conf": 0.93
+    },
+    {
+     "w": "dwarfs,",
+     "start": 203.0,
+     "end": 203.2417,
+     "conf": 0.974
+    },
+    {
+     "w": "nearly",
+     "start": 203.31,
+     "end": 203.8103,
+     "conf": 0.811,
+     "syl": [
+      [
+       203.31,
+       203.5512
+      ],
+      [
+       203.5691,
+       203.8103
+      ]
+     ]
+    },
+    {
+     "w": "twins,",
+     "start": 203.8118,
+     "end": 204.0535,
+     "conf": 0.992
+    },
+    {
+     "w": "look",
+     "start": 204.07,
+     "end": 204.3117,
+     "conf": 0.924
+    },
+    {
+     "w": "fainter",
+     "start": 204.33,
+     "end": 204.9029,
+     "conf": 0.881,
+     "syl": [
+      [
+       204.33,
+       204.6435
+      ],
+      [
+       204.6614,
+       204.9029
+      ]
+     ]
+    },
+    {
+     "w": "than",
+     "start": 204.85,
+     "end": 205.092,
+     "conf": 0.194
+    },
+    {
+     "w": "they",
+     "start": 205.11,
+     "end": 205.352,
+     "conf": 0.951
+    },
+    {
+     "w": "should:",
+     "start": 205.37,
+     "end": 206.0945,
+     "conf": 0.69
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "lang": "en",
+   "text": "expansion's speeding up: dark energy, not understood.",
+   "start": 206.2,
+   "end": 210.2437,
+   "section": "verse5",
+   "part": "lead",
+   "words": [
+    {
+     "w": "expansion's",
+     "start": 206.2,
+     "end": 206.9606,
+     "conf": 0.139,
+     "syl": [
+      [
+       206.2,
+       206.4417
+      ],
+      [
+       206.4237,
+       206.7012
+      ],
+      [
+       206.7191,
+       206.9606
+      ]
+     ]
+    },
+    {
+     "w": "speeding",
+     "start": 206.93,
+     "end": 207.4315,
+     "conf": 0.988,
+     "syl": [
+      [
+       206.93,
+       207.1717
+      ],
+      [
+       207.1898,
+       207.4315
+      ]
+     ]
+    },
+    {
+     "w": "up:",
+     "start": 207.4465,
+     "end": 207.6879,
+     "conf": 0.995
+    },
+    {
+     "w": "dark",
+     "start": 207.71,
+     "end": 207.9515,
+     "conf": 0.691
+    },
+    {
+     "w": "energy,",
+     "start": 207.96,
+     "end": 208.7212,
+     "conf": 0.993,
+     "syl": [
+      [
+       207.96,
+       208.2017
+      ],
+      [
+       208.2197,
+       208.4614
+      ],
+      [
+       208.4794,
+       208.7212
+      ]
+     ]
+    },
+    {
+     "w": "not",
+     "start": 208.75,
+     "end": 208.9917,
+     "conf": 0.836
+    },
+    {
+     "w": "understood.",
+     "start": 209.0,
+     "end": 210.2437,
+     "conf": 0.864,
+     "syl": [
+      [
+       209.0,
+       209.2417
+      ],
+      [
+       209.2598,
+       209.5015
+      ],
+      [
+       209.5194,
+       210.2437
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "lang": "en",
+   "text": "The farther out, the faster off: it's space that's stretching me;",
+   "start": 210.3018,
+   "end": 214.401,
+   "section": "verse5",
+   "part": "lead",
+   "words": [
+    {
+     "w": "The",
+     "start": 210.3018,
+     "end": 210.5432,
+     "conf": 0.306
+    },
+    {
+     "w": "farther",
+     "start": 210.57,
+     "end": 211.0714,
+     "conf": 0.686,
+     "syl": [
+      [
+       210.57,
+       210.8117
+      ],
+      [
+       210.8297,
+       211.0714
+      ]
+     ]
+    },
+    {
+     "w": "out,",
+     "start": 211.08,
+     "end": 211.3217,
+     "conf": 0.966
+    },
+    {
+     "w": "the",
+     "start": 211.2862,
+     "end": 211.582,
+     "conf": 0.992
+    },
+    {
+     "w": "faster",
+     "start": 211.6,
+     "end": 212.1009,
+     "conf": 0.997,
+     "syl": [
+      [
+       211.6,
+       211.8415
+      ],
+      [
+       211.819,
+       212.1009
+      ]
+     ]
+    },
+    {
+     "w": "off:",
+     "start": 212.12,
+     "end": 212.3617,
+     "conf": 0.977
+    },
+    {
+     "w": "it's",
+     "start": 212.38,
+     "end": 212.6217,
+     "conf": 0.0
+    },
+    {
+     "w": "space",
+     "start": 212.5392,
+     "end": 212.8797,
+     "conf": 0.699
+    },
+    {
+     "w": "that's",
+     "start": 212.89,
+     "end": 213.1315,
+     "conf": 0.945
+    },
+    {
+     "w": "stretching",
+     "start": 213.1571,
+     "end": 213.6585,
+     "conf": 0.993,
+     "syl": [
+      [
+       213.1571,
+       213.3988
+      ],
+      [
+       213.3717,
+       213.6585
+      ]
+     ]
+    },
+    {
+     "w": "me;",
+     "start": 213.6765,
+     "end": 214.401,
+     "conf": 0.968
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "lang": "en",
+   "text": "thirteen point eight billion years back: a hot, bright, foggy sea.",
+   "start": 214.46,
+   "end": 218.5563,
+   "section": "verse5",
+   "part": "lead",
+   "words": [
+    {
+     "w": "thirteen",
+     "start": 214.46,
+     "end": 214.9839,
+     "conf": 0.669,
+     "syl": [
+      [
+       214.46,
+       214.7243
+      ],
+      [
+       214.7422,
+       214.9839
+      ]
+     ]
+    },
+    {
+     "w": "point",
+     "start": 214.95,
+     "end": 215.1917,
+     "conf": 0.0
+    },
+    {
+     "w": "eight",
+     "start": 215.24,
+     "end": 215.4817,
+     "conf": 0.987
+    },
+    {
+     "w": "billion",
+     "start": 215.49,
+     "end": 215.9915,
+     "conf": 0.866,
+     "syl": [
+      [
+       215.49,
+       215.7317
+      ],
+      [
+       215.7498,
+       215.9915
+      ]
+     ]
+    },
+    {
+     "w": "years",
+     "start": 216.0133,
+     "end": 216.255,
+     "conf": 0.986
+    },
+    {
+     "w": "back:",
+     "start": 216.2729,
+     "end": 216.5147,
+     "conf": 0.994
+    },
+    {
+     "w": "a",
+     "start": 216.53,
+     "end": 216.7852,
+     "conf": 0.64
+    },
+    {
+     "w": "hot,",
+     "start": 216.7924,
+     "end": 217.0341,
+     "conf": 0.0
+    },
+    {
+     "w": "bright,",
+     "start": 217.05,
+     "end": 217.2917,
+     "conf": 0.954
+    },
+    {
+     "w": "foggy",
+     "start": 217.21,
+     "end": 217.7879,
+     "conf": 0.795,
+     "syl": [
+      [
+       217.21,
+       217.5283
+      ],
+      [
+       217.5462,
+       217.7879
+      ]
+     ]
+    },
+    {
+     "w": "sea.",
+     "start": 217.8312,
+     "end": 218.5563,
+     "conf": 0.906
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "lang": "en",
+   "text": "The first few minutes made a quarter helium, as foretold;",
+   "start": 218.57,
+   "end": 222.7119,
+   "section": "verse5",
+   "part": "lead",
+   "words": [
+    {
+     "w": "The",
+     "start": 218.57,
+     "end": 218.8117,
+     "conf": 0.825
+    },
+    {
+     "w": "first",
+     "start": 218.87,
+     "end": 219.1525,
+     "conf": 0.997
+    },
+    {
+     "w": "few",
+     "start": 219.0489,
+     "end": 219.372,
+     "conf": 0.998
+    },
+    {
+     "w": "minutes",
+     "start": 219.4,
+     "end": 219.902,
+     "conf": 0.995,
+     "syl": [
+      [
+       219.4,
+       219.642
+      ],
+      [
+       219.66,
+       219.902
+      ]
+     ]
+    },
+    {
+     "w": "made",
+     "start": 219.91,
+     "end": 220.152,
+     "conf": 0.981
+    },
+    {
+     "w": "a",
+     "start": 220.17,
+     "end": 220.412,
+     "conf": 0.931
+    },
+    {
+     "w": "quarter",
+     "start": 220.38,
+     "end": 220.8815,
+     "conf": 0.977,
+     "syl": [
+      [
+       220.38,
+       220.6217
+      ],
+      [
+       220.6398,
+       220.8815
+      ]
+     ]
+    },
+    {
+     "w": "helium,",
+     "start": 220.9494,
+     "end": 221.4508,
+     "conf": 0.993,
+     "syl": [
+      [
+       220.9494,
+       221.1912
+      ],
+      [
+       221.2092,
+       221.321
+      ],
+      [
+       221.339,
+       221.4508
+      ]
+     ]
+    },
+    {
+     "w": "as",
+     "start": 221.47,
+     "end": 221.7112,
+     "conf": 0.888
+    },
+    {
+     "w": "foretold;",
+     "start": 221.73,
+     "end": 222.7119,
+     "conf": 0.469,
+     "syl": [
+      [
+       221.73,
+       221.9712
+      ],
+      [
+       221.9891,
+       222.7119
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "lang": "en",
+   "text": "long after, the fog cleared, I flew free: I'm microwaves now, cold.",
+   "start": 222.79,
+   "end": 226.8671,
+   "section": "verse5",
+   "part": "lead",
+   "words": [
+    {
+     "w": "long",
+     "start": 222.79,
+     "end": 223.0317,
+     "conf": 0.463
+    },
+    {
+     "w": "after,",
+     "start": 223.09,
+     "end": 223.4616,
+     "conf": 0.996,
+     "syl": [
+      [
+       223.09,
+       223.3317
+      ],
+      [
+       223.3498,
+       223.4616
+      ]
+     ]
+    },
+    {
+     "w": "the",
+     "start": 223.49,
+     "end": 223.6018,
+     "conf": 0.976
+    },
+    {
+     "w": "fog",
+     "start": 223.58,
+     "end": 223.822,
+     "conf": 0.972
+    },
+    {
+     "w": "cleared,",
+     "start": 223.8,
+     "end": 224.042,
+     "conf": 0.996
+    },
+    {
+     "w": "I",
+     "start": 224.0629,
+     "end": 224.3044,
+     "conf": 0.986
+    },
+    {
+     "w": "flew",
+     "start": 224.3223,
+     "end": 224.5638,
+     "conf": 0.997
+    },
+    {
+     "w": "free:",
+     "start": 224.58,
+     "end": 224.822,
+     "conf": 0.996
+    },
+    {
+     "w": "I'm",
+     "start": 224.87,
+     "end": 225.1481,
+     "conf": 0.0
+    },
+    {
+     "w": "microwaves",
+     "start": 225.14,
+     "end": 225.9014,
+     "conf": 0.782,
+     "syl": [
+      [
+       225.14,
+       225.3817
+      ],
+      [
+       225.3998,
+       225.6415
+      ],
+      [
+       225.6594,
+       225.9014
+      ]
+     ]
+    },
+    {
+     "w": "now,",
+     "start": 225.84,
+     "end": 226.082,
+     "conf": 0.945
+    },
+    {
+     "w": "cold.",
+     "start": 226.1412,
+     "end": 226.8671,
+     "conf": 0.33
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "lang": "en",
+   "text": "A planet's transit dims my glow; a wobble shows its pull:",
+   "start": 226.9166,
+   "end": 231.0091,
+   "section": "verse6",
+   "part": "soft",
+   "words": [
+    {
+     "w": "A",
+     "start": 226.9166,
+     "end": 227.1632,
+     "conf": 0.779
+    },
+    {
+     "w": "planet's",
+     "start": 227.1812,
+     "end": 227.6821,
+     "conf": 0.978,
+     "syl": [
+      [
+       227.1812,
+       227.4227
+      ],
+      [
+       227.4407,
+       227.6821
+      ]
+     ]
+    },
+    {
+     "w": "transit",
+     "start": 227.63,
+     "end": 228.2124,
+     "conf": 0.759,
+     "syl": [
+      [
+       227.63,
+       227.9527
+      ],
+      [
+       227.9707,
+       228.2124
+      ]
+     ]
+    },
+    {
+     "w": "dims",
+     "start": 228.23,
+     "end": 228.4728,
+     "conf": 0.98
+    },
+    {
+     "w": "my",
+     "start": 228.5,
+     "end": 228.7428,
+     "conf": 0.975
+    },
+    {
+     "w": "glow;",
+     "start": 228.76,
+     "end": 229.0017,
+     "conf": 0.823
+    },
+    {
+     "w": "a",
+     "start": 229.01,
+     "end": 229.2652,
+     "conf": 0.962
+    },
+    {
+     "w": "wobble",
+     "start": 229.2606,
+     "end": 229.7627,
+     "conf": 0.992,
+     "syl": [
+      [
+       229.2606,
+       229.5026
+      ],
+      [
+       229.5207,
+       229.7627
+      ]
+     ]
+    },
+    {
+     "w": "shows",
+     "start": 229.78,
+     "end": 230.022,
+     "conf": 0.975
+    },
+    {
+     "w": "its",
+     "start": 230.0407,
+     "end": 230.2827,
+     "conf": 0.769
+    },
+    {
+     "w": "pull:",
+     "start": 230.2,
+     "end": 231.0091,
+     "conf": 0.932
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "lang": "en",
+   "text": "hot Jupiters, super-Earths: six thousand worlds; the sky is full.",
+   "start": 231.0829,
+   "end": 235.1849,
+   "section": "verse6",
+   "part": "soft",
+   "words": [
+    {
+     "w": "hot",
+     "start": 231.0829,
+     "end": 231.326,
+     "conf": 0.077
+    },
+    {
+     "w": "Jupiters,",
+     "start": 231.3,
+     "end": 231.8014,
+     "conf": 0.233,
+     "syl": [
+      [
+       231.3,
+       231.5417
+      ],
+      [
+       231.5597,
+       231.6715
+      ],
+      [
+       231.6896,
+       231.8014
+      ]
+     ]
+    },
+    {
+     "w": "super-Earths:",
+     "start": 231.87,
+     "end": 232.6317,
+     "conf": 0.609,
+     "syl": [
+      [
+       231.87,
+       232.112
+      ],
+      [
+       232.13,
+       232.3721
+      ],
+      [
+       232.39,
+       232.6317
+      ]
+     ]
+    },
+    {
+     "w": "six",
+     "start": 232.65,
+     "end": 232.9322,
+     "conf": 0.243
+    },
+    {
+     "w": "thousand",
+     "start": 232.94,
+     "end": 233.4414,
+     "conf": 0.0,
+     "syl": [
+      [
+       232.94,
+       233.1817
+      ],
+      [
+       233.1997,
+       233.4414
+      ]
+     ]
+    },
+    {
+     "w": "worlds;",
+     "start": 233.42,
+     "end": 233.6615,
+     "conf": 0.936
+    },
+    {
+     "w": "the",
+     "start": 233.69,
+     "end": 233.9315,
+     "conf": 0.859
+    },
+    {
+     "w": "sky",
+     "start": 233.93,
+     "end": 234.1717,
+     "conf": 0.998
+    },
+    {
+     "w": "is",
+     "start": 234.201,
+     "end": 234.4427,
+     "conf": 0.995
+    },
+    {
+     "w": "full.",
+     "start": 234.46,
+     "end": 235.1849,
+     "conf": 0.999
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "lang": "en",
+   "text": "I pass through their thin air, and gases leave their marks on me;",
+   "start": 235.2394,
+   "end": 239.3241,
+   "section": "verse6",
+   "part": "soft",
+   "words": [
+    {
+     "w": "I",
+     "start": 235.2394,
+     "end": 235.4809,
+     "conf": 0.248
+    },
+    {
+     "w": "pass",
+     "start": 235.4988,
+     "end": 235.74,
+     "conf": 0.992
+    },
+    {
+     "w": "through",
+     "start": 235.62,
+     "end": 235.9331,
+     "conf": 0.986
+    },
+    {
+     "w": "their",
+     "start": 236.0,
+     "end": 236.242,
+     "conf": 0.84
+    },
+    {
+     "w": "thin",
+     "start": 236.29,
+     "end": 236.532,
+     "conf": 0.993
+    },
+    {
+     "w": "air,",
+     "start": 236.48,
+     "end": 236.7217,
+     "conf": 0.987
+    },
+    {
+     "w": "and",
+     "start": 236.69,
+     "end": 236.9723,
+     "conf": 0.585
+    },
+    {
+     "w": "gases",
+     "start": 237.07,
+     "end": 237.5691,
+     "conf": 0.786,
+     "syl": [
+      [
+       237.07,
+       237.3106
+      ],
+      [
+       237.3285,
+       237.5691
+      ]
+     ]
+    },
+    {
+     "w": "leave",
+     "start": 237.56,
+     "end": 237.8015,
+     "conf": 0.55
+    },
+    {
+     "w": "their",
+     "start": 237.85,
+     "end": 238.0915,
+     "conf": 0.993
+    },
+    {
+     "w": "marks",
+     "start": 238.09,
+     "end": 238.3315,
+     "conf": 0.994
+    },
+    {
+     "w": "on",
+     "start": 238.35,
+     "end": 238.5915,
+     "conf": 0.998
+    },
+    {
+     "w": "me;",
+     "start": 238.6,
+     "end": 239.3241,
+     "conf": 0.998
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "lang": "en",
+   "text": "one faint gas line won't prove there's life: rule out what else could be.",
+   "start": 239.39,
+   "end": 243.4839,
+   "section": "verse6",
+   "part": "soft",
+   "words": [
+    {
+     "w": "one",
+     "start": 239.39,
+     "end": 239.6312,
+     "conf": 0.954
+    },
+    {
+     "w": "faint",
+     "start": 239.65,
+     "end": 239.8912,
+     "conf": 0.978
+    },
+    {
+     "w": "gas",
+     "start": 239.89,
+     "end": 240.1941,
+     "conf": 0.987
+    },
+    {
+     "w": "line",
+     "start": 240.16,
+     "end": 240.4015,
+     "conf": 0.953
+    },
+    {
+     "w": "won't",
+     "start": 240.44,
+     "end": 240.6815,
+     "conf": 0.965
+    },
+    {
+     "w": "prove",
+     "start": 240.66,
+     "end": 240.9012,
+     "conf": 0.993
+    },
+    {
+     "w": "there's",
+     "start": 240.94,
+     "end": 241.1812,
+     "conf": 0.42
+    },
+    {
+     "w": "life:",
+     "start": 241.21,
+     "end": 241.4512,
+     "conf": 0.0
+    },
+    {
+     "w": "rule",
+     "start": 241.47,
+     "end": 241.7112,
+     "conf": 0.74
+    },
+    {
+     "w": "out",
+     "start": 241.79,
+     "end": 242.0317,
+     "conf": 0.995
+    },
+    {
+     "w": "what",
+     "start": 241.98,
+     "end": 242.2217,
+     "conf": 0.992
+    },
+    {
+     "w": "else",
+     "start": 242.24,
+     "end": 242.4815,
+     "conf": 0.754
+    },
+    {
+     "w": "could",
+     "start": 242.4196,
+     "end": 242.742,
+     "conf": 0.996
+    },
+    {
+     "w": "be.",
+     "start": 242.76,
+     "end": 243.4839,
+     "conf": 0.998
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "lang": "en",
+   "text": "Back home, hot Venus ran away: its greenhouse could melt lead;",
+   "start": 243.54,
+   "end": 247.6613,
+   "section": "verse6",
+   "part": "soft",
+   "words": [
+    {
+     "w": "Back",
+     "start": 243.54,
+     "end": 243.7809,
+     "conf": 0.891
+    },
+    {
+     "w": "home,",
+     "start": 243.79,
+     "end": 244.0312,
+     "conf": 0.979
+    },
+    {
+     "w": "hot",
+     "start": 244.01,
+     "end": 244.2512,
+     "conf": 0.955
+    },
+    {
+     "w": "Venus",
+     "start": 244.32,
+     "end": 244.8208,
+     "conf": 0.494,
+     "syl": [
+      [
+       244.32,
+       244.5615
+      ],
+      [
+       244.5794,
+       244.8208
+      ]
+     ]
+    },
+    {
+     "w": "ran",
+     "start": 244.83,
+     "end": 245.0712,
+     "conf": 0.995
+    },
+    {
+     "w": "away:",
+     "start": 245.02,
+     "end": 245.5204,
+     "conf": 0.999,
+     "syl": [
+      [
+       245.02,
+       245.2612
+      ],
+      [
+       245.2792,
+       245.5204
+      ]
+     ]
+    },
+    {
+     "w": "its",
+     "start": 245.6,
+     "end": 245.8951,
+     "conf": 0.606
+    },
+    {
+     "w": "greenhouse",
+     "start": 245.87,
+     "end": 246.3882,
+     "conf": 0.875,
+     "syl": [
+      [
+       245.87,
+       246.1291
+      ],
+      [
+       246.1471,
+       246.3882
+      ]
+     ]
+    },
+    {
+     "w": "could",
+     "start": 246.3883,
+     "end": 246.6297,
+     "conf": 0.987
+    },
+    {
+     "w": "melt",
+     "start": 246.6,
+     "end": 246.8415,
+     "conf": 0.986
+    },
+    {
+     "w": "lead;",
+     "start": 246.91,
+     "end": 247.6613,
+     "conf": 0.432
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "lang": "en",
+   "text": "small Mars went cold; its magnet died, air thinned, its rivers dead.",
+   "start": 247.71,
+   "end": 251.7832,
+   "section": "verse6",
+   "part": "soft",
+   "words": [
+    {
+     "w": "small",
+     "start": 247.71,
+     "end": 247.956,
+     "conf": 0.964
+    },
+    {
+     "w": "Mars",
+     "start": 248.01,
+     "end": 248.2517,
+     "conf": 0.886
+    },
+    {
+     "w": "went",
+     "start": 248.21,
+     "end": 248.4517,
+     "conf": 0.705
+    },
+    {
+     "w": "cold;",
+     "start": 248.42,
+     "end": 248.6617,
+     "conf": 0.998
+    },
+    {
+     "w": "its",
+     "start": 248.74,
+     "end": 249.0267,
+     "conf": 0.923
+    },
+    {
+     "w": "magnet",
+     "start": 248.99,
+     "end": 249.4908,
+     "conf": 0.99,
+     "syl": [
+      [
+       248.99,
+       249.2315
+      ],
+      [
+       249.2494,
+       249.4908
+      ]
+     ]
+    },
+    {
+     "w": "died,",
+     "start": 249.5,
+     "end": 249.7415,
+     "conf": 0.906
+    },
+    {
+     "w": "air",
+     "start": 249.75,
+     "end": 249.9915,
+     "conf": 0.42
+    },
+    {
+     "w": "thinned,",
+     "start": 250.04,
+     "end": 250.2815,
+     "conf": 0.0
+    },
+    {
+     "w": "its",
+     "start": 250.29,
+     "end": 250.5719,
+     "conf": 0.933
+    },
+    {
+     "w": "rivers",
+     "start": 250.54,
+     "end": 251.0409,
+     "conf": 0.537,
+     "syl": [
+      [
+       250.54,
+       250.7815
+      ],
+      [
+       250.7994,
+       251.0409
+      ]
+     ]
+    },
+    {
+     "w": "dead.",
+     "start": 251.0588,
+     "end": 251.7832,
+     "conf": 0.838
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "lang": "en",
+   "text": "Earth's drifting plates recycle carbon, and its oceans stay:",
+   "start": 251.78,
+   "end": 255.9042,
+   "section": "verse6",
+   "part": "soft",
+   "words": [
+    {
+     "w": "Earth's",
+     "start": 251.78,
+     "end": 252.0215,
+     "conf": 0.575
+    },
+    {
+     "w": "drifting",
+     "start": 252.12,
+     "end": 252.6395,
+     "conf": 0.996,
+     "syl": [
+      [
+       252.12,
+       252.3797
+      ],
+      [
+       252.3527,
+       252.6395
+      ]
+     ]
+    },
+    {
+     "w": "plates",
+     "start": 252.64,
+     "end": 252.8817,
+     "conf": 0.977
+    },
+    {
+     "w": "recycle",
+     "start": 252.84,
+     "end": 253.6011,
+     "conf": 0.409,
+     "syl": [
+      [
+       252.84,
+       253.0817
+      ],
+      [
+       253.0997,
+       253.3414
+      ],
+      [
+       253.3594,
+       253.6011
+      ]
+     ]
+    },
+    {
+     "w": "carbon,",
+     "start": 253.66,
+     "end": 254.1614,
+     "conf": 0.878,
+     "syl": [
+      [
+       253.66,
+       253.9017
+      ],
+      [
+       253.9197,
+       254.1614
+      ]
+     ]
+    },
+    {
+     "w": "and",
+     "start": 254.18,
+     "end": 254.4578,
+     "conf": 0.041
+    },
+    {
+     "w": "its",
+     "start": 254.4339,
+     "end": 254.6756,
+     "conf": 0.888
+    },
+    {
+     "w": "oceans",
+     "start": 254.69,
+     "end": 255.1915,
+     "conf": 0.951,
+     "syl": [
+      [
+       254.69,
+       254.9317
+      ],
+      [
+       254.9498,
+       255.1915
+      ]
+     ]
+    },
+    {
+     "w": "stay:",
+     "start": 255.18,
+     "end": 255.9042,
+     "conf": 0.678
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "lang": "en",
+   "text": "right distance isn't all; the rocks and air must have their say.",
+   "start": 256.0,
+   "end": 260.0941,
+   "section": "verse6",
+   "part": "soft",
+   "words": [
+    {
+     "w": "right",
+     "start": 256.0,
+     "end": 256.2415,
+     "conf": 0.867
+    },
+    {
+     "w": "distance",
+     "start": 256.25,
+     "end": 256.7509,
+     "conf": 0.496,
+     "syl": [
+      [
+       256.25,
+       256.4915
+      ],
+      [
+       256.5095,
+       256.7509
+      ]
+     ]
+    },
+    {
+     "w": "isn't",
+     "start": 256.8,
+     "end": 257.3015,
+     "conf": 0.0,
+     "syl": [
+      [
+       256.8,
+       257.0417
+      ],
+      [
+       257.0598,
+       257.3015
+      ]
+     ]
+    },
+    {
+     "w": "all;",
+     "start": 257.31,
+     "end": 257.552,
+     "conf": 0.995
+    },
+    {
+     "w": "the",
+     "start": 257.55,
+     "end": 257.828,
+     "conf": 0.934
+    },
+    {
+     "w": "rocks",
+     "start": 257.81,
+     "end": 258.052,
+     "conf": 0.995
+    },
+    {
+     "w": "and",
+     "start": 257.98,
+     "end": 258.24,
+     "conf": 0.932
+    },
+    {
+     "w": "air",
+     "start": 258.33,
+     "end": 258.6306,
+     "conf": 0.981
+    },
+    {
+     "w": "must",
+     "start": 258.6,
+     "end": 258.842,
+     "conf": 0.874
+    },
+    {
+     "w": "have",
+     "start": 258.8488,
+     "end": 259.0909,
+     "conf": 0.924
+    },
+    {
+     "w": "their",
+     "start": 259.06,
+     "end": 259.302,
+     "conf": 0.996
+    },
+    {
+     "w": "say.",
+     "start": 259.3688,
+     "end": 260.0941,
+     "conf": 0.929
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "lang": "en",
+   "text": "Now telescopes send floods of me, too many for your eyes;",
+   "start": 260.1482,
+   "end": 264.243,
+   "section": "pre",
+   "part": "lead",
+   "words": [
+    {
+     "w": "Now",
+     "start": 260.1482,
+     "end": 260.3902,
+     "conf": 0.2
+    },
+    {
+     "w": "telescopes",
+     "start": 260.37,
+     "end": 261.1306,
+     "conf": 0.766,
+     "syl": [
+      [
+       260.37,
+       260.6115
+      ],
+      [
+       260.6294,
+       260.8708
+      ],
+      [
+       260.8888,
+       261.1306
+      ]
+     ]
+    },
+    {
+     "w": "send",
+     "start": 261.09,
+     "end": 261.3633,
+     "conf": 0.114
+    },
+    {
+     "w": "floods",
+     "start": 261.4464,
+     "end": 261.6876,
+     "conf": 0.946
+    },
+    {
+     "w": "of",
+     "start": 261.71,
+     "end": 261.9512,
+     "conf": 0.527
+    },
+    {
+     "w": "me,",
+     "start": 261.98,
+     "end": 262.2217,
+     "conf": 0.0
+    },
+    {
+     "w": "too",
+     "start": 262.1254,
+     "end": 262.4661,
+     "conf": 0.305
+    },
+    {
+     "w": "many",
+     "start": 262.49,
+     "end": 262.9908,
+     "conf": 0.977,
+     "syl": [
+      [
+       262.49,
+       262.7315
+      ],
+      [
+       262.7494,
+       262.9908
+      ]
+     ]
+    },
+    {
+     "w": "for",
+     "start": 263.01,
+     "end": 263.2517,
+     "conf": 0.862
+    },
+    {
+     "w": "your",
+     "start": 263.2627,
+     "end": 263.5044,
+     "conf": 0.991
+    },
+    {
+     "w": "eyes;",
+     "start": 263.52,
+     "end": 264.243,
+     "conf": 0.973
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "lang": "en",
+   "text": "machines can sort the galaxies and flag the odd surprise.",
+   "start": 264.2991,
+   "end": 268.3893,
+   "section": "pre",
+   "part": "lead",
+   "words": [
+    {
+     "w": "machines",
+     "start": 264.2991,
+     "end": 264.7991,
+     "conf": 0.625,
+     "syl": [
+      [
+       264.2991,
+       264.5397
+      ],
+      [
+       264.5576,
+       264.7991
+      ]
+     ]
+    },
+    {
+     "w": "can",
+     "start": 264.79,
+     "end": 265.0315,
+     "conf": 0.962
+    },
+    {
+     "w": "sort",
+     "start": 265.07,
+     "end": 265.3115,
+     "conf": 0.991
+    },
+    {
+     "w": "the",
+     "start": 265.32,
+     "end": 265.5615,
+     "conf": 0.969
+    },
+    {
+     "w": "galaxies",
+     "start": 265.6,
+     "end": 266.3591,
+     "conf": 0.952,
+     "syl": [
+      [
+       265.6,
+       265.8412
+      ],
+      [
+       265.8592,
+       266.1004
+      ],
+      [
+       266.1182,
+       266.3591
+      ]
+     ]
+    },
+    {
+     "w": "and",
+     "start": 266.3,
+     "end": 266.5857,
+     "conf": 0.98
+    },
+    {
+     "w": "flag",
+     "start": 266.64,
+     "end": 266.8809,
+     "conf": 0.974
+    },
+    {
+     "w": "the",
+     "start": 266.9,
+     "end": 267.1409,
+     "conf": 0.939
+    },
+    {
+     "w": "odd",
+     "start": 267.14,
+     "end": 267.4258,
+     "conf": 0.869
+    },
+    {
+     "w": "surprise.",
+     "start": 267.4076,
+     "end": 268.3893,
+     "conf": 0.979,
+     "syl": [
+      [
+       267.4076,
+       267.6485
+      ],
+      [
+       267.6664,
+       268.3893
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "lang": "en",
+   "text": "They copy all your data's bias; wrong can sound so sure,",
+   "start": 268.45,
+   "end": 272.5355,
+   "section": "pre",
+   "part": "lead",
+   "words": [
+    {
+     "w": "They",
+     "start": 268.45,
+     "end": 268.6912,
+     "conf": 0.49
+    },
+    {
+     "w": "copy",
+     "start": 268.67,
+     "end": 269.1697,
+     "conf": 0.994,
+     "syl": [
+      [
+       268.67,
+       268.9109
+      ],
+      [
+       268.9288,
+       269.1697
+      ]
+     ]
+    },
+    {
+     "w": "all",
+     "start": 269.22,
+     "end": 269.4794,
+     "conf": 0.991
+    },
+    {
+     "w": "your",
+     "start": 269.49,
+     "end": 269.7315,
+     "conf": 0.99
+    },
+    {
+     "w": "data's",
+     "start": 269.74,
+     "end": 270.2404,
+     "conf": 0.916,
+     "syl": [
+      [
+       269.74,
+       269.9812
+      ],
+      [
+       269.9992,
+       270.2404
+      ]
+     ]
+    },
+    {
+     "w": "bias;",
+     "start": 270.26,
+     "end": 270.7615,
+     "conf": 0.967,
+     "syl": [
+      [
+       270.26,
+       270.5017
+      ],
+      [
+       270.5198,
+       270.7615
+      ]
+     ]
+    },
+    {
+     "w": "wrong",
+     "start": 270.78,
+     "end": 271.0209,
+     "conf": 0.534
+    },
+    {
+     "w": "can",
+     "start": 271.0,
+     "end": 271.2409,
+     "conf": 0.966
+    },
+    {
+     "w": "sound",
+     "start": 271.2941,
+     "end": 271.5353,
+     "conf": 0.979
+    },
+    {
+     "w": "so",
+     "start": 271.56,
+     "end": 271.8012,
+     "conf": 0.979
+    },
+    {
+     "w": "sure,",
+     "start": 271.8123,
+     "end": 272.5355,
+     "conf": 0.0
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "lang": "en",
+   "text": "so check the source, rerun the code, and keep the science pure.",
+   "start": 272.54,
+   "end": 276.7518,
+   "section": "pre",
+   "part": "lead",
+   "words": [
+    {
+     "w": "so",
+     "start": 272.54,
+     "end": 272.8219,
+     "conf": 0.803
+    },
+    {
+     "w": "check",
+     "start": 272.86,
+     "end": 273.1022,
+     "conf": 0.951
+    },
+    {
+     "w": "the",
+     "start": 273.11,
+     "end": 273.3522,
+     "conf": 0.995
+    },
+    {
+     "w": "source,",
+     "start": 273.37,
+     "end": 273.6115,
+     "conf": 0.993
+    },
+    {
+     "w": "rerun",
+     "start": 273.63,
+     "end": 274.1309,
+     "conf": 0.872,
+     "syl": [
+      [
+       273.63,
+       273.8715
+      ],
+      [
+       273.8895,
+       274.1309
+      ]
+     ]
+    },
+    {
+     "w": "the",
+     "start": 274.14,
+     "end": 274.3815,
+     "conf": 0.996
+    },
+    {
+     "w": "code,",
+     "start": 274.407,
+     "end": 274.6485,
+     "conf": 0.998
+    },
+    {
+     "w": "and",
+     "start": 274.67,
+     "end": 274.9115,
+     "conf": 0.709
+    },
+    {
+     "w": "keep",
+     "start": 274.95,
+     "end": 275.1912,
+     "conf": 0.991
+    },
+    {
+     "w": "the",
+     "start": 275.19,
+     "end": 275.4312,
+     "conf": 0.99
+    },
+    {
+     "w": "science",
+     "start": 275.41,
+     "end": 275.9108,
+     "conf": 0.906,
+     "syl": [
+      [
+       275.41,
+       275.6514
+      ],
+      [
+       275.6694,
+       275.9108
+      ]
+     ]
+    },
+    {
+     "w": "pure.",
+     "start": 275.96,
+     "end": 276.7518,
+     "conf": 0.968
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "lang": "en",
+   "text": "How do you know? You read my light:",
+   "start": 276.9961,
+   "end": 280.8631,
+   "section": "final",
+   "part": "chorus",
+   "words": [
+    {
+     "w": "How",
+     "start": 276.9961,
+     "end": 277.2421,
+     "conf": 0.91
+    },
+    {
+     "w": "do",
+     "start": 277.2601,
+     "end": 277.5015,
+     "conf": 0.959
+    },
+    {
+     "w": "you",
+     "start": 277.52,
+     "end": 278.0208,
+     "conf": 0.994
+    },
+    {
+     "w": "know?",
+     "start": 278.0382,
+     "end": 278.7985,
+     "conf": 0.977
+    },
+    {
+     "w": "You",
+     "start": 278.86,
+     "end": 279.115,
+     "conf": 0.951
+    },
+    {
+     "w": "read",
+     "start": 279.1,
+     "end": 279.3412,
+     "conf": 0.997
+    },
+    {
+     "w": "my",
+     "start": 279.34,
+     "end": 279.5812,
+     "conf": 0.993
+    },
+    {
+     "w": "light:",
+     "start": 279.62,
+     "end": 280.8631,
+     "conf": 0.0
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "lang": "en",
+   "text": "each colour, line and shift I carry through the night.",
+   "start": 280.89,
+   "end": 284.9836,
+   "section": "final",
+   "part": "chorus",
+   "words": [
+    {
+     "w": "each",
+     "start": 280.89,
+     "end": 281.1764,
+     "conf": 0.546
+    },
+    {
+     "w": "colour,",
+     "start": 281.11,
+     "end": 281.6109,
+     "conf": 0.349,
+     "syl": [
+      [
+       281.11,
+       281.3515
+      ],
+      [
+       281.3695,
+       281.6109
+      ]
+     ]
+    },
+    {
+     "w": "line",
+     "start": 281.67,
+     "end": 281.9115,
+     "conf": 0.918
+    },
+    {
+     "w": "and",
+     "start": 281.92,
+     "end": 282.2199,
+     "conf": 0.0
+    },
+    {
+     "w": "shift",
+     "start": 282.19,
+     "end": 282.4314,
+     "conf": 0.463
+    },
+    {
+     "w": "I",
+     "start": 282.45,
+     "end": 282.6914,
+     "conf": 0.974
+    },
+    {
+     "w": "carry",
+     "start": 282.71,
+     "end": 283.2108,
+     "conf": 0.483,
+     "syl": [
+      [
+       282.71,
+       282.9515
+      ],
+      [
+       282.9694,
+       283.2108
+      ]
+     ]
+    },
+    {
+     "w": "through",
+     "start": 283.23,
+     "end": 283.4712,
+     "conf": 0.959
+    },
+    {
+     "w": "the",
+     "start": 283.4851,
+     "end": 283.7263,
+     "conf": 0.996
+    },
+    {
+     "w": "night.",
+     "start": 283.74,
+     "end": 284.9836,
+     "conf": 0.979
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "lang": "en",
+   "text": "Of all there is, ninety-five percent's unknown;",
+   "start": 285.04,
+   "end": 289.0864,
+   "section": "final",
+   "part": "chorus",
+   "words": [
+    {
+     "w": "Of",
+     "start": 285.04,
+     "end": 285.2815,
+     "conf": 0.0
+    },
+    {
+     "w": "all",
+     "start": 285.31,
+     "end": 285.5515,
+     "conf": 0.351
+    },
+    {
+     "w": "there",
+     "start": 285.57,
+     "end": 285.8115,
+     "conf": 0.807
+    },
+    {
+     "w": "is,",
+     "start": 285.85,
+     "end": 286.3508,
+     "conf": 0.99
+    },
+    {
+     "w": "ninety-five",
+     "start": 286.34,
+     "end": 287.1003,
+     "conf": 0.76,
+     "syl": [
+      [
+       286.34,
+       286.5814
+      ],
+      [
+       286.5994,
+       286.8408
+      ],
+      [
+       286.8588,
+       287.1003
+      ]
+     ]
+    },
+    {
+     "w": "percent's",
+     "start": 287.117,
+     "end": 287.6177,
+     "conf": 0.0,
+     "syl": [
+      [
+       287.117,
+       287.3585
+      ],
+      [
+       287.3765,
+       287.6177
+      ]
+     ]
+    },
+    {
+     "w": "unknown;",
+     "start": 287.53,
+     "end": 289.0864,
+     "conf": 0.584,
+     "syl": [
+      [
+       287.53,
+       287.8251
+      ],
+      [
+       287.8431,
+       289.0864
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "lang": "en",
+   "text": "the biggest questions now are yours to own.",
+   "start": 289.19,
+   "end": 293.2884,
+   "section": "final",
+   "part": "chorus",
+   "words": [
+    {
+     "w": "the",
+     "start": 289.19,
+     "end": 289.4317,
+     "conf": 0.959
+    },
+    {
+     "w": "biggest",
+     "start": 289.46,
+     "end": 289.9608,
+     "conf": 0.981,
+     "syl": [
+      [
+       289.46,
+       289.7015
+      ],
+      [
+       289.7194,
+       289.9608
+      ]
+     ]
+    },
+    {
+     "w": "questions",
+     "start": 290.01,
+     "end": 290.5109,
+     "conf": 0.985,
+     "syl": [
+      [
+       290.01,
+       290.2515
+      ],
+      [
+       290.2245,
+       290.5109
+      ]
+     ]
+    },
+    {
+     "w": "now",
+     "start": 290.49,
+     "end": 290.7312,
+     "conf": 0.897
+    },
+    {
+     "w": "are",
+     "start": 290.75,
+     "end": 291.0226,
+     "conf": 0.746
+    },
+    {
+     "w": "yours",
+     "start": 291.0077,
+     "end": 291.2491,
+     "conf": 0.986
+    },
+    {
+     "w": "to",
+     "start": 291.26,
+     "end": 291.5014,
+     "conf": 0.896
+    },
+    {
+     "w": "own.",
+     "start": 291.5265,
+     "end": 293.2884,
+     "conf": 0.949
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "lang": "en",
+   "text": "Look up, and read the light:",
+   "start": 293.61,
+   "end": 297.4419,
+   "section": "final",
+   "part": "chorus",
+   "words": [
+    {
+     "w": "Look",
+     "start": 293.61,
+     "end": 294.1108,
+     "conf": 0.473
+    },
+    {
+     "w": "up,",
+     "start": 294.17,
+     "end": 294.6714,
+     "conf": 0.995
+    },
+    {
+     "w": "and",
+     "start": 294.6085,
+     "end": 294.8818,
+     "conf": 0.99
+    },
+    {
+     "w": "read",
+     "start": 294.8998,
+     "end": 295.1415,
+     "conf": 0.997
+    },
+    {
+     "w": "the",
+     "start": 295.15,
+     "end": 295.6514,
+     "conf": 0.994
+    },
+    {
+     "w": "light:",
+     "start": 295.68,
+     "end": 297.4419,
+     "conf": 0.971
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "lang": "en",
+   "text": "the oldest science starts again tonight.",
+   "start": 297.4948,
+   "end": 302.6653,
+   "section": "final",
+   "part": "chorus",
+   "words": [
+    {
+     "w": "the",
+     "start": 297.4948,
+     "end": 297.7362,
+     "conf": 0.904
+    },
+    {
+     "w": "oldest",
+     "start": 297.76,
+     "end": 298.2608,
+     "conf": 0.854,
+     "syl": [
+      [
+       297.76,
+       298.0014
+      ],
+      [
+       298.0194,
+       298.2608
+      ]
+     ]
+    },
+    {
+     "w": "science",
+     "start": 298.27,
+     "end": 298.7708,
+     "conf": 0.708,
+     "syl": [
+      [
+       298.27,
+       298.5115
+      ],
+      [
+       298.5294,
+       298.7708
+      ]
+     ]
+    },
+    {
+     "w": "starts",
+     "start": 298.7378,
+     "end": 299.033,
+     "conf": 0.985
+    },
+    {
+     "w": "again",
+     "start": 299.0508,
+     "end": 299.5512,
+     "conf": 0.996,
+     "syl": [
+      [
+       299.0508,
+       299.292
+      ],
+      [
+       299.31,
+       299.5512
+      ]
+     ]
+    },
+    {
+     "w": "tonight.",
+     "start": 299.59,
+     "end": 302.6653,
+     "conf": 0.818,
+     "syl": [
+      [
+       299.59,
+       299.8312
+      ],
+      [
+       299.8491,
+       302.6653
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": "Word times from faster-whisper word timestamps on the lead vocal, matched to the known lyrics; unmatched words share the gap by syllable count; starts snapped to vocal onsets within 120 ms. conf 0 = interpolated."
+}

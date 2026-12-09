@@ -92,8 +92,8 @@ These files come from simple models made for the MVs. They are for pictures only
 | file | what it is | used by |
 |---|---|---|
 | `assets/sim/mw_dgdp/` | a 3D Milky Way volume, deprojected from R. Hurt's (NASA/JPL-Caltech) face-on illustration | `galaxy`, `_galaxy.ts` |
-| `assets/sim/web64.bin`, `.json` | a Zel'dovich (1970) cosmic web, 64³ particles | `_cosmo.ts` |
-| `assets/sim/birth_cluster.bin` | the Sun's birth cluster, a toy N-body run (after STARFORGE: Grudić et al. 2021, Guszejnov et al. 2022) | `_cosmo.ts` |
+| `assets/sim/web64.bin`, `.json` | a Zel'dovich (1970) cosmic web, 64³ particles; rebuilt by `python tools/make_web.py` (seconds) | `_cosmo.ts` |
+| `assets/sim/birth_cluster.bin` | the Sun's birth cluster, a toy N-body run (after STARFORGE: Grudić et al. 2021, Guszejnov et al. 2022); rebuilt by `python tools/make_cluster.py` (about 7 min on one CPU) | `_cosmo.ts` |
 | `assets/sim/ngc1512_flow.bin`, `.json` | gas in a fixed bar potential, after NGC 1512 (an AREPO run) | `_cosmo.ts` |
 
 `_nbody.ts`, `_density.ts` and `_sigmamap.ts` play N-body particle files and surface-density maps from

@@ -3,35 +3,7 @@ import { SCALE } from '../scale';
 
 const v3 = (c: [number, number, number]) => `vec3(${c.map((x) => x.toFixed(5)).join(',')})`;
 
-/**
- * Shared GLSL (ES 3.0) prepended to every FSPass. Also importable into custom three.js
- * ShaderMaterials. Palette colours are LINEAR RGB.
- */
-export const GLSL_COMMON = /* glsl */ `
-#define PI 3.14159265359
-#define TAU 6.28318530718
-// Output scale: physical px per logical (1920x1080) px. gl_FragCoord, fwidth and dFdx are in
-// physical px; FRAG_PX is the fragment's position in logical px (use it for anything that is
-// meant to be N logical px: grain/dither cells, hatch spacing, pixel-snapped patterns).
-const float PX_SCALE = ${SCALE.toFixed(6)};
-#define FRAG_PX (gl_FragCoord.xy / PX_SCALE)
-const vec3 C_INK = ${v3(LIN.ink)};
-const vec3 C_INK2 = ${v3(LIN.ink2)};
-const vec3 C_GRAPHITE = ${v3(LIN.graphite)};
-const vec3 C_ASH = ${v3(LIN.ash)};
-const vec3 C_BONE = ${v3(LIN.bone)};
-const vec3 C_SIGNAL = ${v3(LIN.signal)};
-const vec3 C_EMBER = ${v3(LIN.ember)};
-const vec3 C_BLOOD = ${v3(LIN.blood)};
-const vec3 C_ACID = ${v3(LIN.acid)};
-const vec3 C_ICE = ${v3(LIN.ice)};
-
-/** Rotated-grid supersample offset k (0..3) within one pixel, in pixels. See SS_TAP (gl.ts). */
-vec2 rgss(int k) { return k == 0 ? vec2(0.125, -0.375) : k == 1 ? vec2(0.375, 0.125) : k == 2 ? vec2(-0.125, 0.375) : vec2(-0.375, -0.125); }
-
-float sat(float x) { return clamp(x, 0.0, 1.0); }
-vec3 sat(vec3 x) { return clamp(x, 0.0, 1.0); }
-float remap(float x, float a, float b, float c, float d) { return c + (d - c) * sat((x - a) / (b - a)); }
+export const GLSL_NOISE = /* glsl */ `
 mat2 rot2(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
 float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
 
@@ -83,6 +55,38 @@ float snoise(vec3 v) {
 }
 float fbm(vec2 p, int oct) { float s = 0.0, a = 0.5; for (int i = 0; i < 8; i++) { if (i >= oct) break; s += a * snoise(p); p = rot2(0.6) * p * 2.03 + 11.7; a *= 0.5; } return s; }
 float fbm(vec3 p, int oct) { float s = 0.0, a = 0.5; for (int i = 0; i < 8; i++) { if (i >= oct) break; s += a * snoise(p); p = p * 2.03 + 11.7; a *= 0.5; } return s; }
+`;
+
+/**
+ * Shared GLSL (ES 3.0) prepended to every FSPass. Also importable into custom three.js
+ * ShaderMaterials. Palette colours are LINEAR RGB.
+ */
+export const GLSL_COMMON = /* glsl */ `
+#define PI 3.14159265359
+#define TAU 6.28318530718
+// Output scale: physical px per logical (1920x1080) px. gl_FragCoord, fwidth and dFdx are in
+// physical px; FRAG_PX is the fragment's position in logical px (use it for anything that is
+// meant to be N logical px: grain/dither cells, hatch spacing, pixel-snapped patterns).
+const float PX_SCALE = ${SCALE.toFixed(6)};
+#define FRAG_PX (gl_FragCoord.xy / PX_SCALE)
+const vec3 C_INK = ${v3(LIN.ink)};
+const vec3 C_INK2 = ${v3(LIN.ink2)};
+const vec3 C_GRAPHITE = ${v3(LIN.graphite)};
+const vec3 C_ASH = ${v3(LIN.ash)};
+const vec3 C_BONE = ${v3(LIN.bone)};
+const vec3 C_SIGNAL = ${v3(LIN.signal)};
+const vec3 C_EMBER = ${v3(LIN.ember)};
+const vec3 C_BLOOD = ${v3(LIN.blood)};
+const vec3 C_ACID = ${v3(LIN.acid)};
+const vec3 C_ICE = ${v3(LIN.ice)};
+
+/** Rotated-grid supersample offset k (0..3) within one pixel, in pixels. See SS_TAP (gl.ts). */
+vec2 rgss(int k) { return k == 0 ? vec2(0.125, -0.375) : k == 1 ? vec2(0.375, 0.125) : k == 2 ? vec2(-0.125, 0.375) : vec2(-0.375, -0.125); }
+
+float sat(float x) { return clamp(x, 0.0, 1.0); }
+vec3 sat(vec3 x) { return clamp(x, 0.0, 1.0); }
+float remap(float x, float a, float b, float c, float d) { return c + (d - c) * sat((x - a) / (b - a)); }
+${GLSL_NOISE}
 // curl of 2D noise (divergence-free flow field)
 vec2 curl2(vec2 p, float t) {
   float e = 0.01;

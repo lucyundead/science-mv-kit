@@ -1,5 +1,5 @@
 import { defineConfig, normalizePath, type Plugin } from 'vite';
-import { cpSync } from 'node:fs';
+import { cpSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
 const repoRoot = path.resolve(import.meta.dirname, '..');
@@ -21,6 +21,8 @@ function repoAssets(): Plugin {
     writeBundle(options) {
       if (!options.dir) return;
       for (const dir of assetDirs) {
+        // Silent previews ship without the optional soundtrack.
+        if (dir === 'audio' && !existsSync(path.join(repoRoot, dir))) continue;
         cpSync(path.join(repoRoot, dir), path.join(options.dir, dir), { recursive: true });
       }
     },
@@ -34,5 +36,8 @@ export default defineConfig({
   // PDOOM_NO_HMR=1: no live reload (export renders must not reload mid-run when a file changes)
   server: { port: 5173, strictPort: false, hmr: process.env.PDOOM_NO_HMR ? false : undefined, fs: { allow: [repoRoot] } },
   resolve: { alias: { '@root': repoRoot } },
-  build: { target: 'esnext', assetsInlineLimit: 0 },
+  build: {
+    target: 'esnext', assetsInlineLimit: 0,
+    rolldownOptions: { input: ['index.html', 'models.html'].map(file => path.resolve(import.meta.dirname, file)) },
+  },
 });

@@ -1,4 +1,4 @@
-// The ray-traced pulsar and black hole of Hold the Line (its app/src/scenes/compact.ts), as shared
+// The ray-traced pulsar and black hole of Hold the Line (F:/stellar-structure-mv/app/src/scenes/compact.ts), as shared
 // passes. Changed here: an escaping ray of the black hole may look up the frame already drawn (uBg, uUseBg = 1), so
 // what is behind the hole (a companion star, gas, the sky) is seen bent round it (uBend 1 = as traced, less = weaker);
 // else the procedural sky. Each is traced about its own centre in its own unit (the pulsar: its radius;
@@ -38,11 +38,11 @@ void main() {
       vec3 nr = rotY(n, -uPh);
       float mu = max(dot(n, -rd), 0.0);
       float crust = fbm(nr * 7.0, 4);
-      float cell = fbm(nr * 26.0, 2);
+      float cell = fbm(nr * 38.0 + 1.4*crust, 3);
       float ang = acos(clamp(abs(dot(n, m)), 0.0, 1.0));
       float cap = exp(-ang * ang / 0.035);
-      vec3 base = mix(C_INK2, C_ICE * 0.35, 0.45 + 0.35 * crust + 0.15 * cell) * (0.3 + 0.7 * pow(mu, 0.5));
-      col = base + vec3(1.0, 0.96, 0.9) * cap * 3.5 + C_ICE * pow(1.0 - mu, 3.0) * 0.6;
+      vec3 base = mix(C_INK2, C_ICE * 0.35, 0.43 + 0.5 * crust + 0.24 * cell) * (0.3 + 0.7 * pow(mu, 0.5));
+      col = base + vec3(1.0, 0.96, 0.9) * cap * 3.5 + C_ICE * pow(1.0 - mu, 5.0) * 0.44 + vec3(0.72,0.87,1.0)*exp(-ang*ang/0.105)*(0.21+0.12*cell);
     }
   }
   // the beams: two cones along the magnetic axis, marched through
@@ -87,7 +87,7 @@ export const BLACKHOLE = /* glsl */ `
 ${CAM_U}
 uniform float uDisk, uUseBg, uBend; uniform sampler2D uBg;
 ${SKY_GLSL}
-const float RIN = 3.0, ROUT = 13.0;
+const float RIN = 2.8, ROUT = 15.0;
 vec3 bgCol(vec3 d, float apx) {
   vec3 s = C_BONE * sky(d, apx, 5.0) * 0.6;
   float fz = dot(d, uCamF);
@@ -106,15 +106,22 @@ vec4 diskAt(vec3 hp, vec3 v) {
   float n1 = vfbm(rot(om * (a1 - 0.5) * PP) * hp.xz * 1.25 + 7.0), n2 = vfbm(rot(om * (a2 - 0.5) * PP) * hp.xz * 1.25 + 31.0);
   float tex = mix(n1, n2, w), rings = 0.55 + 0.45 * vnoise(vec2(rr * 3.3, 1.7));
   float dens = (smoothstep(0.2, 0.72, tex) * 0.62 + 0.38) * (0.7 + 0.3 * rings);
-  float e = smoothstep(RIN, RIN + 0.7, rr) * smoothstep(ROUT, ROUT * 0.5, rr);
+  // Fine streaks share the same phase reset as the Keplerian flow above.
+  float shear = mix(vnoise(vec2(rr*9.,n1*6.)), vnoise(vec2(rr*9.,n2*6.)), w);
+  dens *= 0.57 + 0.86*shear;
+  float e = smoothstep(RIN, RIN + 0.7, rr) * (1.0 - smoothstep(ROUT * 0.5, ROUT, rr));
   float be = sqrt(0.5 / rr); vec3 tg = normalize(vec3(-hp.z, 0.0, hp.x));
   float g = sqrt(1.0 - be * be) / (1.0 - be * dot(tg, -normalize(v))) * sqrt(1.0 - 1.0 / rr);
   float Tn = pow(RIN / rr, 0.75) * g * 1.3;
-  vec3 c = mix(C_BLOOD, C_SIGNAL, smoothstep(0.1, 0.35, Tn));
-  c = mix(c, C_EMBER, smoothstep(0.35, 0.6, Tn));
-  c = mix(c, vec3(1.0, 0.95, 0.86), smoothstep(0.6, 1.0, Tn)); c = mix(c, C_ICE, smoothstep(1.0, 1.6, Tn));
-  float I = pow(RIN / rr, 1.8) * dens * e * pow(g, 3.0) * uDisk * 2.2;
-  return vec4(c * I, clamp(dens * e * 1.5, 0.0, 1.0) * 0.93);
+  vec3 c = mix(C_BLOOD, C_SIGNAL, smoothstep(0.08, 0.34, Tn));
+  c = mix(c, C_EMBER, smoothstep(0.34, 0.58, Tn));
+  c = mix(c, vec3(1.0, 0.96, 0.88), smoothstep(0.58, 0.95, Tn));
+  c = mix(c, C_ICE * 1.15, smoothstep(0.95, 1.55, Tn));
+  // Subtle luminous spiral filaments & brighter inner relativistic X-ray rim
+  float spiral = 0.86 + 0.28 * pow(0.5 + 0.5 * cos(2.0 * (atan(hp.z, hp.x) - 2.6 * log(rr / RIN) - uT * 0.45)), 3.0);
+  float innerRim = exp(-(rr - RIN) * 1.15) * 0.85;
+  float I = (pow(RIN / rr, 1.75) * dens * spiral * 2.35 + innerRim) * e * pow(g, 3.0) * uDisk;
+  return vec4(c * I, clamp(dens * e * 1.55, 0.0, 1.0) * 0.94);
 }
 void main() {
   ${RAY}

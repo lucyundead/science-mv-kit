@@ -19,8 +19,9 @@ import { LIN, rgba, type PaletteKey } from '../engine/palette';
 import { F, font } from '../engine/type';
 import { ease, lerp, prog, TAU } from '../engine/util';
 import { C, capTitle } from './_gd';
-import { Earth } from './_earth';
-import { Model } from './_model';
+import { Earth, earthSpin } from './_earth';
+import { lonLat } from './_planet';
+import { dishAim, PbrModel } from './_model';
 import { LyricScene } from './_lyric';
 import { plateCam, plateTransform, resetTransform } from './_stage';
 import { drawStars, occluded, orbCam, p3, type Cam, type P3, type View } from './_world';
@@ -59,8 +60,8 @@ function kepler(s: SS['stars'][number], year: number): P3 {
 
 export default class Blackhole extends LyricScene {
   earth = new Earth();
-  dishB = new Model('/assets/model/dish_base.glb', { edgeDeg: 35 });
-  dishE = new Model('/assets/model/dish_el.glb', { edgeDeg: 35 });
+  dishB = new PbrModel('/assets/model/dish_base.glb');
+  dishE = new PbrModel('/assets/model/dish_el.glb');
   src = makeRT();
   mapLb = new LineBatch(70000, { screen2D: false, blend: 'add' });
   lens = new FSPass(LENS, { uSrc: { value: null }, uC: { value: new THREE.Vector2() }, uSize: { value: new THREE.Vector2(FW, FH) }, uSh: { value: 1 }, uRe: { value: 1 } });
@@ -124,28 +125,23 @@ export default class Blackhole extends LyricScene {
       }
     }
     if (t >= ph[6]!.at) {
-      // the globe turned so the Americas (most 2017 sites) face the camera: spin 0.869 at the shot's start, then turning
-      const tS = 28.97 + (t - ph[6]!.at);
+      // the globe turned so the Americas (most 2017 sites) face the camera: spin +0.131 at the shot's start, turning prograde (W→E)
+      const tS = 4.36 + (t - ph[6]!.at);
       this.earth.draw(this.ctx.renderer, out, v, tS, EP, ER, p3(1, 0.3, 1), { tilt: 0 });
-      const kl = prog(t, ph[6]!.at + 0.3, ph[6]!.end, ease.inOutSine), sp = tS * 0.03, pos = SITES.map(([, la, lo]) => this.site(la, lo, sp));
+      const kl = prog(t, ph[6]!.at + 0.3, ph[6]!.end, ease.inOutSine), sp = earthSpin(tS), pos = SITES.map(([, la, lo]) => this.site(la, lo, sp));
       for (let a = 0; a < pos.length; a++) for (let b = a + 1; b < pos.length; b++) {
         const A = pos[a]!, B = pos[b]!; lb.seg(A.x, A.y, A.z, lerp(A.x, B.x, kl), lerp(A.y, B.y, kl), lerp(A.z, B.z, kl), 1.6, ...LIN.signal, 0.8);
       }
       // a dish at each site, standing on the turning globe and tracking Sgr A* (no lower than 8° above its horizon)
       const kd = prog(t, ph[6]!.at, ph[6]!.at + 0.5);
-      SITES.forEach(([name, la, lo]) => {
-        const P = this.site(la, lo, sp), up = p3((P.x - EP.x) / ER, (P.y - EP.y) / ER, (P.z - EP.z) / ER), ul = Math.hypot(up.x, up.y, up.z);
-        up.x /= ul; up.y /= ul; up.z /= ul;
-        let e = p3(up.z, 0, -up.x); const el = Math.hypot(e.x, e.z); e = el < 1e-3 ? p3(1, 0, 0) : p3(e.x / el, 0, e.z / el);   // east (y × up)
-        const n = p3(up.y * e.z - up.z * e.y, up.z * e.x - up.x * e.z, up.x * e.y - up.y * e.x);                                 // north (up × east)
-        let sx = SGRDIR.x * e.x + SGRDIR.y * e.y + SGRDIR.z * e.z, sy = SGRDIR.x * up.x + SGRDIR.y * up.y + SGRDIR.z * up.z, sz = SGRDIR.x * n.x + SGRDIR.y * n.y + SGRDIR.z * n.z;
-        if (sy < 0.14) { const h = Math.hypot(sx, sz) || 1; sx = (sx / h) * 0.99; sz = (sz / h) * 0.99; sy = 0.14; }
-        const zen = Math.acos(Math.min(1, sy / Math.hypot(sx, sy, sz))), az = Math.atan2(sx, sz);
-        const sc = (0.18 + 0.004 * DISH_M[name]!) / 12, at = p3(EP.x + up.x * ER, EP.y + up.y * ER, EP.z + up.z * ER);
-        const orient = new THREE.Matrix3().set(e.x, up.x, n.x, e.y, up.y, n.y, e.z, up.z, n.z);
-        const o = { orient, col: [0.85, 0.87, 0.9] as [number, number, number], key: p3(1, 0.3, 1), rim: [0.2, 0.24, 0.32] as [number, number, number], amb: 0.22, edge: [0.25, 0.27, 0.32] as [number, number, number], I: kd };
-        this.dishB.draw(this.ctx.renderer, out, v, [{ at, yaw: az, s: sc }], o);
-        this.dishE.draw(this.ctx.renderer, out, v, [{ at, yaw: az, s: sc }], { ...o, tilt: zen, pivotY: 7.0 * sc });
+      SITES.forEach(([name], i) => {
+        const up = new THREE.Vector3().subVectors(pos[i]!, EP).normalize();
+        const { orient, yaw, tilt } = dishAim(up, SGRDIR);
+        const at = new THREE.Vector3().copy(EP).addScaledVector(up, ER);
+        const s = (0.18 + 0.004 * DISH_M[name]!) / 12;
+        const o = { at, yaw, s, orient, key: p3(1, 0.3, 1), fill: 0.36, I: 0.65 * kd };
+        this.dishB.draw(this.ctx.renderer, out, v, o);
+        this.dishE.draw(this.ctx.renderer, out, v, { ...o, tilt, pivotY: 7 });
       });
     }
   }
@@ -166,8 +162,7 @@ export default class Blackhole extends LyricScene {
   }
   /** A point on the globe at latitude, longitude (deg), following the texture's spin (THREE SphereGeometry uv). */
   private site(lat: number, lon: number, spin: number): P3 {
-    const ph = TAU * ((lon + 180) / 360 - spin), th = ((90 - lat) * Math.PI) / 180, r = ER * 1.01;
-    return p3(EP.x - Math.cos(ph) * Math.sin(th) * r, EP.y + Math.cos(th) * r, EP.z + Math.sin(ph) * Math.sin(th) * r);
+    return lonLat(EP, ER * 1.01, lon, lat, spin);
   }
   override overlay(c: C2, f: Frame, v: View) {
     const t = f.t, ph = this.phrases();

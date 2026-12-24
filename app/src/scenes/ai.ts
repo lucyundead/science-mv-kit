@@ -20,7 +20,7 @@ import { F, font } from '../engine/type';
 import { ease, lerp, mulberry32, prog, TAU } from '../engine/util';
 import { C } from './_gd';
 import { LyricScene } from './_lyric';
-import { Model } from './_model';
+import { PbrModel } from './_model';
 import { packet } from './_photon';
 import { plateCam, plateTransform, resetTransform } from './_stage';
 import { p3, type View } from './_world';
@@ -43,7 +43,7 @@ export default class Ai extends LyricScene {
   rubin = img('/assets/real/thumbs/rubin.jpg');
   voor = img('/assets/real/thumbs/voorwerp.jpg');
   atlas = img('/assets/sim/rubin_gal.png');
-  obs = new Model('/assets/model/rubin.glb', { edgeDeg: 35 });
+  obs = new PbrModel('/assets/model/rubin.glb', 3.65);
   imgScene = new THREE.Scene();
   imgMat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: IMG_V, fragmentShader: IMG_F, uniforms: { uT: { value: null } }, depthTest: true, depthWrite: true });
   gal: { cell: number; x0: number; y0: number; s0: number; x1: number; y1: number; order: number }[] = [];
@@ -69,22 +69,22 @@ export default class Ai extends LyricScene {
   override big() { return ['floods', 'eyes', 'machines', 'odd', 'bias', 'sure', 'source', 'code', 'pure'] ; }
   shot(i: number) {
     const s: [number, number, number][][] = [
-      [[960, 540, 1.05], [960, 540, 1.15]], [[700, 440, 2.0], [680, 430, 2.4]],   // shot 0: a gentle push, the observatory stays in
+      [[960, 540, 1.05], [960, 540, 1.15]], [[920, 510, 1.19], [910, 500, 1.24]],   // shot 0: a gentle push, the observatory stays in
       [[2880, 520, 1.08], [2880, 520, 1.16]], [[3480, 470, 1.4], [3500, 460, 1.55]],
       [[960, 1650, 1.2], [960, 1650, 1.3]], [[1100, 1560, 1.6], [1120, 1560, 1.75]],
       [[2900, 1650, 1.25], [2900, 1650, 1.35]], [[2900, 1650, 1.2], [2900, 1650, 1.0]],
     ];
     const [a, b] = s[Math.min(i, 7)]!;
-    return { a: plateCam(a![0], a![1], a![2], 0.02 * Math.sin(i * 1.3)), b: plateCam(b![0], b![1], b![2], 0) };
+    return { cut: i === 2, a: plateCam(a![0], a![1], a![2], 0.02 * Math.sin(i * 1.3)), b: plateCam(b![0], b![1], b![2], 0) };
   }
-  override band(i: number): [number, number, number] { return i === 0 ? [0.3, 0.05, 2.3] : super.band(i); }   // phrase 0 over the image's middle
+  override band(i: number): [number, number, number] { return i === 0 ? [0.13, 0.05, 2.16] : i === 1 ? [0.78, 0.5, 1.5] : super.band(i); }   // phrase 0 over the image's middle
   override sky() { return { sky: 0.2, bg: C('ink') }; }
   /** The observatory under its sky (phrases 0–1), and the flood: packets from the image into the dome's slit. */
   override world(f: Frame, out: THREE.WebGLRenderTarget, v: View) {
     const t = f.t, ph = this.phrases(), k = prog(t, this.ctx.start, ph[0]!.at + 0.3) * (1 - prog(t, ph[2]!.at - 0.6, ph[2]!.at - 0.1));
     this.ctx.renderer.setRenderTarget(out); this.ctx.renderer.clearDepth(); this.ctx.renderer.render(this.imgScene, v.cam);   // the image
     if (k <= 0) return;
-    this.obs.draw(this.ctx.renderer, out, v, [{ at: OBS, yaw: 0.6, s: OS }], { col: [0.62, 0.64, 0.7], key: p3(-0.4, 0.7, 0.6), rim: [0.25, 0.3, 0.42], amb: 0.12, edge: [0.3, 0.33, 0.4], I: k });
+    this.obs.draw(this.ctx.renderer, out, v, { at: OBS, yaw: 0.86, s: OS, key: p3(-0.75, 0.42, 0.6), fill: 0.32, I: 0.72 * k });
     const top = p3(OBS.x, OBS.y + 26 * OS, OBS.z), kf = k * prog(t, ph[0]!.at, ph[0]!.at + 0.6);
     for (let i = 0; i < 30; i++) {
       const r = mulberry32(400 + i), sx = (r() - 0.5) * 12, sy = -0.5 + r() * 4.5, u = ((t - this.ctx.start) * 0.55 + r()) % 1;
@@ -160,7 +160,7 @@ export default class Ai extends LyricScene {
       if (kn > 0) { c.save(); c.globalAlpha = kn; c.fillStyle = 'rgba(8,8,10,0.8)'; c.fillRect(110, 150, 720, 120);
         lab(`${n.toLocaleString('en-US')} ALERTS`, 130, 216, 56, 'signal'); lab('IN ONE NIGHT (EXPECTED) · RUBIN OBSERVATORY', 130, 254, 22); c.restore(); } }
     { const ko = prog(t, ph[0]!.at, ph[0]!.at + 0.5) * (1 - prog(t, ph[2]!.at - 0.6, ph[2]!.at - 0.1)), q = v.proj(p3(OBS.x + 22 * OS, OBS.y + 18 * OS, OBS.z));
-      if (ko > 0 && q) mono(c, 'VERA C. RUBIN OBSERVATORY · 8.4 m MIRROR · CERRO PACHÓN, CHILE', q.x + 12, q.y, { col: rgba('bone', 0.85 * ko), size: 15, keep: true }); }
+      if (ko > 0 && q) mono(c, 'VERA C. RUBIN OBSERVATORY · 8.4 m MIRROR · CERRO PACHÓN, CHILE', q.x + 12, q.y - 26, { col: rgba('bone', 0.85 * ko), size: 15, keep: true }); }
     const cr = t < ph[2]!.at ? 'NSF–DOE VERA C. RUBIN OBSERVATORY · VIRGO CLUSTER (noirlab2521)' : t < ph[4]!.at ? 'RUBIN OBSERVATORY (noirlab2521) · HST: NASA, ESA, W. KEEL, GALAXY ZOO (heic1102)' : 'SCHEMATIC';
     mono(c, cr, 1778, 1040, { col: rgba('bone', 0.6), size: 13, keep: true, align: 'right' });
     this.sing(c, t, v);

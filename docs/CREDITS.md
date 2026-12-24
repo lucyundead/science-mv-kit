@@ -18,6 +18,7 @@ Images and data downloaded for this MV: `assets/real/MANIFEST.md` (source page, 
 | pillars: Webb view | NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI) (`weic2216`), registered onto Hubble | CC BY 4.0 |
 | pillars: protostar | illustration (Hold the Line's disc and jets) | — |
 | star: the Sun | cut-away model (zones: Christensen-Dalsgaard et al. 1991; Bahcall et al. 2005); random walk time Mitalas & Sills 1992 | — |
+| star · convection and fusion | Rayleigh–Bénard box simulation (`tools/sim_convection.py`) and schematic pp-I reaction sequence (`_ppchain.ts`), both made for the animation | ours |
 | hrd | Gaia DR3 stars within 100 pc (ESA/Gaia/DPAC, via Hold the Line) | CC BY-SA 3.0 IGO |
 | hook: measurements | simulated (60 draws, σ = 300 K), labelled MODEL | — |
 | giant: Ring Nebula | ESA/Webb, NASA, CSA (weic2320), via Hold the Line | CC BY 4.0 |
@@ -28,9 +29,11 @@ Images and data downloaded for this MV: `assets/real/MANIFEST.md` (source page, 
 | galaxies | M87 (ESA/Hubble heic2411), NGC 4449 (heic0711), M74 (ESA/Webb); SDSS; Kormendy & Ho 2013 Table 2 | CC BY 4.0 / SDSS terms |
 | blackhole | Gillessen et al. 2017 (S-star orbits); EHT Collaboration 2022 / ESO eso2208 (Sgr A*); radio dishes at the 2017 EHT sites built here in Blender (`tools/blender/make_models.py`), not to scale | CC BY 4.0 / ours |
 | hook2 | Miller-Jones et al. 2021 (Cygnus X-1); LIGO GW150914 Fig. 1 (Abbott et al. 2016, GWOSC); ray-traced hole and disc after Hold the Line ("The Tidal Radius" Gargantua model), illustration, not to scale | CC BY 4.0 (LIGO data) |
+| hook2 · gas and jets | Procedural illustration of the Cygnus X-1 system (`_cygnus.ts`). The stream, disc and jets depict a possible geometry. | ours |
 | dark | Eilers et al. 2019; Webb's First Deep Field (ESA/Webb weic2209); Pantheon+ (Scolnic et al. 2022, Brout et al. 2022); Planck 2018 | CC BY 4.0 |
 | cosmo | Pantheon+; Planck 2018 CMB map (ESA and the Planck Collaboration) | ESA terms |
 | exo | JWST ERS WASP-39 b (Nature 614, 649; Zenodo); NASA Exoplanet Archive pscomppars (2026-12-06) | CC BY 4.0 / NASA |
+| exo · models | Procedural atmospheres for WASP-39 b and K2-18 b, and ball-and-stick sketches of CH₄ and dimethyl sulfide. Colours and sizes are illustrative. | ours |
 | planets | Solar System Scope maps (from NASA data); Jezero PIA23239 (NASA/JPL-Caltech/MSSS/JHU-APL); PB2002 (Bird 2003); Kopparapu et al. 2013 | CC BY 4.0 / NASA |
 | ai | Rubin Observatory noirlab2521 (NSF–DOE Vera C. Rubin Observatory), also cut into 74 galaxy thumbnails sorted by their colour in the image (`tools/rubin_cutouts.py` → `assets/sim/rubin_gal.png`); Hanny's Voorwerp heic1102 (NASA, ESA, W. Keel, Galaxy Zoo) | CC BY 4.0 |
 | ai: the observatory (3D) | built here in Blender (`tools/blender/make_models.py`) from NSF–DOE Rubin Observatory photos used as references only; approximate | ours |

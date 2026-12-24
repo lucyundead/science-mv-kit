@@ -148,12 +148,14 @@ vec3 surface(int i, vec3 n, float mu) {
   // dwarfs: fine granulation (cells ~1/50 of a radius, a fine mottle at full-disc scale, not a cracked shell); giants
   // (boil ~0.25) keep a few huge cells
   float sc = 24.0 * boil * mix(1.0, 2.2, smoothstep(0.4, 1.0, boil));
-  vec2 v = vor3(m * sc + seed * 7.0, uT * 0.9 + seed);
-  float cell = smoothstep(0.0, 0.3, v.y - v.x) * (0.8 + 0.4 * fbm(m * sc * 0.5 + uT * 0.2, 2));            // bright cells, dark lanes
+  vec3 grain = m*sc;
+  float eddy = fbm(grain*0.62 + uT*0.12,3);
+  vec2 v = vor3(grain + 0.43*eddy + seed * 7.0, uT * 0.9 + seed);
+  float cell = smoothstep(0.0, 0.3, v.y - v.x) * (0.83 + 0.62 * eddy);            // bright cells, dark lanes
   float sup = fbm(m * 2.2 + seed + vec3(0.0, 0.0, uT * 0.05), 3);
-  float spots = act * (1.0 - smoothstep(0.55, 0.9, T)) * smoothstep(0.38, 0.55, fbm(m * 3.1 + seed * 3.0 + uT * 0.01, 3)) * smoothstep(0.95, 0.4, abs(m.y));
-  float limb = 0.35 + 0.65 * pow(mu, 0.6);
-  float b = limb * (0.88 + 0.12 * cell) * (0.9 + 0.2 * sup) * (1.0 - 0.75 * spots);
+  float spots = act * (1.0 - smoothstep(0.55, 0.9, T)) * smoothstep(0.38, 0.55, fbm(m * 3.1 + seed * 3.0 + uT * 0.01, 3)) * (1.0 - smoothstep(0.4, 0.95, abs(m.y)));
+  float limb = 0.26 + 0.74 * pow(mu, 0.72);
+  float b = limb * (0.71 + 0.31 * cell) * (0.91 + 0.35 * sup) * (1.0 - 0.82 * min(1.0,spots));
   // faculae: bright patches near the limb
   b += act * 0.25 * smoothstep(0.35, 0.6, sup) * (1.0 - mu);
   // flare: a brief white burst at a hashed spot
@@ -162,7 +164,7 @@ vec3 surface(int i, vec3 n, float mu) {
   float fk = fract(uT * 0.7 + seed * 3.1);
   float flare = act * exp(-pow(acos(clamp(dot(m, rotY(fd, 0.0)), -1.0, 1.0)) / 0.08, 2.0)) * exp(-fk * 9.0) * step(0.45, hash11(ep + seed));
   vec3 col = tempCol(T + 0.06 * (cell - 0.5)) * b * Q.z;
-  col = mix(col, tempCol(T) * 0.35 * limb, 0.0);
+  col *= 1.0 + 0.105 * snoise(grain * 1.8 + eddy + uT * 0.27);
   col *= 1.0 - 0.45 * smoothstep(0.55, 1.0, T);
   col *= 0.9 + 0.2 * cell * smoothstep(0.5, 1.0, T);
   vec3 outc = col * 1.6 + vec3(1.0, 0.95, 0.85) * flare * 3.0;
@@ -202,7 +204,7 @@ vec3 cutFace(int i, vec3 q, float R) {
       float rolls = sin((a * 14.0) + 3.0 * sin(r * 20.0 - uT * 0.8) + seed);
       float w = fbm(q / R * 6.0 + vec3(0.0, uT * 0.25, 0.0), 3);
       col *= 0.8 + 0.35 * rolls * w + 0.15 * w;
-      col *= 1.0 - 0.5 * smoothstep(0.004, 0.0, abs(r - conv) - 0.003);
+      col *= 1.0 - 0.5 * (1.0 - smoothstep(0.0, 0.004, abs(r - conv) - 0.003));
     }
     // the core: reactions far faster than anything else on screen
     if (r < core * 1.3) {
@@ -212,9 +214,9 @@ vec3 cutFace(int i, vec3 q, float R) {
       float h = hash13(cg + fr * 0.37 + seed);
       vec3 cc = cg + 0.5 + 0.35 * (hash33(cg + fr) - 0.5);
       float d = length(cq - cc);
-      float spark = step(0.9, h) * exp(-d * d * 6.0) * smoothstep(core * 1.3, core * 0.6, r);
+      float spark = step(0.9, h) * exp(-d * d * 6.0) * (1.0 - smoothstep(core * 0.6, core * 1.3, r));
       col += vec3(1.0, 0.9, 0.75) * spark * 6.0;
-      col += C_EMBER * 1.2 * smoothstep(core, 0.0, r) * (0.85 + 0.15 * sin(uT * 37.0 + r * 40.0));
+      col += C_EMBER * 1.2 * (1.0 - smoothstep(0.0, core, r)) * (0.85 + 0.15 * sin(uT * 37.0 + r * 40.0));
     }
   }
   return col;
@@ -249,8 +251,10 @@ void main() {
       float ang = atan(dot(pc, u2), dot(pc, u1));
       vec3 tc3 = tempCol(Q.x);
       float off = step(R, bimp);
-      float cor = exp(-h * 6.0) * 0.28 + exp(-h * 2.0) * 0.025;
-      float str = pow(sat(0.5 + 0.5 * fbm(vec2(ang * 2.5 + Q.w, h * 1.5 - uT * 0.15), 3)), 3.0) * exp(-h * 2.2) * 0.5;
+      float cor = exp(-h * 9.0) * 0.21 + exp(-h * 2.0) * 0.025;
+      vec2 radial = vec2(cos(ang),sin(ang));
+      float rays = fbm(vec3(radial*18.,h*3.0-uT*0.38)+Q.w,3);
+      float str = pow(sat(0.51 + 0.54 * fbm(vec3(radial*3.8,h*1.5-uT*0.15)+Q.w,3)+0.23*rays), 3.0) * exp(-h * 3.1) * 0.64;
       float prom = 0.0;
       for (int k = 0; k < 3; k++) {
         float per = 5.0 + 2.0 * float(k);
@@ -262,8 +266,9 @@ void main() {
         float x = da / wa;
         float Hh = (0.08 + 0.25 * hash11(ep + 9.0)) * sin(3.14159 * fk);
         float hc = Hh * sqrt(max(0.0, 1.0 - x * x));
-        float th = 0.012 + 0.01 * Hh;
-        prom += step(abs(x), 1.0) * exp(-pow((h - hc) / th, 2.0)) * (0.6 + 0.4 * fbm(vec2(x * 4.0, uT * 0.6 + float(k)), 2)) * sin(3.14159 * fk);
+        float th = 0.009 + 0.014 * Hh;
+        hc += 0.016*fbm(vec2(x*3.5,uT*0.42+float(k)),3);
+        prom += step(abs(x), 1.0) * exp(-pow(abs(h - hc) / th, 2.0)) * (0.6 + 0.4 * fbm(vec2(x * 4.0, uT * 0.6 + float(k)), 2)) * sin(3.14159 * fk);
       }
       float dpx = (bimp / tc) / apx;                           // impact in screen px
       // the point keeps an unresolved star visible; once its disc spans a few px it would read as a white dot on it

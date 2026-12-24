@@ -14,28 +14,42 @@ out vec2 vP;
 void main() {
   vec3 p = position;
   float r = length(p.xz);
-  p.y = 0.0;
+  p.y = uFlare * r * pow(max((r-uRin)/(uRout-uRin),0.),1.35);
   vP = p.xz;
   gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(p, 1.0);
 }`;
 const FRAG = /* glsl */ `
 in vec2 vP;
-uniform float uRin, uRout, uT, uI, uSeed;
+uniform float uRin, uRout, uT, uI, uSeed, uSpin;
 void main() {
   float r = length(vP), a = atan(vP.y, vP.x);
   float x = (r - uRin) / (uRout - uRin);
   if (x < 0.0 || x > 1.0) discard;
-  // rings and gaps, like HL Tau
-  float rings = 0.8 + 0.2 * sin(x * 30.0 + 2.0 * sin(x * 7.0)) * smoothstep(0.08, 0.3, x);
-  float gaps = 1.0 - 0.55 * exp(-pow((x - 0.32) / 0.03, 2.0)) - 0.4 * exp(-pow((x - 0.58) / 0.025, 2.0));
-  vec2 pc = vec2(cos(a), sin(a)) * x * 4.0;
-  float clump = 0.6 + 0.8 * smoothstep(-0.4, 0.6, fbm(pc + vec2(uSeed, -uT * 0.08), 4));
-  float dens = rings * gaps * clump * smoothstep(1.0, 0.75, x) * smoothstep(0.0, 0.04, x);
-  // lit by the star: hot and bright inside, cold and dark outside
-  float lit = pow(uRin / r, 1.6);
-  vec3 col = mix(C_BLOOD * 0.18, C_EMBER * 1.1, clamp(lit * 1.4, 0.0, 1.0)) * (0.15 + 1.0 * lit) * dens;
-  col += vec3(1.0, 0.85, 0.65) * exp(-x * 30.0) * 1.5;          // the hot inner rim
-  float alpha = clamp(dens * 1.1, 0.0, 0.95);
+  // Keplerian differential rotation: Ω(r) ∝ r^-3/2 (inner gas orbits faster than outer rim)
+  // Flow-map advection across two phase-staggered copies prevents endless shear wind-up while keeping true angular velocity
+  float om = uSpin * min(pow(uRout / r, 1.5), 4.2);
+  float lr = log(max(r / uRin, 1.0001));
+  float clump = 0.0;
+  for (int i = 0; i < 2; i++) {
+    float ph = uT * 0.42 + float(i) * 0.5, fp = fract(ph);
+    float aa = a + om * 2.38 * fp, sd = uSeed + floor(ph) * 11.3 + float(i) * 4.7;
+    vec3 q1 = vec3(cos(aa) * 2.6, sin(aa) * 2.6, lr * 3.4) + sd;
+    vec3 q2 = vec3(cos(aa) * 6.2, sin(aa) * 6.2, lr * 22.5) + sd * 1.7;
+    float f1 = fbm(q1, 4), f2 = fbm(q2, 3);
+    float w = 1.0 - abs(2.0 * fp - 1.0);
+    clump += w * (0.48 + 0.85 * smoothstep(-0.28, 0.55, f1)) * (0.54 + 0.84 * smoothstep(-0.25, 0.5, f2));
+  }
+  // rings, gaps (HL Tau-like), and rotating trailing spiral accretion streams
+  float rings = 0.78 + 0.22 * sin(x * 32.0 + 1.8 * sin(x * 7.0)) * smoothstep(0.06, 0.28, x);
+  float gaps = 1.0 - 0.58 * exp(-pow(abs(x - 0.32) / 0.028, 2.0)) - 0.45 * exp(-pow(abs(x - 0.58) / 0.025, 2.0));
+  float spiral = 0.82 + 0.34 * pow(0.5 + 0.5 * cos(2.0 * (a + uT * uSpin * 0.65 + 2.8 * lr)), 3.0) * smoothstep(0.05, 0.55, x);
+  float dens = rings * gaps * clump * spiral * (1.0-smoothstep(0.74,1.0,x)) * smoothstep(0.0, 0.04, x);
+  // lit by the star: hot inner sublimation rim, warm dusty mid-disc, cool dark outer rim
+  float lit = pow(uRin / r, 1.5);
+  vec3 col = mix(C_BLOOD * 0.22, C_EMBER * 1.15, clamp(lit * 1.45, 0.0, 1.0)) * (0.18 + 1.05 * lit) * dens;
+  col += vec3(1.0, 0.86, 0.66) * exp(-x * 26.0) * (1.35 + 0.35 * sin(a * 3.0 + uT * uSpin * 3.8));
+  float alpha = 1.0 - exp(-dens*2.3);
+  col += vec3(0.32,0.22,0.14)*lit*sqrt(max(dens,0.));
   fragColor = vec4(col * uI * alpha, alpha * uI);
 }`;
 const ACC_FRAG = /* glsl */ `
@@ -67,7 +81,7 @@ void main() {
   }
   float spiral = 0.85 + 0.3 * pow(0.5 + 0.5 * cos(2.0 * (a + 2.4 * lr)), 6.0) * smoothstep(0.2, 0.7, x);
   float T = pow(uRin / r, 0.75);
-  float edge = smoothstep(1.0, 0.8, x) * smoothstep(0.0, 0.04, x);
+  float edge = (1.0-smoothstep(0.8,1.0,x)) * smoothstep(0.0, 0.04, x);
   vec3 col = tcol(clamp(0.18 + 0.9 * T * uHot, 0.0, 1.0)) * (0.3 + 2.4 * T * T) * streaks * spiral * edge;
   col += vec3(1.0, 0.92, 0.8) * exp(-x * 22.0) * 2.0;             // the hot inner edge
   float ds = length(vP - uSpot) / (uRout - uRin);
@@ -90,7 +104,7 @@ export class ProtoDisk {
       glslVersion: THREE.GLSL3,
       vertexShader: `precision highp float;\n${VERT}`,
       fragmentShader: `precision highp float;\nprecision highp int;\nout vec4 fragColor;\n${GLSL_COMMON}\n${kind === 'accretion' ? ACC_FRAG : FRAG}`,
-      uniforms: { uRin: { value: 1 }, uRout: { value: 2 }, uT: { value: 0 }, uI: { value: 1 }, uSeed: { value: 0 }, uFlare: { value: 0 },
+      uniforms: { uRin: { value: 1 }, uRout: { value: 2 }, uT: { value: 0 }, uI: { value: 1 }, uSeed: { value: 0 }, uFlare: { value: kind === 'proto' ? 0.085 : 0 },
         uHot: { value: 1 }, uSpin: { value: 1.0 }, uSpot: { value: new THREE.Vector2(9, 9) } },
       transparent: true, depthTest: true, depthWrite: false, side: THREE.DoubleSide,
       blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
@@ -103,7 +117,7 @@ export class ProtoDisk {
   // (accretion only: `spot` is the hot spot in the disc's own x, z before tilt and yaw; `hot` scales the temperature;
   // `keepDepth` tests against what is already in the depth buffer, e.g. a Roche-lobe star drawn just before)
   draw(renderer: THREE.WebGLRenderer, out: THREE.WebGLRenderTarget, view: View, t: number, c: P3, R: number, rin: number, rout: number,
-    o: { tilt?: number; yaw?: number; I?: number; seed?: number; spot?: [number, number]; hot?: number; keepDepth?: boolean } = {}) {
+    o: { tilt?: number; yaw?: number; I?: number; seed?: number; spot?: [number, number]; hot?: number; spin?: number; keepDepth?: boolean } = {}) {
     if ((o.I ?? 1) <= 0) return;
     this.ball.position.set(c.x, c.y, c.z); this.ball.scale.setScalar(R);
     // RingGeometry spans radius 1..2; map it onto rin..rout by moving the vertices once per size
@@ -122,7 +136,7 @@ export class ProtoDisk {
     this.ring.rotation.set(o.tilt ?? 0.25, o.yaw ?? 0, 0);
     const u = this.mat.uniforms;
     u.uRin!.value = rin; u.uRout!.value = rout; u.uT!.value = t; u.uI!.value = o.I ?? 1; u.uSeed!.value = o.seed ?? 0;
-    u.uHot!.value = o.hot ?? 1; (u.uSpot!.value as THREE.Vector2).set(...(o.spot ?? [9, 9]));
+    u.uHot!.value = o.hot ?? 1; u.uSpin!.value = o.spin ?? 1.0; (u.uSpot!.value as THREE.Vector2).set(...(o.spot ?? [9, 9]));
     renderer.setRenderTarget(out);
     if (!o.keepDepth) renderer.clearDepth();
     renderer.render(this.scene, view.cam);

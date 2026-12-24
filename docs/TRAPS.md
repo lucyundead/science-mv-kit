@@ -106,3 +106,11 @@ Most of these are engine-level or tool-level and will come back in a new MV. Clu
   real mid-plane extinction; a hard knee flattens everything bright to one level.
 - **Fix:** smooth dust disc (~1 mag/kpc at R0), a log knee, exposure from the elevation above the disc, and use dgdp's
   azimuthal-mean profile outside the bar (its m > 0 heights made thick blobs = vertical veils at the bar ends).
+
+## T26: Silent build fails when the audio directory is absent
+- **Symptom:** Vite could serve the kit but the production build failed while copying the optional soundtrack.
+- **Verified fix:** `app/vite.config.ts` skips the audio copy only when the directory is absent. It still copies the required data and assets. Checked both HTML entry points in a silent build.
+
+## T27: Precision warning on the first reflective model in Edge
+- **Observed:** Direct3D reported X4122 for near-zero terms during the first environment bake.
+- **Verified scope:** the WebGL program name was Three.js `PMREMGGXConvolution`. Linking succeeded and all four models rendered. The warning remains visible.

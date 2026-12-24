@@ -10,71 +10,15 @@
 //          for 0.08–0.5 M☉, m^−2.3 for 0.5–50 M☉. A few big (blue), mostly small (red). MODEL, not a real cluster.
 import * as THREE from 'three';
 import type { Frame, PostOverrides } from '../engine/scene';
-import { FSPass, FW, FH } from '../engine/gl';
+import { cloudPass, CLOUD_LIGHTS } from './_cloud';
 import { LIN, rgba } from '../engine/palette';
 import { F, font } from '../engine/type';
 import { clamp, ease, hash, lerp, mulberry32, prog, pulse, TAU } from '../engine/util';
 import { GdScene } from './_gd';
 import { faceLine, shotCam, sungWorld, type Shot } from './_stage';
 import { splitAfter } from './_sung';
-import { SKY_GLSL, orbCam, p3, type P3, type View } from './_world';
+import { orbCam, p3, type P3, type View } from './_world';
 import { mono, type C2 } from './_stellar';
-
-const NS = 12;
-const FRAG = /* glsl */ `
-uniform vec3 uCamPos, uCamR, uCamU, uCamF; uniform float uTan; uniform float uT;
-uniform float uCol; uniform float uHero; uniform float uDens; uniform int uNs; uniform vec4 uSis[${NS}];
-${SKY_GLSL}
-float dens(vec3 p) {
-  float r = length(p);
-  vec3 q = p * (1.0 + uCol * 3.0 * exp(-r * 0.25));
-  float fil = 1.0 - abs(fbm(q * 0.05 + vec3(0.0, 0.0, uT * 0.004), 4));
-  float clump = smoothstep(0.15, 0.55, fbm(q * 0.035 + 7.0, 3));
-  float det = 0.55 + 0.9 * sat(0.5 + fbm(q * 0.3, 3));
-  float env = smoothstep(52.0, 26.0, length(q * vec3(1.0, 1.5, 1.0)));
-  float D = (2.2 * smoothstep(0.84, 0.97, fil) + 0.9 * clump) * det * env * smoothstep(7.0, 20.0, r * (1.0 + uCol));
-  D += 2.0 * exp(-dot(q, q) / 2.0) * (1.0 - 0.8 * uCol);   // the knot
-  return D * uDens;
-}
-const vec3 LDIR = vec3(0.62, 0.45, -0.64);
-void main() {
-  vec2 px = FRAG_PX;
-  vec2 ndc = (px / vec2(${FW.toFixed(1)}, ${FH.toFixed(4)})) * 2.0 - 1.0;
-  vec3 rd = normalize(uCamF + ndc.x * ${(FW / FH).toFixed(6)} * uTan * uCamR + ndc.y * uTan * uCamU);
-  float apx = 2.0 * uTan / ${FH.toFixed(4)};
-  vec3 col = vec3(0.0); float T = 1.0;
-  float tc = max(0.0, -dot(uCamPos, rd));
-  float Th = 1.0;
-  float t = 0.05 + 0.25 * hash12(px + fract(uT * 7.0));
-  for (int i = 0; i < 56; i++) {
-    vec3 p = uCamPos + rd * t;
-    float dt = 0.35 + t * 0.022;
-    float D = dens(p);
-    if (D > 0.002) {
-      float r2 = dot(p, p);
-      float rim = sat((D - dens(p + LDIR * 1.6)) * 1.4);
-      vec3 e = C_ASH * 0.003 + C_EMBER * 0.11 * rim * rim + C_BLOOD * 0.008;
-      e += C_SIGNAL * uHero * 0.9 / (1.0 + r2 * 2.5);
-      for (int k = 0; k < ${NS}; k++) {
-        if (k >= uNs) break;
-        vec3 d = p - uSis[k].xyz;
-        e += mix(C_EMBER, C_ICE, step(0.8, fract(uSis[k].w * 13.0))) * uSis[k].w * 1.2 / (1.0 + dot(d, d) * 1.2);
-      }
-      float a = 1.0 - exp(-D * 1.6 * dt);
-      col += T * e * D * dt * 0.9;
-      T *= 1.0 - a;
-    }
-    if (t < tc && t + dt >= tc) Th = T;
-    t += dt;
-    if (T < 0.01 || t > 90.0) break;
-  }
-  if (t < tc) Th = T;
-  col += T * (C_BONE * sky(rd, apx, 2.0) * 0.55 + C_BLOOD * 0.22 * pow(sat(0.5 + 0.5 * fbm(rd * 2.5, 4)), 2.0) + C_EMBER * 0.05 * pow(sat(0.5 + 0.6 * fbm(rd * 5.0 + 3.0, 3)), 3.0));
-  vec3 pc = uCamPos + rd * tc;
-  float dpx = (length(pc) / max(tc, 1e-3)) / apx;
-  col += Th * uHero * (vec3(1.0, 0.85, 0.7) * exp(-dpx * dpx / 5.0) * 3.0 + C_SIGNAL * exp(-dpx / 9.0) * 0.5);
-  fragColor = vec4(col, 1.0);
-}`;
 
 /** One draw from the Kroupa (2001) IMF, 0.08–50 M☉ (inverse transform on the two power-law pieces). */
 function kroupa(u: number, v: number): number {
@@ -84,11 +28,12 @@ function kroupa(u: number, v: number): number {
   return u < A1 / (A1 + A2) ? inv(1.3, 0.08, 0.5, v) : inv(2.3, 0.5, 50, v);
 }
 
-type Sis = { p: P3; m: number; ti: number };
+// c: its sub-clump's centre; d: its offset from it; ax, w: the axis and rate of its orbit about the clump (sped up)
+type Sis = { p: P3; m: number; ti: number; c: P3; d: P3; ax: P3; w: number };
 const O = p3();
 
 export default class Cloud extends GdScene {
-  pass!: FSPass;
+  pass = cloudPass();
   sis: Sis[] = [];
   nBig = 0; nSmall = 0;
 
@@ -99,16 +44,26 @@ export default class Cloud extends GdScene {
       const cx = (hash(cl, 1) - 0.5) * 26, cy = (hash(cl, 2) - 0.5) * 10, cz = (hash(cl, 3) - 0.5) * 26;
       const g = () => (r() + r() + r() - 1.5) * 4.5;
       const m = kroupa(r(), r());
-      this.sis.push({ p: p3(cx + g(), cy + g() * 0.6, cz + g()), m, ti: lerp(t0, t1, Math.pow(r(), 0.7)) });
+      const d = p3(g(), g() * 0.6, g()), dr = Math.hypot(d.x, d.y, d.z);
+      const a = p3(r() - 0.5, r() * 0.6 + 0.4, r() - 0.5), an = Math.hypot(a.x, a.y, a.z);
+      // inner stars orbit faster about the clump (illustrative, sped up), in either sense
+      const w = (r() < 0.5 ? -1 : 1) * 0.55 / Math.sqrt(0.6 + dr / 3);
+      this.sis.push({ p: p3(cx + d.x, cy + d.y, cz + d.z), m, ti: lerp(t0, t1, Math.pow(r(), 0.7)), c: p3(cx, cy, cz), d, ax: p3(a.x / an, a.y / an, a.z / an), w });
     }
     this.sis.sort((a, b) => b.m - a.m);
     this.nBig = this.sis.filter((s) => s.m > 8).length;
     this.nSmall = this.sis.filter((s) => s.m < 0.5).length;
-    this.pass = new FSPass(FRAG, {
-      uCamPos: { value: new THREE.Vector3() }, uCamR: { value: new THREE.Vector3() }, uCamU: { value: new THREE.Vector3() }, uCamF: { value: new THREE.Vector3() },
-      uTan: { value: 0.3 }, uT: { value: 0 }, uCol: { value: 0 }, uHero: { value: 0 }, uDens: { value: 1 }, uNs: { value: 0 },
-      uSis: { value: Array.from({ length: NS }, () => new THREE.Vector4()) },
-    });
+  }
+  /** Where a star is at t: it orbits its clump (Rodrigues rotation of its offset), the clumps swirl about the cluster's
+   *  centre and drift slowly together (sub-clusters merging). Sped up; a pure function of t. */
+  private pos(s: Sis, t: number): P3 {
+    const k = Math.max(0, t - this.L9().start), th = s.w * k, co = Math.cos(th), si = Math.sin(th), { d, ax } = s;
+    const dot = ax.x * d.x + ax.y * d.y + ax.z * d.z;
+    const x = d.x * co + (ax.y * d.z - ax.z * d.y) * si + ax.x * dot * (1 - co);
+    const y = d.y * co + (ax.z * d.x - ax.x * d.z) * si + ax.y * dot * (1 - co);
+    const z = d.z * co + (ax.x * d.y - ax.y * d.x) * si + ax.z * dot * (1 - co);
+    const ph = 0.12 * k, shrink = 1 - 0.18 * Math.min(1, k / 8), cx = s.c.x * shrink, cz = s.c.z * shrink;
+    return p3(cx * Math.cos(ph) - cz * Math.sin(ph) + x, s.c.y * shrink + y, cx * Math.sin(ph) + cz * Math.cos(ph) + z);
   }
   private L8() { return this.ctx.lyrics.get('When gravity beats'); }
   private L9() { return this.ctx.lyrics.get('and breaks in clumps'); }
@@ -120,7 +75,7 @@ export default class Cloud extends GdScene {
     return [
       { at: this.ctx.start, a: orbCam(O, -0.35, 0.2, 46, 40), b: orbCam(O, -0.25, 0.17, 40, 40) },
       { at: L8.words[s1]!.start, a: orbCam(O, -0.05, 0.1, 15, 38), b: orbCam(O, 0.08, 0.08, 12.5, 38) },
-      { at: L9.words[0]!.start, a: orbCam(O, 0.3, 0.1, 10, 42), b: orbCam(O, 0.45, 0.12, 14, 42) },
+      { at: L9.words[0]!.start, a: orbCam(O, 0.3, 0.12, 18, 42), b: orbCam(O, 0.48, 0.16, 24, 42) },
       { at: L9.words[c1]!.start, a: orbCam(O, 0.9, 0.25, 36, 40), b: orbCam(O, 1.05, 0.28, 42, 40) },
       { at: L9.words[c2]!.start, a: orbCam(O, 1.2, 0.3, 48, 40), b: orbCam(O, 1.3, 0.3, 52, 40) },
     ];
@@ -134,24 +89,27 @@ export default class Cloud extends GdScene {
     v.uniforms(u);
     const fall = prog(t, tF - 0.05, tF + 1.0, ease.inCubic);
     u.uT!.value = t; u.uCol!.value = fall;
-    u.uHero!.value = lerp(0.4, 1.0, prog(t, tF + 0.5, tF + 1.2, ease.outCubic));
-    u.uDens!.value = 1 - 0.55 * prog(t, L9.start, e);
+    u.uHero!.value = lerp(0.35, 0.85, prog(t, tF + 0.5, tF + 1.2, ease.outCubic));
+    u.uDens!.value = 1 - 0.5 * prog(t, L9.start, e);
     const lit = this.sis.filter((s) => t > s.ti);
-    u.uNs!.value = Math.min(NS, lit.length);
-    for (let i = 0; i < NS; i++) {
+    u.uNs!.value = Math.min(CLOUD_LIGHTS, lit.length);
+    for (let i = 0; i < CLOUD_LIGHTS; i++) {
       const s = lit[i];
-      (u.uSis!.value as THREE.Vector4[])[i]!.set(s?.p.x ?? 0, s?.p.y ?? 0, s?.p.z ?? 0, s ? (0.2 + 0.8 * Math.min(1, s.m / 8)) * prog(t, s.ti, s.ti + 0.3) : 0);
+      const q = s ? this.pos(s, t) : O;
+      (u.uSis!.value as THREE.Vector4[])[i]!.set(q.x, q.y, q.z, s ? (0.2 + 0.8 * Math.min(1, s.m / 8)) * prog(t, s.ti, s.ti + 0.3) : 0);
     }
     this.pass.render(renderer, out);
-    // the stars, coloured by mass: > 2 M☉ blue-white, 0.5–2 bone, < 0.5 red
+    // the stars, coloured by mass: > 8 M☉ ice-blue (matching legend), 2–8 pale blue-white, 0.5–2 bone, < 0.5 ember
     const lb = this.lb;
     for (const s of this.sis) {
       if (t < s.ti) continue;
-      const k = prog(t, s.ti, s.ti + 0.25, ease.outCubic) * (1 + 1.5 * pulse(t, s.ti, 0.08));
-      const col = s.m > 2 ? LIN.ice : s.m > 0.5 ? LIN.bone : LIN.ember;
-      const I = (0.5 + 1.6 * Math.min(1, Math.log10(1 + s.m * 4))) * k, w = clamp(2 + 2.2 * Math.log10(1 + s.m * 5), 2, 7);
-      lb.seg(s.p.x, s.p.y, s.p.z, s.p.x + 0.001, s.p.y, s.p.z, w * 3, col[0] * 0.3 * I, col[1] * 0.3 * I, col[2] * 0.3 * I, 0.5);
-      lb.seg(s.p.x, s.p.y, s.p.z, s.p.x + 0.001, s.p.y, s.p.z, w, col[0] * 2 * I, col[1] * 2 * I, col[2] * 2 * I, 1);
+      const k = prog(t, s.ti, s.ti + 0.25, ease.outCubic) * (1 + 0.45 * pulse(t, s.ti, 0.08));
+      const col = s.m > 8 ? LIN.ice : s.m > 2 ? [0.78, 0.88, 1.0] as const : s.m > 0.5 ? LIN.bone : LIN.ember;
+      // "big and small": the dot grows with mass (~m^0.6), from ~1.3 px red dwarfs to ~11 px blue giants with wide halos
+      const I = (0.5 + 1.6 * Math.min(1, Math.log10(1 + s.m * 4))) * k, w = clamp(1.4 * Math.pow(s.m, 0.6), 1.3, 12);
+      const q = this.pos(s, t), halo = s.m > 2 ? 4 : 3;
+      lb.seg(q.x, q.y, q.z, q.x + 0.001, q.y, q.z, w * halo, col[0] * 0.3 * I, col[1] * 0.3 * I, col[2] * 0.3 * I, 0.5);
+      lb.seg(q.x, q.y, q.z, q.x + 0.001, q.y, q.z, w, col[0] * 2 * I, col[1] * 2 * I, col[2] * 2 * I, 1);
     }
   }
 
@@ -159,7 +117,7 @@ export default class Cloud extends GdScene {
     const t = f.t, L8 = this.L8(), L9 = this.L9(), sh = this.shots(), tF = this.tFall();
     const s1 = splitAfter(L8, ','), c1 = splitAfter(L9, ','), c2 = splitAfter(L9, ',', 1), w8 = L8.words;
     // gravity in, pressure out, round the knot: gravity outgrows pressure on "beats" and pushes it "back"
-    const hq = v.proj(O), ka = 1 - prog(t, sh[1]!.at - 0.1, sh[1]!.at + 0.3);
+    const hq = v.proj(O), ka = 1 - prog(t, sh[1]!.at - 0.45, sh[1]!.at - 0.12);
     if (hq && ka > 0) {
       const R = 4.5 * hq.s, kg = prog(t, w8[1]!.start, w8[1]!.end, ease.outCubic), kp = prog(t, w8[3]!.start, w8[3]!.end, ease.outCubic);
       const win = prog(t, w8[2]!.start, w8[4]!.end, ease.inOutCubic);
@@ -195,7 +153,7 @@ export default class Cloud extends GdScene {
       }
     }
     // cold, and the fall
-    const kb = prog(t, sh[1]!.at - 0.2, sh[1]!.at + 0.3) * (1 - prog(t, sh[2]!.at - 0.1, sh[2]!.at + 0.2));
+    const kb = prog(t, sh[1]!.at - 0.05, sh[1]!.at + 0.32) * (1 - prog(t, sh[2]!.at - 0.25, sh[2]!.at + 0.05));
     if (kb > 0) {
       const [wc] = [w8[s1 + 1]!.start], kc = prog(t, wc, wc + 0.4, ease.outCubic) * kb;
       c.save(); c.globalAlpha = kc; c.fillStyle = rgba('ice');
@@ -223,14 +181,16 @@ export default class Cloud extends GdScene {
       c.fillStyle = rgba('ice'); c.fillText(`${this.nBig} BIGGER THAN 8 SUNS`, 1780, 250);
       c.fillStyle = rgba('ember'); c.fillText(`${this.nSmall} SMALLER THAN HALF A SUN`, 1780, 302);
       c.restore();
-      mono(c, 'MODEL · 1,000 MASSES DRAWN FROM THE KROUPA (2001) IMF', 1778, 336, { col: rgba('bone', 0.6), size: 15, keep: true, align: 'right' });
+      mono(c, 'MODEL · 1,000 MASSES FROM THE KROUPA (2001) IMF · MOTIONS SPED UP', 1778, 336, { col: rgba('bone', 0.6), size: 15, keep: true, align: 'right' });
     }
     // the lines in the picture
     const fx = this.fx;
-    const p1 = sungWorld(c, L8, t, v, faceLine(sh[0]!.a, 0, -10.5, 38), { to: s1, size: 2.4, big: ['gravity', 'pressure'], bigScale: 1.6, align: 'center', fx, enter: { x: 960, y: 200 } });
+    // Keep the outgoing phrase in frame as we push into the knot.
+    const push = prog(t,sh[1]!.at-0.1,sh[1]!.at+0.45,ease.inOutSine);
+    const p1 = sungWorld(c, L8, t, v, faceLine(sh[0]!.a, 0, lerp(-10.5,-1.5,push), 38), { to: s1, size: lerp(2.4,0.82,push), big: ['gravity', 'pressure'], bigScale: 1.6, align: 'center', fx, enter: { x: 960, y: 200 } });
     const p2 = sungWorld(c, L8, t, v, faceLine(sh[1]!.a, 0, -3.0, 9.5), { from: s1, size: 0.8, big: ['cold', 'fall'], align: 'center', fx, enter: p1.end, leave: L9.words[0]!.start - 0.35 });
-    const p3_ = sungWorld(c, L9, t, v, faceLine(sh[2]!.a, 0, -2.3, 9), { to: c1, size: 0.55, big: ['clumps'], align: 'center', fx, enter: p2.end });
-    const p4 = sungWorld(c, L9, t, v, faceLine(sh[3]!.a, 0, -7.5, 32), { from: c1, to: c2, size: 1.9, big: ['siblings'], align: 'center', fx, enter: p3_.end });
+    const p3_ = sungWorld(c, L9, t, v, faceLine(sh[2]!.a, 0, -4.0, 16), { to: c1, size: 0.95, big: ['clumps'], align: 'center', fx, enter: p2.end, leave: L9.words[c1]!.start - 0.25 });
+    const p4 = sungWorld(c, L9, t, v, faceLine(sh[3]!.a, 0, -7.8, 32), { from: c1, to: c2, size: 1.9, big: ['siblings'], align: 'center', fx, enter: p3_.end, leave: L9.words[c2]!.start - 0.25 });
     sungWorld(c, L9, t, v, faceLine(sh[4]!.a, 0, 1.8, 30), { from: c2, size: 2.4, big: ['big'], bigScale: 2.3, align: 'center', fx, enter: p4.end });
   }
 

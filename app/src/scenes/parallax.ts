@@ -9,7 +9,6 @@
 // apart, meet at the angle 2p; the inset shows the star sliding against the far stars. d = 1 / p. The star is
 // 61 Cygni, the first parallax (Bessel 1838): Gaia DR3 p = 0.286″ → 3.50 pc = 11.4 light-years. Not to scale.
 import * as THREE from 'three';
-import { GLSL_COMMON } from '../engine/glsl/common';
 import type { Frame, PostOverrides } from '../engine/scene';
 import { LIN, rgba } from '../engine/palette';
 import { F, font } from '../engine/type';
@@ -17,7 +16,7 @@ import { ease, lerp, mulberry32, prog, TAU } from '../engine/util';
 import { C, GdScene } from './_gd';
 import { Earth } from './_earth';
 import { MilkyWay } from './_milkyway';
-import { Model } from './_model';
+import { FOCAL_LENGTH, MIRROR_RADIUS as MR, Telescope8m } from './_telescope';
 import { packet } from './_photon';
 import { when } from './_words';
 import { nextIn, splitAfter, wordIndex } from './_sung';
@@ -26,58 +25,18 @@ import { p3, type Cam, type P3, type View } from './_world';
 import { mono, type C2 } from './_stellar';
 
 const STAR = p3(0, 0, -28), AU = 3.5;
-const MR = 4.1, MIRROR = p3(0, -60, 0), FOCUS = p3(0, -60 + 6.5, 0);   // the mirror lives in its own corner of space
-const K = 26;   // the paraboloid y = r² / K (focal length K / 4 = 6.5)
-
-const MIR_V = /* glsl */ `precision highp float;
-in vec3 position; in vec3 normal; uniform mat4 modelMatrix, viewMatrix, projectionMatrix;
-out vec3 vW; out vec3 vN; out float vR;
-void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); vR = length(position.xz); gl_Position = projectionMatrix * viewMatrix * w; }`;
-const MIR_F = /* glsl */ `precision highp float;
-out vec4 fragColor;
-${GLSL_COMMON}
-in vec3 vW; in vec3 vN; in float vR;
-uniform sampler2D uTex; uniform vec3 uGx, uGy, uGz, cameraPosition; uniform float uI, uMR;
-vec3 skyAt(vec3 d) {
-  vec3 g = vec3(dot(d, uGx), dot(d, uGy), dot(d, uGz));
-  float l = atan(g.y, g.x), b = asin(clamp(g.z, -1.0, 1.0));
-  return toLinear(textureLod(uTex, vec2(fract(0.5 - l / 6.2831853), 0.5 + b / 3.1415927), 1.0).rgb);
-}
-void main() {
-  vec3 n = normalize(vN), v = normalize(cameraPosition - vW), r = reflect(-v, n);
-  float fres = 0.88 + 0.12 * pow(1.0 - abs(dot(n, v)), 5.0);              // aluminium: ~88 % at normal incidence
-  vec3 col = skyAt(r) * fres * uI + vec3(0.03, 0.035, 0.045);               // the sky reflected, a faint coating sheen
-  col = mix(col, vec3(0.015), 0.75 * smoothstep(uMR - 0.14, uMR, vR));      // the bevelled edge
-  fragColor = vec4(col, 1.0);
-}`;
-
-/** The mirror's surface: rings from the central hole (r 0.55) to the rim, y = r² / K, normals from the slope. */
-function mirrorGeo(): THREE.BufferGeometry {
-  const pos: number[] = [], nrm: number[] = [], idx: number[] = [], NR = 40, NA = 160;
-  for (let i = 0; i <= NR; i++) for (let j = 0; j <= NA; j++) {
-    const r = 0.55 + (MR - 0.55) * (i / NR), a = (j / NA) * TAU, x = r * Math.cos(a), z = r * Math.sin(a), d = 2 / K;
-    pos.push(x, (r * r) / K, z); const l = Math.hypot(x * d, 1, z * d); nrm.push((-x * d) / l, 1 / l, (-z * d) / l);
-  }
-  for (let i = 0; i < NR; i++) for (let j = 0; j < NA; j++) { const a = i * (NA + 1) + j, b = a + NA + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3)); g.setIndex(idx);
-  return g;
-}
+const MIRROR = p3(0, -60, 0), FOCUS = p3(0, MIRROR.y + FOCAL_LENGTH, 0);   // the mirror lives in its own corner of space
 
 export default class Parallax extends GdScene {
   globe = new Earth();
   sky3 = new MilkyWay();
   far: { x: number; y: number; m: number }[] = [];
-  mirMat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: MIR_V, fragmentShader: MIR_F, side: THREE.DoubleSide, depthTest: true, depthWrite: true,
-    uniforms: { uTex: { value: null }, uGx: { value: new THREE.Vector3() }, uGy: { value: new THREE.Vector3() }, uGz: { value: new THREE.Vector3() }, uI: { value: 2.2 }, uMR: { value: MR } } });
-  mirScene = new THREE.Scene();
-  scope = new Model('/assets/model/telescope8m.glb', { edgeDeg: 35 });
+  scope = new Telescope8m(MIRROR, this.sky3);
 
   override async setup() {
     const r = mulberry32(5);
     for (let i = 0; i < 50; i++) this.far.push({ x: r(), y: r(), m: r() });
     await Promise.all([this.globe.ready, this.sky3.ready, this.scope.ready]);
-    const m = new THREE.Mesh(mirrorGeo(), this.mirMat); m.position.set(MIRROR.x, MIRROR.y, MIRROR.z); m.frustumCulled = false; this.mirScene.add(m);
   }
   private L6() { return this.ctx.lyrics.get('Big mirrors gather'); }
   private L7() { return this.ctx.lyrics.get('as Earth goes round, the parallax'); }
@@ -91,7 +50,7 @@ export default class Parallax extends GdScene {
     const L6 = this.L6(), L7 = this.L7(), half = splitAfter(L7, ','), how = wordIndex(L7, 'how'), MY = MIRROR.y, S = STAR;
     const cm = (pos: P3, tgt: P3, fov = 44, roll = 0): Cam => ({ pos, tgt, roll, fov });
     return shotCam(t, [
-      { at: this.ctx.start, a: cm(p3(9.5, MY + 8.0, 14.0), p3(0.3, MY + 0.3, 0.8), 44, 0.03), b: cm(p3(6.5, MY + 7.2, 14.5), p3(0, MY + 0.5, 0.6)) },   // down into the mirror, clear of the frame
+      { at: this.ctx.start, a: cm(p3(9.8, MY + 11.8, 15.6), p3(0.2, MY - 0.5, 0.8), 44, 0.03), b: cm(p3(6.8, MY + 9.4, 16.0), p3(0, MY - 0.3, 0.6)) },   // down into the mirror, clear of the frame
       { at: L6.words[6]!.start, a: cm(p3(2.0, MY + 5.0, 12), p3(0, MY + 8.6, 0), 50), b: cm(p3(1.0, MY + 5.5, 12), p3(0, MY + 9.4, 0), 50, -0.02) },
       { at: L7.words[0]!.start, cut: L7.start, a: cm(p3(2.0, 7.5, 13.5), p3(0, 0, 1.4), 48), b: cm(p3(-1.5, 7.0, 13), p3(0, 0, 1.0), 48) },
       { at: L7.words[half]!.start, a: cm(p3(4.5, 2.6, 5.5), p3(0, 2.2, -18), 44, -0.04), b: cm(p3(3.0, 3.0, 2.0), p3(0, 2.4, -22), 44) },
@@ -111,12 +70,8 @@ export default class Parallax extends GdScene {
     const t = f.t, { renderer } = this.ctx, L7 = this.L7(), lb = this.lb;
     this.sky3.drawSpace(renderer, out, v, { yaw: 1.2, I: 0.3 });
     if (t < L7.start) {
-      // the mirror reflects the same sky the background shows (drawSpace just set the galactic axes)
-      const su = this.sky3.pass.u, mu = this.mirMat.uniforms;
-      mu.uTex!.value = su.uTex!.value; for (const k of ['uGx', 'uGy', 'uGz']) (mu[k]!.value as THREE.Vector3).copy(su[k]!.value as THREE.Vector3);
-      renderer.setRenderTarget(out); renderer.clearDepth(); renderer.render(this.mirScene, v.cam);
-      // the telescope round it (same depth buffer, so mirror and steel hide each other right), moonlit from above
-      this.scope.draw(renderer, out, v, [{ at: MIRROR }], { col: [0.3, 0.32, 0.37], key: p3(0.45, 0.8, 0.4), rim: [0.2, 0.25, 0.34], amb: 0.08, edge: [0.38, 0.43, 0.53] });
+      renderer.setRenderTarget(out); renderer.clearDepth();
+      this.scope.draw(renderer, out, v);
       this.mirror(t, v); return;
     }
     const E = this.earth(t);
@@ -133,8 +88,8 @@ export default class Parallax extends GdScene {
     for (let j = 0; j <= 20; j++) { const a = lerp(a1, a2, j / 20); arc.push(p3(STAR.x + Math.sin(a) * 6, 0, STAR.z + Math.cos(a) * 6)); }
     lb.polyline(arc, 2, [sig[0] * 1.5, sig[1] * 1.5, sig[2] * 1.5], pk);
     // the star's light arriving at Earth
-    const kp = (t * 0.55) % 1, from = STAR;
-    packet(lb, v, p3(lerp(from.x, E.x, kp), 0, lerp(from.z, E.z, kp)), p3(E.x - from.x, 0, E.z - from.z), { len: 3, lam: 0.3, nm: 640, I: 0.9 * pk, t });
+    const kp = ((t - L7.start) * 0.55) % 1, from = STAR;
+    if (kp > 0) packet(lb, v, p3(lerp(from.x, E.x, kp), 0, lerp(from.z, E.z, kp)), p3(E.x - from.x, 0, E.z - from.z), { len: 3, lam: 0.3, nm: 640, I: 0.9 * pk * Math.sin(Math.PI * kp) ** 0.3, t });
   }
 
   /** Parallel packets fall on the 8.2 m mirror and reflect to the focus (the telescope is the Blender model). */
@@ -143,7 +98,7 @@ export default class Parallax extends GdScene {
     // the rain: packets come down, hit the dish, and go to the focus
     for (let i = 0; i < 26; i++) {
       const r0 = mulberry32(100 + i), a = r0() * TAU, rr = Math.sqrt(r0()) * MR * 0.95, x = rr * Math.cos(a), z = rr * Math.sin(a);
-      const ph = ((t - s) * 0.7 + r0()) % 1, yHit = MIRROR.y + (rr * rr) / 26;
+      const ph = ((t - s) * 0.7 + r0()) % 1, yHit = MIRROR.y + (rr * rr) / (4 * FOCAL_LENGTH);
       if (ph < 0.6) {
         const k = ph / 0.6, y = lerp(MIRROR.y + 22, yHit, k);
         packet(lb, v, p3(x, y, z), p3(0, -1, 0), { len: 2.2, lam: 0.25, rgb: [1, 0.95, 0.88], I: 0.9, t, width: 1.6 });
@@ -168,17 +123,13 @@ export default class Parallax extends GdScene {
         c.restore();
       }
       const d = v.proj(p3(-MR, MIRROR.y, 0));
-      if (d) { c.save(); c.font = font(F.archivo(87.5, 700), 28); c.fillStyle = rgba('bone', 0.9); c.textAlign = 'right'; c.fillText('MIRROR · 8.2 m', d.x - 20, d.y + 10); c.restore(); }
+      if (d) { c.save(); c.font = font(F.archivo(87.5, 700), 28); c.fillStyle = rgba('bone', 0.9); c.textAlign = 'right'; c.fillText('MIRROR · 8.2 m', d.x - 20, d.y - 36); c.restore(); }
       const [wm] = when(L6, 'more'), [wd] = when(L6, 'dim'), km = prog(t, wm - 0.2, wm + 0.4, ease.outCubic), kd = prog(t, wd - 0.2, wd + 0.4, ease.outCubic);
       c.save(); c.textAlign = 'left'; c.fillStyle = rgba('bone', 1);
       c.globalAlpha = km; c.font = font(F.serif(600, true), 84); c.fillText('light ∝ D²', 140, 250);
       c.globalAlpha = kd; c.font = font(F.archivo(100, 900), 60); c.fillText('1.4 MILLION × MORE', 140, 340);
       c.restore();
-      // the line in the picture: the first half along the dish's near rim, the second on an arc above the rain
-      const rim: P3[] = [], sky: P3[] = [];
-      for (let i = 0; i <= 40; i++) { const a = lerp(Math.PI * 0.78, Math.PI * 0.22, i / 40); rim.push(p3(MR * 1.15 * Math.cos(a), MIRROR.y + 0.9, MR * 1.15 * Math.sin(a))); sky.push(p3(MR * 2.4 * Math.cos(a), MIRROR.y + 7.5, MR * 0.5 * Math.sin(a))); }
-      void sky;
-      void rim;
+      // the line in the picture: the first half along the dish's near rim, the second above the rain
       const m1 = sungWorld(c, L6, t, v, line3(p3(-4.6, MIRROR.y + 1.1, 5.4), p3(4.6, MIRROR.y + 1.1, 5.4)), { to: 6, size: 0.4, big: ['mirrors', 'more'], align: 'center', fx: this.fx });
       sungWorld(c, L6, t, v, line3(p3(-6.5, MIRROR.y + 9, 0), p3(6.5, MIRROR.y + 9, 0)), { from: 6, size: 0.75, big: ['dim', 'far'], align: 'center', fx: this.fx, enter: m1.end, leave: nextIn(L7) });
       return;
@@ -197,19 +148,21 @@ export default class Parallax extends GdScene {
     // off the frame); the rest crosses the sight lines and ends above the star
     const half = splitAfter(L7, ',');
     const e1 = sungWorld(c, L7, t, v, line3(p3(-5.5, 1.6, 0), p3(5.5, 1.6, 0)), { to: half, size: 0.75, big: ['earth', 'round'], align: 'center', fx: this.fx, enter: { x: 960, y: 300 } });
-    const how = wordIndex(L7, 'how'), Em = this.earth(L7.words[half]!.start);
+    const how = wordIndex(L7, 'how');
     // "the parallax will tell" climbs the sight line; "how far they are." is written beside the star
-    void Em;
-    const p2 = sungWorld(c, L7, t, v, line3(p3(-6, 2.6, -11), p3(6, 2.6, -11)), { from: half, to: how, size: 0.95, big: ['parallax'], align: 'center', fx: this.fx, enter: e1.end });
+    const p2 = sungWorld(c, L7, t, v, line3(p3(0.45, 3.96, STAR.z), p3(10.55, 3.96, STAR.z)), { from: half, to: how, size: 1, big: ['parallax'], align: 'center', fx: this.fx, enter: e1.end });
     sungWorld(c, L7, t, v, line3(p3(STAR.x - 2.9, 1.9, STAR.z), p3(STAR.x + 6.1, 1.9, STAR.z)), { from: how, size: 0.8, big: ['far'], align: 'center', fx: this.fx, enter: p2.end });
     const [wp] = when(L7, 'parallax'), dk = prog(t, wp - 0.2, wp + 0.3, ease.outCubic);
     if (dk > 0) {
       c.save(); c.globalAlpha = dk;
+      const push = L7.words[how]!.start;
+      c.translate(0, 440 * prog(t, push - 0.1, push + 0.23, ease.inOutSine));
       c.font = font(F.serif(600, true), 88); c.fillStyle = rgba('bone', 1); c.fillText('d = 1 / p', 110, 250);
       c.font = font(F.archivo(87.5, 700), 30); c.fillStyle = rgba('bone', 0.92);
       c.fillText('p = 0.286″  →  d = 3.5 pc = 11.4 LIGHT-YEARS', 114, 305);
-      c.restore();
+      c.globalAlpha = 1;
       mono(c, 'p IN ARCSECONDS, d IN PARSECS · GAIA DR3 · NOT TO SCALE', 116, 340, { col: rgba('bone', 0.6), size: 15, keep: true });
+      c.restore();
     }
     if (pk > 0) {   // the sky from Earth: the star slides against the far stars
       const X = 1380, Y = 780, Wb = 440, Hb = 230;

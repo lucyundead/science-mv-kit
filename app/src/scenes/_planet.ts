@@ -19,12 +19,17 @@ in vec3 vN; in vec3 vV; in vec2 vUv;
 uniform sampler2D uA, uB; uniform vec3 uSun, uRim; uniform float uI, uSpin, uMix;
 void main() {
   vec3 n = normalize(vN), v = normalize(vV), l = normalize(uSun);
-  vec2 uv = vec2(fract(vUv.x + uSpin), vUv.y);
+  vec2 uv = vec2(vUv.x - uSpin, vUv.y);
   vec3 col = mix(toLinear(texture(uA, uv).rgb), toLinear(texture(uB, uv).rgb), uMix);
   float ndl = dot(n, l);
-  col *= 0.05 + 0.95 * max(ndl, 0.0);
-  float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0);
-  col += uRim * rim * (0.1 + smoothstep(-0.2, 0.4, ndl));
+  float mu = clamp(dot(n,v),0.,1.), day = max(ndl,0.);
+  // Thin suspended dust on Mars, deeper multiple scattering above the Venus cloud tops.
+  float cloud = step(0.7,uRim.g)*(1.-uMix);
+  float air = 1.-exp(-mix(0.047,0.26,cloud)/sqrt(mu*mu+0.007));
+  float lit = smoothstep(-0.09,0.22,ndl);
+  col *= 0.016 + 1.12 * pow(day, mix(0.88,0.62,cloud));
+  col = mix(col, uRim * (0.14+0.54*day)*lit, air);
+  col += uRim * (0.015 + lit * 0.42) * pow(1.0-mu,11.);
   fragColor = vec4(col * uI, 1.0);
 }`;
 
@@ -41,10 +46,10 @@ export class Planet {
       fragmentShader: `precision highp float;\nprecision highp int;\nout vec4 fragColor;\n${GLSL_COMMON}\n${FRAG}`,
       uniforms: { uA: { value: null }, uB: { value: null }, uSun: { value: new THREE.Vector3(1, 0, 0) }, uRim: { value: new THREE.Vector3(...rim) }, uI: { value: 1 }, uSpin: { value: 0 }, uMix: { value: 0 } },
     });
-    this.mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 64), this.mat);
+    this.mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 256, 128), this.mat);
     this.mesh.frustumCulled = false; this.scene.add(this.mesh);
-    const ld = new THREE.TextureLoader(), get = (u: string) => ld.loadAsync(u).then((tx) => { tx.colorSpace = THREE.NoColorSpace; tx.anisotropy = 8; return tx; });
-    this.ready = Promise.all([get(a), b ? get(b) : get(a)]).then(([x, y]) => { this.mat.uniforms.uA!.value = x; this.mat.uniforms.uB!.value = y; });
+    const ld = new THREE.TextureLoader(), get = (u: string) => ld.loadAsync(u).then((tx) => { tx.wrapS = THREE.RepeatWrapping; tx.colorSpace = THREE.NoColorSpace; tx.anisotropy = 8; tx.needsUpdate = true; return tx; });
+    this.ready = Promise.all([get(a), b ? get(b) : null]).then(([x, y]) => { this.mat.uniforms.uA!.value = x; this.mat.uniforms.uB!.value = y ?? x; });
   }
   draw(renderer: THREE.WebGLRenderer, out: THREE.WebGLRenderTarget, view: View, c: P3, R: number, sun: P3, o: { I?: number; spin?: number; mix?: number } = {}) {
     if (R <= 0) return;
@@ -58,6 +63,6 @@ export class Planet {
 
 /** The world point of (lon, lat) in degrees on a globe at c, radius R, whose texture is shifted by spin (uv units). */
 export function lonLat(c: P3, R: number, lon: number, lat: number, spin: number): P3 {
-  const ph = 2 * Math.PI * ((lon + 180) / 360 - spin), th = ((90 - lat) * Math.PI) / 180;
+  const ph = 2 * Math.PI * ((lon + 180) / 360 + spin), th = ((90 - lat) * Math.PI) / 180;
   return p3(c.x - Math.cos(ph) * Math.sin(th) * R, c.y + Math.cos(th) * R, c.z + Math.sin(ph) * Math.sin(th) * R);
 }

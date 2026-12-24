@@ -82,7 +82,7 @@ void main() {
   float dmax = min(0.05 / max(abs(rd.y), 1e-4), 0.3 / max(length(rd.xz), 1e-4)) / uKpl;
   int N = int(min(ceil((t1 - t0) / dmax), 256.0));
   float dt = (t1 - t0) / float(N), dsk = dt * uKpl;
-  float jit = hash12(gl_FragCoord.xy);
+  float jit = 0.35 + 0.3*hash12(gl_FragCoord.xy);
   // one mip level for the whole ray, from the pixel footprint at the middle of the segment
   float lod = log2(max(1.0, 0.5 * (t0 + t1) * uPix * uTexN * 0.5));
   vec3 C = vec3(0.0); float T = 1.0;
@@ -100,13 +100,16 @@ void main() {
     vec2 uvB = rot2(q, uBar) * vec2(1.0, uAspect) + 0.5, uvS = rot2(q, uSp) * vec2(1.0, uAspect) + 0.5;
     vec2 uv = wSp < 0.5 ? uvB : uvS;   // for the vertical-shape lookup
     vec3 c = toLinear(textureLod(uTex, uvB, lod).rgb), cs = toLinear(textureLod(uTex, uvB, max(lod, 7.0)).rgb);
-    vec2 ax = vec2(textureLod(uAux, uvB, max(3.0, lod - 1.64)).r, textureLod(uAux, uvB, max(0.0, lod - 1.64)).g);  // dust map blurred to ~0.3 kpc
+    vec2 ax = vec2(textureLod(uAux, uvB, max(1.8, lod - 1.64)).r, textureLod(uAux, uvB, max(0.0, lod - 1.64)).g);  // preserve resolved dust lanes
     if (wSp > 0.0) {
       c = mix(c, toLinear(textureLod(uTex, uvS, lod).rgb), wSp);
       cs = mix(cs, toLinear(textureLod(uTex, uvS, max(lod, 7.0)).rgb), wSp);
-      ax = mix(ax, vec2(textureLod(uAux, uvS, max(3.0, lod - 1.64)).r, textureLod(uAux, uvS, max(0.0, lod - 1.64)).g), wSp);
+      ax = mix(ax, vec2(textureLod(uAux, uvS, max(1.8, lod - 1.64)).r, textureLod(uAux, uvS, max(0.0, lod - 1.64)).g), wSp);
     }
-    c *= 1.6 * mask;
+    // Recover local contrast from the same photograph at adjacent mip levels.
+    vec3 local = toLinear(textureLod(uTex,uvB,lod+1.55).rgb);
+    if (wSp > 0.) local = mix(local,toLinear(textureLod(uTex,uvS,lod+1.55).rgb),wSp);
+    c = max(c + 0.36*(c-local),0.) * 1.6 * mask;
     // old stars are smooth: only the image blurred to ~1.5 kpc (mip 7) gets the thick dgdp shape; the fine detail
     // (arm ridges, clumps; negative in gaps and lanes) and the young knots sit in the thin layer; they add up to the image.
     cs *= 0.85 * 1.6 * mask;

@@ -168,3 +168,22 @@ export class Model {
     renderer.render(this.scene, view.cam);
   }
 }
+
+export { PbrModel } from './_pbr';
+
+/** Point a +Y-facing dish along a world direction, with an 8 degree elevation floor for the globe illustration. */
+export function dishAim(normal: P3, direction: P3) {
+  const up = new THREE.Vector3().copy(normal).normalize();
+  const target = new THREE.Vector3().copy(direction).normalize();
+  // West, up, north form a right-handed frame. At a pole any horizontal reference works.
+  const west = new THREE.Vector3(-up.z, 0, up.x);
+  if (west.lengthSq() < 1e-16) west.set(-1, 0, 0);
+  west.normalize();
+  const north = new THREE.Vector3().crossVectors(west, up);
+  const orient = new THREE.Matrix3().set(
+    west.x, up.x, north.x, west.y, up.y, north.y, west.z, up.z, north.z,
+  );
+  const yaw = Math.atan2(target.dot(west), target.dot(north));
+  const tilt = Math.acos(THREE.MathUtils.clamp(target.dot(up), Math.sin(8 * Math.PI / 180), 1));
+  return { orient, yaw, tilt };
+}

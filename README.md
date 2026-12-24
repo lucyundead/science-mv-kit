@@ -3,7 +3,12 @@
 Make a music video (MV) about science where every frame is drawn by code and every claim on screen is cited.
 
 The kit holds the engine, the tools, the song pipeline, the 3D models, a gas code and the working rules behind five MVs:
-"The Life Cycle of Stars", "Hold the Line", "Second Light", "Twenty Times Around" and "Read the Light".
+"The Life Cycle of Stars": https://www.bilibili.com/video/BV1aoStzrEmQ/
+"Hold the Line": (Opus 5.5 version), https://www.bilibili.com/video/BV1fzSxzLEaQ/
+"Hold the Line": (Opus 5.6 version), [https://www.bilibili.com/video/BV1fzSxzLEaQ/](https://www.bilibili.com/video/BV1iCSxzkE8i/)
+"Second Light": https://www.bilibili.com/video/BV1WuS4zREZD/
+"Twenty Times Around":  https://www.bilibili.com/video/BV1j4S4zVEn8/
+"Read the Light": https://www.bilibili.com/video/BV1qzSWzqEek/
 The worked example is **Read the Light**: a 5-minute song about a 12-week high-school *Introduction to Astronomy*
 course, sung by Light, in 25 scenes.
 

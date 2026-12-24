@@ -28,6 +28,7 @@ async function boot() {
   const onlySet = ONLY ? new Set(ONLY.split(',')) : null;
   await engine.init(onlySet ? (e) => onlySet.has(e.id) : undefined);
   TIMELINE = engine.timeline;
+  if (params.get('demo') === 'line') engine.overlay = await (await import('./scenes/_overlay')).OVER.set(engine);
   if (EXPORT) setupExport();
   else setupPlayer();
 }

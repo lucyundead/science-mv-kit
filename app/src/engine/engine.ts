@@ -23,6 +23,10 @@ export interface TimelineEntry {
   post?: PostOverrides;
   /** Free-form params handed to the scene as ctx.params. */
   params?: Record<string, any>;
+  /** Seconds by which the scene's own clock is already running when it is cut in (so that it is fully lit on its first frame). */
+  lead?: number;
+  /** No hard cut: the scene fades in over the end of the one before. */
+  soft?: boolean;
   /** Cap on adaptive motion-blur sub-frames while this entry is on screen (for noise that converges slowly). */
   maxSamples?: number;
   /**
@@ -47,7 +51,7 @@ interface Loaded { entry: TimelineEntry; scene: Scene | null; error?: string; la
  * estimated remaining sampling error is below `tol` 8-bit levels (worst 2x2-logical-px block).
  * `refine: 'tiles'` (the default) decides that per 32x32-logical-px tile, `'frame'` for the whole frame.
  */
-export interface AdaptiveSampling { min: number; max: number; tol: number; refine?: 'tiles' | 'frame' }
+export interface AdaptiveSampling { min: number; max: number; tol: number; refine?: 'tiles' | 'frame' | 'motion' }
 
 /**
  * Shutter offsets (-0.5..0.5) of an adaptive run's sub-frames in rendering order: 4 evenly spread, then
@@ -133,6 +137,10 @@ export class Engine {
   hudOff = false;
 
   timeline: TimelineEntry[] = [];
+  /** Drawn over the composited scenes in every sub-frame (the line and the words): begin(), scene(mix) before each scene, draw(). */
+  /** draw: `w` = the seconds of the shutter that this sub-frame stands for (0: a single sharp picture). speed: px per second that the page moved between the last two sub-frames. */
+  overlay: { begin(): void; scene(mix: number, keep: number): void; draw(r: THREE.WebGLRenderer, comp: Compositor, out: THREE.WebGLRenderTarget, t: number, w: number): void; cuts?: number[]; speed?: number } | null = null;
+  private subW = 0;
 
   constructor(public canvas: HTMLCanvasElement, private makeTimeline: (lyrics: Lyrics, audio: AudioData) => TimelineEntry[]) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
@@ -343,7 +351,7 @@ export class Engine {
     this.loaded.set(e.id, rec);
     try {
       const mod = await e.load();
-      const s = new mod.default({ ...this.ctx, id: e.id, params: e.params ?? {}, start: e.start, end: e.end });
+      const s = new mod.default({ ...this.ctx, id: e.id, params: e.params ?? {}, start: e.start - (e.lead ?? 0), end: e.end });
       await s.init();
       rec.scene = s;
       for (const m of s.tileMasked) this.maskedRTs.set(m.rt, { margin: m.margin, moving: m.moving });
@@ -405,7 +413,7 @@ export class Engine {
     let post: PostParams = { ...DEFAULT_POST };
     let n = 1;
     if (samples === 1) {
-      SS_TAP.value = -1;
+      SS_TAP.value = -1; this.subW = 0;
       ({ outTex, post } = this.composite(t, dt, seeked));
     } else {
       const adaptive = typeof samples !== 'number';
@@ -430,7 +438,10 @@ export class Engine {
       const sub = (k: number, u: number, into: THREE.WebGLRenderTarget, step: number) => {
         SS_TAP.value = cycle ? (k + (k >> 2)) % 4 : -1;
         // (clamped at 0: before the song no scene is active, and frame 0 would come out half black)
-        const ts = Math.max(0, t + dt * shutter * u);
+        let ts = Math.max(0, t + dt * shutter * u);
+        // a hard cut inside the shutter: the frame shows one side of it only
+        for (const c of this.overlay?.cuts ?? []) if (Math.abs(c - t) < dt) ts = t >= c - 1e-6 ? Math.max(ts, c) : Math.min(ts, c - 1e-5);
+        this.subW = step * shutter;
         let res: ReturnType<Engine['composite']>;
         if (!this.masking) res = this.composite(ts, step, seeked && k === 0);
         else {
@@ -467,8 +478,12 @@ export class Engine {
         n = 4 * 3 ** lo;
         this.lastErrors = [];
         this.lastShaded = 1;
-        for (let k = 0; k < n; k++) sub(k, u[k]!, this.sumRT, dt / n);
-        if ((samples.refine ?? 'tiles') === 'frame') {
+        const motion = samples.refine === 'motion'; if (motion) clearRT(r, this.newRT, [0, 0, 0], 0);
+        for (let k = 0; k < n; k++) sub(k, u[k]!, motion && k % 2 ? this.newRT : this.sumRT, dt / n);
+        if (motion) { // previews: the first set in two interleaved halves; where they differ, something moves in steps that can be seen, and the frame gets the next sets too
+          const err = this.sampleError(n / 2, false, n / 2); this.lastErrors.push(err); this.comp.draw(r, this.newRT.texture, this.sumRT, { mode: 'add', opacity: 1, premult: false });
+          for (let l = lo; l < hi && err >= samples.tol; l++) { for (let k = n; k < 3 * n; k++) sub(k, u[k]!, this.sumRT, dt / (3 * n)); n *= 3; }
+        } else if ((samples.refine ?? 'tiles') === 'frame') {
           for (let l = lo; l < hi; l++) {
             clearRT(r, this.newRT, [0, 0, 0], 0);
             for (let k = n; k < 3 * n; k++) sub(k, u[k]!, this.newRT, dt / (3 * n));
@@ -547,14 +562,14 @@ export class Engine {
    * are merged with the n summed in sumRT. Stepped copies of a fast edge differ between the two
    * interleaved sets; a converged streak does not.
    */
-  private sampleError(n: number, tiles = false) {
+  private sampleError(n: number, tiles = false, nb = 2 * n) {
     const r = this.renderer;
     // (with some tiles stopped, the error of those is forced to 0: their sums hold nothing new)
     const p = tiles ? this.errTilePass : this.errPass;
     p.u.a!.value = this.sumRT.texture;
     p.u.b!.value = this.newRT.texture;
     p.u.invA!.value = 1 / n;
-    p.u.invB!.value = 1 / (2 * n);
+    p.u.invB!.value = 1 / nb;
     p.render(r, this.errRT);
     this.maxPass.u.e!.value = this.errRT.texture;
     this.maxPass.render(r, this.maxRT);
@@ -579,6 +594,8 @@ export class Engine {
     let under: THREE.Texture | null = null;
     let outTex: THREE.Texture | null = null;
 
+    this.overlay?.begin();
+    let outRT = this.rts[0]!;
     active.forEach((e, idx) => {
       const rec = this.loaded.get(e.id);
       const rt = this.rts[idx % this.rts.length]!;
@@ -604,7 +621,10 @@ export class Engine {
         }
       }
       let ov: PostOverrides | void = undefined;
+      this.overlay?.scene(idx > 0 ? tin : 1, 1 - tout);
       try {
+        // start from black: a scene whose layers are all half faded must not show the frame before
+        if (!s.stateful) { const ca = this.renderer.getClearAlpha(); this.renderer.setRenderTarget(rt); this.renderer.setClearAlpha(1); this.renderer.clear(true, true, false); this.renderer.setClearAlpha(ca); }
         ov = s.render(this.frameFor(e, t, sceneSeeked ? 0 : dt, sceneSeeked && !s.stateful, false, idx > 0 ? under : null, tin, tout), rt);
       } catch (err) {
         console.error(`scene ${e.id} render error`, err);
@@ -620,12 +640,13 @@ export class Engine {
           ? (e.dissolveIn && t < e.start + e.dissolveIn ? Math.min(1, (t - e.start) / e.dissolveIn) : 1 - Math.min(1, (t - (e.end - e.dissolve!)) / e.dissolve!))
           : tin;
         this.xfade.render(r, this.mixRT);
-        outTex = this.mixRT.texture;
-      } else outTex = rt.texture;
+        outTex = this.mixRT.texture; outRT = this.mixRT;
+      } else { outTex = rt.texture; outRT = rt; }
       under = outTex;
     });
 
     if (!outTex) { clearRT(r, this.rts[0]!, [0, 0, 0]); outTex = this.rts[0]!.texture; }
+    this.overlay?.draw(r, this.comp, outRT, t, this.subW);
     if ((globalThis as any).__clean) post = { ...post, grain: 0, flash: 0, shake: [0, 0] };
     return { outTex, post };
   }

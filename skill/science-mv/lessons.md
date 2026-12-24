@@ -47,6 +47,23 @@ Why Gemini's version was worse: the skill told it *what* to show but not *how to
 stills sheet and the tests. The skill now adds motion strips, a signal-vs-noise and degrees-per-frame check for
 simulation data, a look at every downloaded image, one frame and scale per shot, science tests, and honest records.
 
+## Hold the Line, version 2
+
+Written 2026-12-23. Same song, all pictures new, no AI clips. Five previews in two days.
+
+| preview | camera | what the user said |
+|---|---|---|
+| 1, 2 | long takes, slow eased moves, scenes joined by flights and short dissolves; 1 hard cut | liked the line; wanted it more dynamic; the gas between the two stars more real |
+| 3 | leaned up to 14° to the side of every sung phrase and swung back (16.9 turns a minute) | impressive, but it wobbles too much |
+| 4 (60 fps) | copied p-doom's rhythm: 107 hard cuts, one steady move per shot | no wobble, but it cuts a little too much; preview 2's camera was liked best; 60 fps is too slow to make |
+| 5 (30 fps) | preview 2's long takes with preview 4's models: 22 hard cuts, 6.1 turns a minute, as in preview 2 | "good" |
+
+- A measured gap to a reference film ("p-doom moves 0.49 frame widths a second, we 0.20") led to two wrong cameras. Motion was
+  missing in the things on screen, not in the camera, and a cut rate belongs to its song.
+- What lasted from all rounds: the line as a true curve, simulated gas, a real stellar model, words checked by script.
+- Preview 2's code had not been kept. It could be rebuilt from the session log, but only because every edit was in it.
+- Turning on/off switches (`t < CUT ? 0 : 1`) back into ramps took one evening, because the blending code was still there.
+
 ## What the user kept asking for (all three MVs, LCT included)
 
 1. **"Too simple", "hardly recognized"** — the biggest class, in every project. Thumbnail and tanks, pulsar,

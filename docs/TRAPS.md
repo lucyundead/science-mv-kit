@@ -26,6 +26,7 @@ Most of these are engine-level or tool-level and will come back in a new MV. Clu
 ## T6: `render.ts` private auto-spawned Vite timeout under back-to-back calls
 - **Symptom:** Consecutive `bun scripts/render.ts stills` calls without `--url` occasionally hit `ERR_CONNECTION_REFUSED` when Vite took > 10 s to bind.
 - **Fix:** Start one persistent no-HMR Vite server (`PDOOM_NO_HMR=1 bunx vite --port 5193 --strictPort`) and pass `--url http://localhost:5193`.
+- **Real cause, found 2026-12-23:** `render.ts` started Vite through `bunx` and killed only `bunx`. Vite 8 stayed alive and its lock ("Found another Vite dev process for this project") stopped the next one. `render.ts` now starts Vite directly, stops it at the end, and says so when it cannot start.
 
 ## T7: Prograde tidal tails for clockwise Milky Way disc
 - **Symptom:** Positive $L_z$ encounter against a clockwise-rotating disc (NGP up) is retrograde and produces weak tails.
@@ -114,3 +115,34 @@ Most of these are engine-level or tool-level and will come back in a new MV. Clu
 ## T27: Precision warning on the first reflective model in Edge
 - **Observed:** Direct3D reported X4122 for near-zero terms during the first environment bake.
 - **Verified scope:** the WebGL program name was Three.js `PMREMGGXConvolution`. Linking succeeded and all four models rendered. The warning remains visible.
+
+# From "Hold the Line", version 2
+
+## T28: Two saved states of a simulation flicker when the values are mixed before they are coloured
+- **Symptom:** a violet band swept over the whole explosion between two states.
+- **Fix:** colour both states, then mix the colours.
+
+## T29: An angle that grows with the song time must not be multiplied by a ramp
+- **Symptom:** two protons turned 35 times in 0.4 s (222 rad × a ramp from 0 to 1).
+- **Fix:** take the whole turns off first. `render.ts fast` finds such places.
+
+## T30: A star drawn opaque cannot be faded with its brightness
+- **Symptom:** a black disc over the other picture, or a surface that changes in one frame.
+- **Fix:** draw the whole new picture into its own target and blend it with `ctx.comp.draw(r, tex, out, { opacity: k, premult: false })`.
+
+## T31: `pow` of a slightly negative number gives an invalid pixel, and the glow pass makes it a white dot
+- **Fix:** `pow(max(x, 0.0), k)`. `tools/nan_check.py` finds the dots in stills.
+
+## T32: A thing that moves fast shows as 4 thin copies
+- **Cause:** 4 sub-frames in one picture. **Fix:** `--samples motion` (12 where needed); the line in `_over.ts` draws its own blur; better still, let it move slower.
+
+## T33: One sub-frame shows "brush hair" in ray-marched gas
+- **Cause:** the ordered dither of the ray march. It is gone with 3 or more sub-frames: judge gas with `SAMPLES=4 tools/still.sh …`.
+
+## T34: A gas run with an inflow needs a limit on the time step
+- **Symptom:** nonsense at the start: before the gas arrives the code sees only still gas and takes far too long steps.
+- **Fix:** `dtmax` in the setup (`roche`, `jet`).
+
+## T35: Two density laws that meet must use the same formula there
+- **Symptom:** a visible step at the point L1 between the giant's air and the stream.
+- **Fix:** exp(-(Φ-Φ₁)/c²) on both sides, blended in the logarithm.

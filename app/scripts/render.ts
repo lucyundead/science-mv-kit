@@ -9,6 +9,10 @@
 //            --samples N averages N sub-frames per frame over shutter×(1/fps): motion blur + temporal AA;
 //            --samples auto picks the count per 32x32 tile (12, 36, 108 or 324, see Engine.render; --refine frame: per frame)
 //            --workers N headless Chromes render chunks of --chunk frames into one ffmpeg, in order (see video())
+//   words:   bun scripts/render.ts words [--from 0] [--to 100]   (every sung word of the overlay: cut by the frame, too small, on top of other text?)
+//   fast:    bun scripts/render.ts fast --from 0 --to 100 [--every 8] [--tol 110]   (where something moves in visible steps; also finds bugs such as a thing that spins by mistake)
+//   cuts:    bun scripts/render.ts cuts --out ../assets/maps/cuts.json   (the line just before every hard cut, so that it can spring over the cut)
+//   The three need the overlay of scenes/_overlay.ts (try them with --query demo=line).
 //   --portrait (all modes): the phone version, 1080x1920 (?portrait=1): the layout in the middle band of a 9:16 frame,
 //            the 3D view extended above and below it; stills are saved full-res from the pixel buffer.
 //   --scale N (all modes): render at N× the 1920x1080 layout (--scale 2 = true 3840x2160); stills are then saved
@@ -29,7 +33,8 @@ const PORTRAIT = flag('portrait');
 const OW = (PORTRAIT ? 1080 : 1920) * SCALE, OH = (PORTRAIT ? 1920 : 1080) * SCALE; // output size
 // --samples N (fixed) or --samples auto [--min-samples 4] [--max-samples 324] [--tol 3] [--refine tiles|frame]
 // (adaptive, see Engine.render)
-const SAMPLES = opt('samples', '1') === 'auto'
+//   or --samples motion [--max-samples 12] [--tol 110] : 4 sub-frames, and 12 where something moves fast (previews)
+const SAMPLES = opt('samples', '1') === 'motion' ? { min: 4, max: +opt('max-samples', '12')!, tol: +opt('tol', '110')!, refine: 'motion' as const } : opt('samples', '1') === 'auto'
   ? { min: +opt('min-samples', '4')!, max: +opt('max-samples', '324')!, tol: +opt('tol', '3')!, refine: opt('refine', 'tiles') as 'tiles' | 'frame' }
   : +opt('samples', '1')!;
 const hist = (h: Record<string, number>) => Object.entries(h).sort((a, b) => +a[0] - +b[0]).map(([k, v]) => `${k}:${v}`).join(' ');
@@ -43,10 +48,14 @@ async function ensureServer(): Promise<{ url: string; stop: () => void }> {
   const url = opt('url', 'http://localhost:5173')!;
   if (await reachable(url)) return { url, stop: () => {} };
   const port = 5300 + Math.floor(Math.random() * 500);
+  // started directly, not through bunx: killing bunx leaves Vite running, and its lock stops the next run
   // no live reload: a file saved mid-render must not reload the page
-  const proc = Bun.spawn(['bunx', 'vite', '--port', String(port), '--strictPort'], { cwd: APP, stdout: 'ignore', stderr: 'ignore', env: { ...process.env, PDOOM_NO_HMR: '1' } });
+  const proc = Bun.spawn(['node', path.join(APP, 'node_modules/vite/bin/vite.js'), '--port', String(port), '--strictPort'], { cwd: APP, stdout: 'ignore', stderr: 'inherit', env: { ...process.env, PDOOM_NO_HMR: '1' } });
   const u = `http://localhost:${port}`;
-  for (let i = 0; i < 100 && !(await reachable(u)); i++) await Bun.sleep(100);
+  for (let i = 0; !(await reachable(u)); i++) {
+    if (i >= 200 || proc.exitCode !== null) { proc.kill(); throw new Error(`the dev server did not start on port ${port}: start one yourself and pass --url`); }
+    await Bun.sleep(100);
+  }
   return { url: u, stop: () => proc.kill() };
 }
 
@@ -85,6 +94,33 @@ async function stills(page: Page, times: number[], outDir: string) {
     files.push(f);
   }
   return files;
+}
+
+/** Every word of the song at the moment it is written, and every phrase when it is complete: is it inside the frame, big enough, and clear of other text? */
+async function words(page: Page, from: number, to: number) {
+  const res = await page.evaluate(async ({ from, to }) => {
+    const P = (window as any).__pdoom, o = P.engine.overlay, L = o.lyrics.lines, G = globalThis as any, out: string[] = [], labels = new Set<string>(); let n = 0, seen = 0;
+    const box = (e: any) => { const x = e.p.map((q: number[]) => q[0]), y = e.p.map((q: number[]) => q[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; };
+    for (const s of o.seq) {
+      if (s.t0 < from || s.t0 >= to) continue; const ph = s.ph, ws = L[ph.line].words.slice(ph.from, ph.to), name = ws.map((w: any) => w.w).join(' '), said = new Set<string>(), id = `${ph.line}.${ph.from}`;
+      const done = ws.map((w: any) => w.start + 0.55 * Math.max(0.06, w.end - w.start) + 0.16), T: [number, number][] = done.map((t: number, i: number) => [t, i]); const te = Math.min(o.leave(ph), done[done.length - 1] + 0.2); if (te > done[done.length - 1] + 0.03) T.push([te, ws.length]); const cut = o.cutOf(ph) - 0.02; for (const q of T) q[0] = Math.min(q[0], cut); while (T.length > 1 && T[T.length - 1]![0] - T[T.length - 2]![0] < 0.03) T.splice(T.length - 2, 1);   // a phrase goes with its picture
+      for (const [t, i] of T) {
+        G.__texts = []; await P.still(t, 1); const all = G.__texts as any[]; G.__texts = undefined; n++; const lay = o.lay(ph);
+        for (const q of all) { if (q.kind === 'word' || q.kind === 'text3') continue; const b = box(q); if ((b[0]! < 4 || b[1]! < 4 || b[2]! > 1916 || b[3]! > 1076) && !labels.has(q.s)) { labels.add(q.s); out.push(`${t.toFixed(2)} LABEL CUT "${q.s}" x ${b[0]!.toFixed(0)}..${b[2]!.toFixed(0)} y ${b[1]!.toFixed(0)}..${b[3]!.toFixed(0)}`); } }
+        const last = Math.min(i, ws.length - 1), full = i === ws.length;   // a word is judged when it is written; the whole phrase when it is complete
+        for (let w = full ? 0 : last; w <= last; w++) {
+          const mine = all.filter((q) => q.kind === 'word' && q.id === `${id}:${w}`); seen++; const say = (m: string) => { const k = `${ws[w].w}: ${m}`; if (!said.has(k)) { said.add(k); out.push(`${t.toFixed(2)} "${name}"  ${k}${full ? ' (phrase complete)' : ''}`); } };
+          if (mine.length < lay.gl[w].filter((g: any) => g.ch !== ' ').length) { say('MISSING LETTERS'); continue; }
+          const B = mine.map(box), x0 = Math.min(...B.map((b) => b[0]!)), x1 = Math.max(...B.map((b) => b[2]!)), y0 = Math.min(...B.map((b) => b[1]!)), y1 = Math.max(...B.map((b) => b[3]!));
+          if (x0 < 8 || x1 > 1912 || y0 < 8 || y1 > 1072) say(`CUT x ${x0.toFixed(0)}..${x1.toFixed(0)} y ${y0.toFixed(0)}..${y1.toFixed(0)}`);
+          const h = Math.min(...mine.map((q) => Math.hypot(q.p[0][0] - q.p[3][0], q.p[0][1] - q.p[3][1]))); if (h < 36) say(`SMALL ${h.toFixed(0)} px`);
+          for (const q of all) { if (q.kind === 'word' && q.id.split(':')[0] === id) continue; const b = box(q); let a = 0, A = 0; for (const m of B) { A += (m[2]! - m[0]!) * (m[3]! - m[1]!); a += Math.max(0, Math.min(m[2]!, b[2]!) - Math.max(m[0]!, b[0]!)) * Math.max(0, Math.min(m[3]!, b[3]!) - Math.max(m[1]!, b[1]!)); } const own = (b[2]! - b[0]!) * (b[3]! - b[1]!); if (a > 0.06 * Math.min(A, own)) say(`ON "${q.kind === 'word' ? 'another phrase' : q.kind === 'text3' ? q.id : q.s}" (${((100 * a) / Math.min(A, own)).toFixed(0)} %)`); }
+        }
+      }
+    }
+    return { out, n, seen };
+  }, { from, to });
+  console.log(res.out.join('\n')); console.log(`${from}-${to} s: ${res.n} frames, ${res.seen} words looked at, ${res.out.length} faults`);
 }
 
 async function sheet(page: Page, times: number[], cols: number, out: string) {
@@ -300,6 +336,14 @@ try {
     const times = (opt('t') ?? '0').split(',').map(Number);
     const files = await stills(page, times, opt('out', path.join(ROOT, 'out/stills'))!);
     console.log(files.join('\n'));
+  } else if (mode === 'lines') { // the curve the orange line is at these times (layout px, or screen px where the scene hands it in so): for the finale
+    const L: unknown[] = []; for (const t of opt('t')!.split(',').map(Number)) { await page.evaluate((t) => (window as any).__pdoom.still(t, 1), t); L.push(await page.evaluate((t) => { const F = (window as any).__pdoom.engine.overlay.feeds, f = F[F.length - 1]; return { t, raw: !!f.o.raw, p: f.q.map((q: any) => [+q.x.toFixed(1), +q.y.toFixed(1)]) }; }, t)); }
+    await Bun.write(opt('out')!, JSON.stringify(L)); console.log(`wrote ${opt('out')}`);
+  } else if (mode === 'cuts') { // the shape of the line just before every hard cut, for _over.ts `carry`: --out ../assets/maps/cuts.json
+    const r = await page.evaluate(async () => { const P = (window as any).__pdoom, o = P.engine.overlay, R: Record<string, number[]> = {}; for (const c of o.cuts) { if (c < 0.01) continue; await P.still(c - 0.001, 1); if (o.cur) R[c.toFixed(3)] = o.cur.filter((_: any, i: number) => i % 2 === 0).flatMap((p: any) => [+p.x.toFixed(1), +p.y.toFixed(1), p.ok ? +p.k.toFixed(2) : 0, +p.w.toFixed(2)]); } return R; });
+    await Bun.write(opt('out')!, JSON.stringify(r)); console.log(`${Object.keys(r).length} cuts -> ${opt('out')}`);
+  } else if (mode === 'words') {
+    await words(page, +opt('from', '0')!, +opt('to', '999')!);
   } else if (mode === 'sheet') {
     const from = +opt('from', '0')!, to = +opt('to', '10')!, n = +opt('n', '12')!;
     let times = Array.from({ length: n }, (_, i) => from + ((to - from) * i) / Math.max(1, n - 1));
@@ -328,6 +372,15 @@ try {
       await page.screenshot({ path: f, type: 'jpeg', quality: 90, clip: { x: 0, y: 0, width: 1920, height: 1080 } });
       console.log(f, t.toFixed(2));
     }
+  } else if (mode === 'fast') { // where does something move in steps that can be seen with 4 sub-frames? --from --to [--every 8] [--tol 110] --out list.json
+    const from = +opt('from', '0')!, to = +opt('to', '30')!, every = +opt('every', '8')!, tol = +opt('tol', '110')!;
+    const r: [number, number][] = await page.evaluate(async ({ from, to, every, shutter }) => {
+      const P = (window as any).__pdoom, out: [number, number][] = [], px = new Uint8Array(P.width * P.height * 4); await P.still(from);
+      for (let i = Math.round(from * 60); i < to * 60; i += every) { const t = i / 60; await P.engine.prepare(t, 1 / 60, shutter); P.engine.render(t, 1 / 60, false, { min: 4, max: 4, tol: 1, refine: 'motion' }, shutter); out.push([t, P.engine.lastErrors[0]]); if (i % 40 === 0) await P.engine.readPixelsAsync(px); }
+      return out;
+    }, { from, to, every, shutter: +opt('shutter', '0.5')! });
+    const run: [number, number, number][] = []; for (const [t, e] of r) { if (e < tol) continue; const l = run[run.length - 1]; if (l && t - l[1] < 0.5) { l[1] = t; l[2] = Math.max(l[2], e); } else run.push([t, t, e]); }
+    console.log(`${r.length} frames, ${r.filter((x) => x[1] >= tol).length} at or over ${tol}`); console.log(run.map((x) => `${x[0].toFixed(1)}-${x[1].toFixed(1)} (${x[2].toFixed(0)})`).join('  ')); if (opt('out')) await Bun.write(opt('out')!, JSON.stringify(r.map((x) => [+x[0].toFixed(3), +x[1].toFixed(1)])));
   } else if (mode === 'perf') {
     const from = +opt('from', '0')!, to = +opt('to', '5')!;
     const r = await page.evaluate(async ({ from, to, samples, shutter }) => {

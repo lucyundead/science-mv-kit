@@ -17,7 +17,14 @@ const scene = (name: string) => () => {
 /** ?noai=1: the plates alone (how the AI clips' anchor frames are rendered, with ?clean=1). */
 const NOAI = new URLSearchParams(globalThis.location?.search ?? '').has('noai');
 
+/** ?demo=line: two small scenes that show the overlay, the long-take camera, a soft join and a hard cut (scenes/demo_take.ts, demo_plate.ts). */
+const DEMO: TimelineEntry[] = [
+  { id: 'demo_take', load: scene('demo_take'), start: 0, end: 18.7 },
+  { id: 'demo_plate', load: scene('demo_plate'), start: 18.0, end: 23.2, soft: true },   // starts before the other one ends: a dissolve of 0.7 s
+];
+
 export function makeTimeline(ly: Lyrics, au: AudioData): TimelineEntry[] {
+  if (new URLSearchParams(globalThis.location?.search ?? '').get('demo') === 'line') return DEMO;
   const plates: TimelineEntry[] = edit(ly, au).map((c) => ({ id: c.id, load: scene(c.id), start: c.start, end: c.end }));
   if (NOAI) return plates;
   // World B (docs/DESIGN.md §5): AI clips over the plates (scenes/clip.ts plays app/public/ai/<id>/, made by

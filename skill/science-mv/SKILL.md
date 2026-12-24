@@ -10,6 +10,9 @@ Start from the kit (copy code from it, do not rebuild):
   worked example. Each scene's header comment says what it shows and which lyric it serves.
 - `song/` — the song in code, the Suno guide and the resync onto a Suno take. `tools/` — stills, sheets, assets,
   Blender models, AI-clip frames and joins, finals in parts, the phone version.
+- `?demo=line` — the parts that came from "Hold the Line" version 2: a glowing line that is always a true curve, words that
+  stand on it, a camera in long takes, soft joins (`_over.ts`, `_cam.ts`, `_overlay.ts`, `demo_take.ts`, `demo_plate.ts`).
+- `sim/` — a gas code on the GPU (WebGPU, finite volume, HLLC): collapsing cloud, supernova, disc, jet, mass transfer.
 - `docs/ENGINE-pdoom.md` (the engine guide for scene authors) and `docs/TRAPS.md` (traps that came back).
   Read both before writing a scene.
 - `docs/DESIGN.md`, `docs/LYRIC_FACTS.md`, `docs/CREDITS.md` — the example's design doc, fact list and credits.
@@ -59,8 +62,9 @@ Do not build scenes before this gate. Re-timing pictures to a new song cost work
 ## Phase 2 — Design doc (before scene code)
 
 Write `docs/DESIGN.md` (or `TREATMENT.md`) with:
-- **The protagonist and the camera**: one subject the camera follows through one world; every cut hands her
-  off at frame centre. 2D charts that turn into 3D worlds and back. Fast vs slow (an age clock).
+- **The protagonist and the camera**: one subject the camera follows through one world, in long takes (see "The
+  camera"); every cut hands her off at frame centre. One thing that runs through the whole film (in Hold the Line v2 an
+  orange line that is always a true curve) carries the eye over the joins. 2D charts that turn into 3D worlds and back. Fast vs slow (an age clock).
 - **One table row per lyric line**: the scene, the 1–2 key words shown *in* the scene (not only as subtitle),
   and the physics the line claims, with its citation.
 - **Every iconic object and its real source**: data (Gaia, NASA Exoplanet Archive…), a real image
@@ -86,8 +90,8 @@ guide for scene authors is `docs/ENGINE-pdoom.md`; read it before writing a scen
   scenes set `stateful = true` and need a fixed `--samples`.
 - Find lyric times by text (`lyrics.get('...')`), never hard-code seconds. Big changes land on beats and words.
   `get` returns the FIRST line that contains the text: use a unique snippet or `get(text, nth)`.
-- Look of p-doom: ink/bone/signal palette, engraving hatches, bloom only on the signal colour, film grain,
-  hard cuts on downbeats.
+- Look of p-doom: ink/bone/signal palette, engraving hatches, bloom only on the signal colour, film grain. Its rate of
+  hard cuts belongs to its own fast song; do not copy it (see "The camera").
 
 ### Building
 
@@ -105,6 +109,38 @@ guide for scene authors is `docs/ENGINE-pdoom.md`; read it before writing a scen
 - Images: measure where the object sits in the picture (M51's nucleus is at 0.39, 0.48, not the centre) and
   rotate about that point. Sky maps: find the real projection and ellipse (Gaia's map is Hammer–Aitoff, ellipse
   0.4654 w × 0.3697 h). Keep the camera far enough that image borders never show.
+
+### The camera (three versions of one film taught this)
+
+- **Long takes.** One place = one take: `take([...poses])` in `_cam.ts` glides through 3 to 8 poses, eased in and out, and
+  turns one way as far as possible. No sine sway, no leaning to the side that is sung, no swing left and back.
+- **Scenes flow into each other.** Let neighbours overlap 0.6 to 1.1 s: the old camera flies in or out, the new picture
+  dissolves in (`soft: true` in the timeline), the line morphs across. Labels of the old scene fade with it.
+- **A hard cut only where the place really changes**, or on a list in the song (O B A F G K M may cut on its letters).
+  Hold the Line v2 ended with 22 cuts in 294 s, 9 of them round the spectra.
+- **Do not take numbers from another film as a target.** The p-doom video has 27 cuts a minute. Copied to a song of 103 BPM
+  it was "a little too much". Measure (`python tools/measure_film.py`) to compare your own versions, and to find the
+  moments where the camera turns back.
+- "More dynamic" is a request for things that move (gas, stars, the line, the words), not for a restless camera.
+
+### A line, and words that stand on it (`_over.ts`)
+
+- `o.line(curve, { space, label })` once per frame per scene. The curve is always what the label says. `PHRASES` splits every
+  lyric line into phrases of up to 6 or 7 words, left and right in turn.
+- `const { vb, sp } = o.stage(view, shots, t)` sets the camera; `sp` hangs line and words in the 3D world; lay things out
+  with `vb`, so that they stay together while the camera moves.
+- After changing a camera, a phrase or a hard cut: `render.ts cuts`, then `render.ts words` (every word: cut by the frame,
+  too small, on top of other text?). The first run on Hold the Line v2 found 39 faults that stills had not shown.
+
+### Simulate the gas instead of drawing it (`sim/`)
+
+- `cd sim && bun run.ts <sod|cloud|sn|gain|ia|conv|roche|giant|disc|jet|flow> key=json …` writes frames to `assets/sim/<name>/`;
+  `python pack.py` shrinks them; `_vol.ts` plays them (`VolSeq`, `volPass`). Seconds to minutes on a laptop GPU.
+- First `bun run.ts sod && python check_sod.py`: the shock tube against the exact solution (mean density error 0.0024).
+  Every other setup needs its own check too (`check_disc.py`, `check_jet.py`, `check_flow.py`).
+- Say on screen or in the credits what is simulated, and what is not to scale.
+- Stars from a real stellar model: MESA tracks and profiles gave radius, colour, age and interior in Hold the Line v2. Runs
+  take hours; check the solar-age model against the Sun first.
 
 ### Simulation data (N-body, orbits)
 
@@ -225,7 +261,22 @@ Render one still per lyric line (full timeline, not `--only`), tile them, look a
 15. **Data reads at a glance.** For each data panel, can you say its point in one sentence from the still alone?
    Check it against "Showing data" items 1–12.
 
-Fix what fails before rendering the preview. Say in the message what was checked.
+16. **Real steps of a reaction.** "4 protons make helium" is a chain of three reactions; draw the chain, never four at once.
+   The same for triple alpha, and for every sentence in a lyric that is short for a process.
+17. **Familiar things from a real reference.** A hand built from simple shapes "looks weird": start from a real photo (licence
+   noted) and take its outline, folds and light.
+18. **Joins, blends and cuts, frame by frame.** Render 4 stills inside every dissolve and `tools/cut_frames.py` for every hard
+   cut. Look for labels of the old picture over the new one, a line that sweeps across in 0.1 s and splits into copies
+   (give it 0.5 s or more), a surface that changes from one frame to the next, a word squeezed on a steep curve.
+19. **Look at the right picture.** A sheet from an earlier session with the same name was once taken for the new one. Delete old
+   output first (`tools/still.sh` does).
+
+Then run the scripts on the rendered pieces: `render.ts fast` (visible steps; it also found two protons that turned 35 times in
+0.4 s), `tools/motion_check.py` (jumps, blinks, white or frozen frames), `tools/bar_check.py` (a stray bar in one picture),
+`tools/measure_film.py`. A script finds the moment; look at the frames before you call it a fault.
+
+Fix what fails before rendering the preview. Say in the message what was checked, and what was not (for example: not watched in
+real time with sound).
 
 ## Phase 4 — AI clips (world B)
 
@@ -242,9 +293,13 @@ Fix what fails before rendering the preview. Say in the message what was checked
 
 ## Phase 5 — Preview and comment rounds
 
-- Preview (about 1 h, 30 fps):
-  `cd app && bun scripts/render.ts video --url http://localhost:<port> --fps 30 --samples 2 --shutter 0.3 --crf 20 --preset fast --out ../out/<name>-previewN_30fps.mp4`,
-  then an ffmpeg CRF 27 `_share.mp4`. Send it.
+- Preview at **30 fps** (about 40 min for a 5-minute film; 60 fps takes about twice as long and is for the final):
+  `tools/preview_part.sh 0-10 10-32 …` (4 sub-frames, 12 where something is fast), then
+  `tools/preview_join.sh <name>-previewN_30fps <song file>`, which also makes the small `_share.mp4`. Send it.
+- Cut the pieces at scene joins. After a comment render only the pieces that changed and join again. To replace part of a
+  piece, cut it at a key frame (`ffprobe -skip_frame nokey`), `-ss` a hundredth of a second more, `-c copy
+  -avoid_negative_ts make_zero`. Afterwards every step between time stamps must be 1/fps and the sound offset 0.
+- Keep the code of every preview (`backup/previewN/`): the user may like an older camera better. One did.
 - Map each m:ss comment to song seconds and scene with `data/lyrics.json` and `timeline.ts`. Answer every
   numbered item. Check the literature when the user says "I am not sure, check the literature".
 - After each round, add a "Round N comments (done)" list to `docs/HANDOFF.md`, and add any new kind of comment

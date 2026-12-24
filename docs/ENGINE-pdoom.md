@@ -102,6 +102,26 @@ What this asks of scenes:
 - Masked tiles keep what the last sub-frame drew there. That is safe for `out` and the engine's own targets. A scene's own target keeps being drawn in full (and costs full price) unless the scene lists it in `tileMasked`: only a target with a depth buffer whose texels are read back at their own screen position or within a few px of it (`margin: 1` widens the mask by a tile), like shoggoth's half-res G-buffer, or, with `moving: true`, one read through a zoom or pan that the scene gives before each sub-frame's draws with `ctx.mapTileMask(rt, map)`, like the room at the bottom of loom's dive (`null` while it is read through the spiral). A target read through a warp or a wide blur must not be listed.
 - A draw into a masked target whose material asks for its own depth test (3D with a depth buffer) can't use the mask: the engine draws that sub-frame again unmasked and keeps drawing that scene unmasked.
 
+`--samples motion` (previews) takes 4 sub-frames, compares their two halves, and takes 12 if they differ by `--tol` (110) or more somewhere.
+`render.ts fast` lists the times where that happens. A hard cut listed in `overlay.cuts` is never blurred: a frame shows one side of it only.
+
+## Joins between scenes
+
+Two timeline entries that overlap are crossfaded over the overlap. `soft: true` says that the start of this entry is not a hard cut. `lead` = seconds the scene's own clock (`ctx.start`) is already
+running when it appears, so that an entrance timed from `ctx.start` can be over by then. Every scene starts from black.
+
+## The overlay: a line, words on it, and the camera (`_over.ts`, `_cam.ts`, `_overlay.ts`)
+
+`engine.overlay` draws over the scenes in every sub-frame. `_overlay.ts` makes it; `main.ts` switches it on for `?demo=line`. For your own film: always call `OVER.set(engine)`, write your phrases in `_phrases.ts`,
+and give the overlay one line per frame from every scene. `demo_take.ts` is the smallest example.
+
+| call | what it does |
+|---|---|
+| `new Shots([...take(poses), ...take(poses)], end)` | the camera of a scene; every new `take` begins with a hard cut |
+| `o.stage(view, shots, t)` | sets the camera; returns `vb` (the view the page is laid out for) and `sp` (where line and words hang in the world) |
+| `o.line(curve(x => y), { space: sp, label })` | the line in this scene; where two scenes overlap, one curve morphs into the other |
+| `o.lines(g => …)`, `o.draw2d(c => …)` | other glowing lines, and numbers, labels and equations (`num`, `lab`, `rich`); they fade with the scene |
+
 ## Shared motifs (`app/src/scenes/_motifs.ts`)
 
 Use these so recurring motifs look identical across plates: `sparkHead(lineBatch, x, y, t, scale, intensity)` + `sparkParticles(lineBatch, t, headAt, opts)` (the spark, drawn with a 2D additive `LineBatch`), `sparkHead2D` (Canvas2D fallback), and the mask: `drawMask2D(ctx, x, y, R, rot)`, `MASK` geometry constants and `GLSL_MASK` (`sdMaskInk(p)` in mask units, y down). Read-only for scene agents; ask the lead for changes.

@@ -34,3 +34,17 @@ assets/manhattan.json
 # secrets
 .env*
 *api_key*
+
+# gas runs: made again with sim/run.ts
+assets/sim/sod/
+assets/sim/cloud/
+assets/sim/sn/
+assets/sim/gain/
+assets/sim/ia/
+assets/sim/conv/
+assets/sim/roche/
+assets/sim/giant/
+assets/sim/disc/
+assets/sim/jet/
+assets/sim/flow*/
+assets/sim/*_p/

@@ -39,3 +39,5 @@ Images and data downloaded for this MV: `assets/real/MANIFEST.md` (source page, 
 | ai: the observatory (3D) | built here in Blender (`tools/blender/make_models.py`) from NSF–DOE Rubin Observatory photos used as references only; approximate | ours |
 | finale | the course's own images (Pillars, Ring Nebula, Gaia sky, M74, M87, Sgr A*, Webb deep field, Planck CMB, Jezero, Rubin), credits as above | as above |
 | clock values | see `app/src/course.ts` header | — |
+| `?demo=line` | invented shapes, no data: a curve, an orbit and points that show the overlay and the camera | ours |
+| `sim/` | our own gas code: finite volume, HLLC, second order, on WebGPU; checked with the shock tube of Sod (1978) | MIT |

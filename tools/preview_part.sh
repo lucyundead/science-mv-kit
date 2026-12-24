@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# preview_part.sh <from>-<to> ... : preview parts without sound -> out/${PARTS:-parts}/p_<from in tenths of a second>.mp4. In front: FPS (30), SAMPLES (motion: 4 sub-frames, 12 where something is fast), SHUTTER (0.4), PARTS, URL, EXTRA (more render.ts args)
+cd "$(dirname "$0")/.." || exit 1; R=$PWD; mkdir -p out/${PARTS:-parts}; cd app
+for r in "$@"; do a=${r%-*}; b=${r#*-}; n=$(python -c "print('%04d' % round(float('$a')*10))"); s=$(date +%s); bun scripts/render.ts video --url ${URL:-http://localhost:5195} --fps ${FPS:-30} --samples ${SAMPLES:-motion} --shutter ${SHUTTER:-0.4} --crf ${CRF:-20} --preset fast --workers ${WORKERS:-2} --noaudio --from $a --to $b --out ../out/${PARTS:-parts}/p_$n.mp4 $EXTRA 2>&1 | grep "wrote\|rror" | grep -v 404 | tail -2; echo "$r took $(( $(date +%s) - s )) s"; done

@@ -2,7 +2,7 @@
 
 Make a music video (MV) about science where every frame is drawn by code and every claim on screen is cited.
 
-The kit holds the engine, the tools, the song pipeline, the 3D models and the working rules behind five MVs:
+The kit holds the engine, the tools, the song pipeline, the 3D models, a gas code and the working rules behind five MVs:
 "The Life Cycle of Stars", "Hold the Line", "Second Light", "Twenty Times Around" and "Read the Light".
 The worked example is **Read the Light**: a 5-minute song about a 12-week high-school *Introduction to Astronomy*
 course, sung by Light, in 25 scenes.
@@ -20,7 +20,7 @@ How a video is made:
    (Hubble, JWST, ESO) or a physical model (a ray-traced black hole). Each has a citation.
 5. **AI clips (optional).** Short clips of people, pinned to the MV's own first and last frames. AI never draws a
    number, a label or an astronomical object.
-6. **Self-review, previews, finals.** One still per lyric line, checked against a 15-item list before every
+6. **Self-review, previews, finals.** One still per lyric line, checked against a 19-item list before every
    preview. Finals render in 25 s parts at 1080p60, plus a 1080×1920 phone version.
 
 ## Use it with Claude Code
@@ -36,8 +36,9 @@ You can also follow the skill by hand. It is plain Markdown.
 | folder | what is in it |
 |---|---|
 | `app/` | The renderer: TypeScript + three.js, run with bun and Vite. `src/engine/` is the p-doom engine, `src/scenes/` has one file per scene (files starting with `_` are shared helpers), `src/edit.ts` says which scene plays when, `scripts/render.ts` renders stills and video with headless Edge. |
+| `sim/` | A small gas code for the GPU (WebGPU, in headless Edge) with ready setups: shock tube, collapsing cloud, supernova, stalled shock, carbon flame, convection, disc, jet, mass transfer. Checks and quick looks in Python. |
 | `song/` | The song pipeline: score, instrumental, sung vocal, checks, mix, Suno guide, Demucs stems, resync onto a Suno take. |
-| `tools/` | Stills sheets (`montage.py`, `stills.ps1`), asset download (`fetch_assets.py`), data prep (`make_data.py`, `gaia_tap.py`, `rubin_cutouts.py`), finals in parts (`render_parts.ps1`), the phone version (`make_vertical.ps1`), AI-clip frames and joins (`ai_frames.ps1`, `ai_ends.py`, `seam_times.py`, `check_seams.ps1`), a Gemini Omni client (`omni.py`), take warping (`warp_take.py`). |
+| `tools/` | Stills sheets (`montage.py`, `stills.ps1`), asset download (`fetch_assets.py`), data prep (`make_data.py`, `gaia_tap.py`, `rubin_cutouts.py`), finals in parts (`render_parts.ps1`), the phone version (`make_vertical.ps1`), AI-clip frames and joins (`ai_frames.ps1`, `ai_ends.py`, `seam_times.py`, `check_seams.ps1`), a Gemini Omni client (`omni.py`), take warping (`warp_take.py`). Previews in pieces (`preview_part.sh`, `preview_join.sh`, `still.sh`). Checks on a rendered film: jumps and blinks (`motion_check.py`), a stray bar (`bar_check.py`), the frames after every cut (`cut_frames.py`), how the camera moves (`measure_film.py`). |
 | `tools/blender/` | `make_models.py` builds the 3D models in Blender from Python: an 8.2 m telescope, JWST at its published sizes, a 12 m radio dish in two moving parts, the Rubin Observatory. |
 | `assets/model/` | The models as glTF (`.glb`), built by the script above. |
 | `assets/sim/` | Small data files made from public data by `tools/make_data.py` and `tools/rubin_cutouts.py`, and the demonstration models below. |
@@ -70,7 +71,29 @@ cd app; bun scripts/render.ts stills --url http://localhost:5195 --t "30,60,90" 
 python tools/montage.py out/wip/x/sheet.jpg --cols 3 (Get-ChildItem out/wip/x/f_*.png).FullName
 ```
 
-The tools were written on Windows with PowerShell and WSL. On macOS or Linux the TypeScript and Python parts should
+### The line, the words and the camera
+
+`http://localhost:5195/?demo=line&t=10` shows, in 13 seconds, what came from "Hold the Line" version 2: a glowing line that is
+a curve in the 3D world, words written on it as they are sung, one long camera take, a soft join and a hard cut. Read
+`demo_take.ts` first, then "The overlay" in [the engine guide](docs/ENGINE-pdoom.md). The checks work on it too:
+
+```powershell
+cd app
+bun scripts/render.ts words --query demo=line --from 0 --to 30
+```
+
+### A gas simulation
+
+```powershell
+cd sim
+bun run.ts sod
+python check_sod.py
+```
+
+The first command takes seconds on a laptop GPU. The second compares the result with the exact solution. `setups.js` holds the
+other runs; `_vol.ts` plays their frames in a scene. The checks need numpy, and the film checks also scipy and Pillow.
+
+The tools were written on Windows with PowerShell and WSL (the `.sh` files run in Git Bash). On macOS or Linux the TypeScript and Python parts should
 work, but the `.ps1` scripts need porting.
 
 ## Preview and reuse the 3D models
